@@ -7,10 +7,10 @@
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
-      "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
       "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
+      "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
@@ -58,8 +58,8 @@
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -178,16 +178,56 @@
       }
     }
   },
+  "2026-11-29": {
+    "rot": 1,
+    "gelb": 0,
+    "ki3_stopp": 0,
+    "fehler": 0,
+    "abgelaufen": 0,
+    "published": 0,
+    "gruende": [
+      "KI2 rot/gelb-erschoepft"
+    ],
+    "warnung_rot_quote": true,
+    "anfragen": {
+      "anfragen": 0,
+      "groq_anfragen": 8,
+      "ok": 0,
+      "groq_ok": 8,
+      "r429": 0,
+      "groq_r429": 0,
+      "fehler": 0,
+      "groq_fehler": 0,
+      "leer": 0,
+      "groq_leer": 0,
+      "modelle": {
+        "groq:openai/gpt-oss-20b": 1,
+        "groq:openai/gpt-oss-120b": 7
+      },
+      "limit": 50,
+      "groq_limit": 900,
+      "groq_fenster": {
+        "groq:openai/gpt-oss-20b": {
+          "rest": 2025,
+          "frei_ab": 1795919329.3
+        },
+        "groq:openai/gpt-oss-120b": {
+          "rest": 4611,
+          "frei_ab": 1795919425.4
+        }
+      }
+    }
+  },
   "_kontingent": {
-    "tage": 4,
+    "tage": 5,
     "limit": 50,
-    "schnitt_anfragen": 17.5,
+    "schnitt_anfragen": 14.0,
     "max_anfragen": 50,
     "tage_am_limit": 1,
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 46.0,
+    "groq_schnitt_anfragen": 38.4,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -225,7 +265,7 @@
     "bt_gesundheit": {
       "ok": 16,
       "blockiert": 1,
-      "tage": 4
+      "tage": 5
     },
     "bt_haushalt": {
       "ok": 4,
@@ -245,7 +285,7 @@
     "bt_petitionen": {
       "ok": 0,
       "blockiert": 0,
-      "tage": 4
+      "tage": 5
     },
     "bt_recht_verbraucher": {
       "ok": 0,
@@ -278,9 +318,9 @@
       "tage": 4
     },
     "deutschlandfunk": {
-      "ok": 17,
+      "ok": 19,
       "blockiert": 6,
-      "tage": 4
+      "tage": 5
     },
     "dgb_pm": {
       "ok": 1,
@@ -308,14 +348,14 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 11,
+      "ok": 13,
       "blockiert": 4,
-      "tage": 4
+      "tage": 5
     },
     "l_iz": {
-      "ok": 21,
+      "ok": 27,
       "blockiert": 0,
-      "tage": 4
+      "tage": 5
     },
     "lr_online": {
       "ok": 12,
@@ -323,19 +363,19 @@
       "tage": 4
     },
     "mdr_sachsen": {
-      "ok": 9,
+      "ok": 15,
       "blockiert": 4,
-      "tage": 4
+      "tage": 5
     },
     "mdr_sachsen_anhalt": {
-      "ok": 13,
+      "ok": 19,
       "blockiert": 1,
-      "tage": 3
+      "tage": 4
     },
     "mdr_thueringen": {
-      "ok": 9,
-      "blockiert": 6,
-      "tage": 4
+      "ok": 12,
+      "blockiert": 7,
+      "tage": 5
     },
     "moz": {
       "ok": 3,
@@ -348,19 +388,19 @@
       "tage": 1
     },
     "nd_gesamt": {
-      "ok": 20,
+      "ok": 25,
       "blockiert": 0,
-      "tage": 4
+      "tage": 5
     },
     "ndr_mv": {
       "ok": 13,
-      "blockiert": 3,
-      "tage": 4
+      "blockiert": 5,
+      "tage": 5
     },
     "netzpolitik": {
-      "ok": 7,
+      "ok": 8,
       "blockiert": 0,
-      "tage": 2
+      "tage": 3
     },
     "nordkurier": {
       "ok": 23,
@@ -373,9 +413,9 @@
       "tage": 1
     },
     "rbb24": {
-      "ok": 22,
-      "blockiert": 2,
-      "tage": 4
+      "ok": 27,
+      "blockiert": 3,
+      "tage": 5
     },
     "saechsische": {
       "ok": 0,
@@ -393,24 +433,24 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 14,
+      "ok": 15,
       "blockiert": 8,
-      "tage": 4
+      "tage": 5
     },
     "t_online": {
-      "ok": 19,
+      "ok": 24,
       "blockiert": 0,
-      "tage": 4
+      "tage": 5
     },
     "tagesschau": {
-      "ok": 24,
+      "ok": 30,
       "blockiert": 0,
-      "tage": 4
+      "tage": 5
     },
     "taz_gesamt": {
-      "ok": 24,
+      "ok": 27,
       "blockiert": 0,
-      "tage": 4
+      "tage": 5
     },
     "test_de": {
       "ok": 1,
@@ -423,9 +463,9 @@
       "tage": 3
     },
     "test_de_presse": {
-      "ok": 8,
+      "ok": 9,
       "blockiert": 0,
-      "tage": 3
+      "tage": 4
     },
     "thueringer_allgemeine": {
       "ok": 0,
