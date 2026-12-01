@@ -7,10 +7,10 @@
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
+      "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft",
       "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
-      "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
@@ -58,8 +58,8 @@
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
       "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -186,10 +186,10 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
+      "KI3: stopp (KI3: stopp)",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "KI3: stopp (KI3: stopp)"
+      "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -262,21 +262,22 @@
     }
   },
   "2026-12-01": {
-    "rot": 1,
+    "rot": 2,
     "gelb": 0,
     "ki3_stopp": 0,
     "fehler": 0,
     "abgelaufen": 0,
-    "published": 0,
+    "published": 1,
     "gruende": [
+      "Sonderpruefung nicht bestanden",
       "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 10,
+      "groq_anfragen": 23,
       "ok": 0,
-      "groq_ok": 10,
+      "groq_ok": 23,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -284,19 +285,19 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 2,
-        "groq:openai/gpt-oss-120b": 8
+        "groq:openai/gpt-oss-20b": 3,
+        "groq:openai/gpt-oss-120b": 20
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 2202,
-          "frei_ab": 1796109716.0
+          "rest": 2110,
+          "frei_ab": 1796131393.9
         },
         "groq:openai/gpt-oss-120b": {
-          "rest": 3693,
-          "frei_ab": 1796109902.6
+          "rest": 2246,
+          "frei_ab": 1796131630.5
         }
       }
     }
@@ -310,7 +311,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 38.7,
+    "groq_schnitt_anfragen": 40.6,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -337,13 +338,13 @@
     },
     "bt_arbeit_soziales": {
       "ok": 0,
-      "blockiert": 12,
-      "tage": 6
+      "blockiert": 13,
+      "tage": 7
     },
     "bt_familie_senioren": {
       "ok": 2,
-      "blockiert": 17,
-      "tage": 6
+      "blockiert": 19,
+      "tage": 7
     },
     "bt_gesundheit": {
       "ok": 18,
@@ -352,12 +353,12 @@
     },
     "bt_haushalt": {
       "ok": 4,
-      "blockiert": 6,
-      "tage": 6
+      "blockiert": 7,
+      "tage": 7
     },
     "bt_hib": {
-      "ok": 23,
-      "blockiert": 14,
+      "ok": 24,
+      "blockiert": 15,
       "tage": 7
     },
     "bt_menschenrechte": {
@@ -372,8 +373,8 @@
     },
     "bt_recht_verbraucher": {
       "ok": 0,
-      "blockiert": 1,
-      "tage": 5
+      "blockiert": 3,
+      "tage": 6
     },
     "bt_umwelt_klima": {
       "ok": 12,
@@ -381,14 +382,14 @@
       "tage": 7
     },
     "bt_wirtschaft_energie": {
-      "ok": 5,
-      "blockiert": 6,
-      "tage": 6
+      "ok": 7,
+      "blockiert": 7,
+      "tage": 7
     },
     "bt_wohnen": {
       "ok": 0,
       "blockiert": 0,
-      "tage": 6
+      "tage": 7
     },
     "bundesagentur_arbeit": {
       "ok": 0,
@@ -417,7 +418,7 @@
     },
     "freie_presse": {
       "ok": 4,
-      "blockiert": 8,
+      "blockiert": 10,
       "tage": 4
     },
     "gerichte": {
@@ -516,17 +517,17 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 26,
-      "blockiert": 10,
+      "ok": 29,
+      "blockiert": 11,
       "tage": 7
     },
     "t_online": {
-      "ok": 34,
+      "ok": 37,
       "blockiert": 0,
       "tage": 7
     },
     "tagesschau": {
-      "ok": 41,
+      "ok": 42,
       "blockiert": 0,
       "tage": 7
     },
