@@ -261,16 +261,48 @@
       }
     }
   },
+  "2026-12-01": {
+    "rot": 0,
+    "gelb": 0,
+    "ki3_stopp": 0,
+    "fehler": 0,
+    "abgelaufen": 0,
+    "published": 0,
+    "gruende": [],
+    "anfragen": {
+      "anfragen": 0,
+      "groq_anfragen": 1,
+      "ok": 0,
+      "groq_ok": 1,
+      "r429": 0,
+      "groq_r429": 0,
+      "fehler": 0,
+      "groq_fehler": 0,
+      "leer": 0,
+      "groq_leer": 0,
+      "modelle": {
+        "groq:openai/gpt-oss-20b": 1
+      },
+      "limit": 50,
+      "groq_limit": 900,
+      "groq_fenster": {
+        "groq:openai/gpt-oss-20b": {
+          "rest": 1742,
+          "frei_ab": 1796091727.4
+        }
+      }
+    }
+  },
   "_kontingent": {
-    "tage": 6,
+    "tage": 7,
     "limit": 50,
-    "schnitt_anfragen": 11.7,
+    "schnitt_anfragen": 10.0,
     "max_anfragen": 50,
     "tage_am_limit": 1,
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 43.5,
+    "groq_schnitt_anfragen": 37.4,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -308,7 +340,7 @@
     "bt_gesundheit": {
       "ok": 17,
       "blockiert": 1,
-      "tage": 6
+      "tage": 7
     },
     "bt_haushalt": {
       "ok": 4,
@@ -317,8 +349,8 @@
     },
     "bt_hib": {
       "ok": 23,
-      "blockiert": 10,
-      "tage": 6
+      "blockiert": 12,
+      "tage": 7
     },
     "bt_menschenrechte": {
       "ok": 0,
@@ -391,39 +423,39 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 20,
+      "ok": 21,
       "blockiert": 7,
-      "tage": 6
+      "tage": 7
     },
     "l_iz": {
-      "ok": 33,
+      "ok": 39,
       "blockiert": 0,
-      "tage": 6
+      "tage": 7
     },
     "lr_online": {
-      "ok": 19,
+      "ok": 20,
       "blockiert": 10,
-      "tage": 6
+      "tage": 7
     },
     "mdr_sachsen": {
-      "ok": 21,
+      "ok": 27,
       "blockiert": 4,
-      "tage": 6
+      "tage": 7
     },
     "mdr_sachsen_anhalt": {
-      "ok": 25,
-      "blockiert": 1,
-      "tage": 5
-    },
-    "mdr_thueringen": {
-      "ok": 16,
-      "blockiert": 7,
+      "ok": 29,
+      "blockiert": 3,
       "tage": 6
     },
+    "mdr_thueringen": {
+      "ok": 20,
+      "blockiert": 8,
+      "tage": 7
+    },
     "moz": {
-      "ok": 11,
+      "ok": 14,
       "blockiert": 1,
-      "tage": 4
+      "tage": 5
     },
     "mz": {
       "ok": 2,
@@ -431,14 +463,14 @@
       "tage": 2
     },
     "nd_gesamt": {
-      "ok": 31,
+      "ok": 32,
       "blockiert": 0,
-      "tage": 6
+      "tage": 7
     },
     "ndr_mv": {
-      "ok": 14,
+      "ok": 17,
       "blockiert": 7,
-      "tage": 6
+      "tage": 7
     },
     "netzpolitik": {
       "ok": 9,
@@ -446,9 +478,9 @@
       "tage": 4
     },
     "nordkurier": {
-      "ok": 34,
+      "ok": 40,
       "blockiert": 1,
-      "tage": 6
+      "tage": 7
     },
     "ossl": {
       "ok": 0,
@@ -456,9 +488,9 @@
       "tage": 1
     },
     "rbb24": {
-      "ok": 32,
+      "ok": 38,
       "blockiert": 4,
-      "tage": 6
+      "tage": 7
     },
     "saechsische": {
       "ok": 0,
@@ -466,9 +498,9 @@
       "tage": 2
     },
     "schwulissimo": {
-      "ok": 33,
+      "ok": 35,
       "blockiert": 3,
-      "tage": 6
+      "tage": 7
     },
     "surplus_magazin": {
       "ok": 0,
@@ -476,14 +508,14 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 24,
+      "ok": 25,
       "blockiert": 10,
-      "tage": 6
+      "tage": 7
     },
     "t_online": {
-      "ok": 31,
+      "ok": 33,
       "blockiert": 0,
-      "tage": 6
+      "tage": 7
     },
     "tagesschau": {
       "ok": 36,
@@ -491,9 +523,9 @@
       "tage": 6
     },
     "taz_gesamt": {
-      "ok": 36,
+      "ok": 38,
       "blockiert": 0,
-      "tage": 6
+      "tage": 7
     },
     "test_de": {
       "ok": 1,
@@ -501,9 +533,9 @@
       "tage": 1
     },
     "test_de_alles": {
-      "ok": 17,
+      "ok": 18,
       "blockiert": 0,
-      "tage": 4
+      "tage": 5
     },
     "test_de_presse": {
       "ok": 9,
@@ -531,9 +563,9 @@
       "tage": 4
     },
     "volksstimme": {
-      "ok": 17,
-      "blockiert": 14,
-      "tage": 6
+      "ok": 18,
+      "blockiert": 15,
+      "tage": 7
     }
   }
 }
