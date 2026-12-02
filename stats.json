@@ -315,9 +315,9 @@
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 7,
+      "groq_anfragen": 8,
       "ok": 0,
-      "groq_ok": 7,
+      "groq_ok": 8,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -325,15 +325,15 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 2,
+        "groq:openai/gpt-oss-20b": 3,
         "groq:openai/gpt-oss-120b": 5
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 2213,
-          "frei_ab": 1796196095.4
+          "rest": 1710,
+          "frei_ab": 1796217677.9
         },
         "groq:openai/gpt-oss-120b": {
           "rest": 2104,
@@ -351,7 +351,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 36.5,
+    "groq_schnitt_anfragen": 36.6,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -378,13 +378,13 @@
     },
     "bt_arbeit_soziales": {
       "ok": 0,
-      "blockiert": 13,
-      "tage": 7
+      "blockiert": 14,
+      "tage": 8
     },
     "bt_familie_senioren": {
       "ok": 2,
-      "blockiert": 20,
-      "tage": 7
+      "blockiert": 22,
+      "tage": 8
     },
     "bt_gesundheit": {
       "ok": 20,
@@ -393,12 +393,12 @@
     },
     "bt_haushalt": {
       "ok": 4,
-      "blockiert": 7,
-      "tage": 7
+      "blockiert": 8,
+      "tage": 8
     },
     "bt_hib": {
-      "ok": 24,
-      "blockiert": 17,
+      "ok": 25,
+      "blockiert": 19,
       "tage": 8
     },
     "bt_menschenrechte": {
@@ -414,7 +414,7 @@
     "bt_recht_verbraucher": {
       "ok": 0,
       "blockiert": 3,
-      "tage": 6
+      "tage": 7
     },
     "bt_umwelt_klima": {
       "ok": 15,
@@ -423,13 +423,13 @@
     },
     "bt_wirtschaft_energie": {
       "ok": 8,
-      "blockiert": 9,
+      "blockiert": 10,
       "tage": 8
     },
     "bt_wohnen": {
       "ok": 0,
-      "blockiert": 0,
-      "tage": 7
+      "blockiert": 1,
+      "tage": 8
     },
     "bundesagentur_arbeit": {
       "ok": 0,
@@ -437,12 +437,12 @@
       "tage": 1
     },
     "destatis": {
-      "ok": 9,
+      "ok": 10,
       "blockiert": 0,
-      "tage": 4
+      "tage": 5
     },
     "deutschlandfunk": {
-      "ok": 33,
+      "ok": 36,
       "blockiert": 11,
       "tage": 8
     },
@@ -472,7 +472,7 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 29,
+      "ok": 30,
       "blockiert": 9,
       "tage": 8
     },
@@ -512,7 +512,7 @@
       "tage": 2
     },
     "nd_gesamt": {
-      "ok": 42,
+      "ok": 43,
       "blockiert": 0,
       "tage": 8
     },
@@ -557,8 +557,8 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 31,
-      "blockiert": 12,
+      "ok": 32,
+      "blockiert": 14,
       "tage": 8
     },
     "t_online": {
