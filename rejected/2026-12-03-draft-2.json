@@ -1,0 +1,87 @@
+{
+  "thema": "Todesfall im Mehrfamilienhaus",
+  "ressort": "wohnen",
+  "quellen": [
+    {
+      "titel": "Zwei Menschen in Spandauer Mehrfamilienhaus ums Leben gekommen",
+      "url": "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-spandau-zwei-toedlich-verletzte-festnahme-mordkommission.html",
+      "medium": "rbb24"
+    }
+  ],
+  "quellen_verworfen": 0,
+  "ablehnungsgruende": [
+    "KI2 rot/gelb-erschoepft"
+  ],
+  "abbruch": false,
+  "gelb_erschoepft": false,
+  "rot_korrekturen": 0,
+  "ki2_endampel": "rot",
+  "ki2_validierung": [
+    {
+      "ampel": "rot",
+      "gruende": [
+        "nur 7 von ~18 Saetzen geprueft"
+      ]
+    }
+  ],
+  "ki2": {
+    "ampel": "rot",
+    "titel_befund": "rot",
+    "saetze": [
+      {
+        "satz_nr": 0,
+        "befund": "rot",
+        "pruefposten": [
+          "P5"
+        ]
+      },
+      {
+        "satz_nr": 1,
+        "befund": "rot",
+        "pruefposten": [
+          "P5"
+        ]
+      },
+      {
+        "satz_nr": 2,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 3,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 4,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 5,
+        "befund": "rot",
+        "pruefposten": [
+          "P7"
+        ]
+      },
+      {
+        "satz_nr": 6,
+        "befund": "rot",
+        "pruefposten": [
+          "P7"
+        ]
+      }
+    ]
+  },
+  "special_checks": {
+    "bestaende": true,
+    "zahlen_fehler": 0,
+    "entities_fehler": 0,
+    "plagiat": false,
+    "injection": false,
+    "leer": false
+  },
+  "ki3": null,
+  "ki3_validierung": null,
+  "ki3_nachbesserung": false
+}
