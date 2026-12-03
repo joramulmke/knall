@@ -434,6 +434,37 @@ def test_groq_wartet_vorab_bei_knappem_minutenfenster(monkeypatch, tmp_path):
     assert ki.groq_wartezeit("groq:andere", "x", jetzt) == 0      # unbekanntes Modell
 
 
+def test_groq_wartet_vorab_bei_anfragen_pro_minute(monkeypatch, tmp_path):
+    ki, _, _ = _ki_setup(monkeypatch, tmp_path)
+    m = "groq:openai/gpt-oss-120b"
+    jetzt = ki.time.time()
+    for _ in range(ki.GROQ_RPM - 1):
+        ki._zaehle("anfragen", m, groq=True)
+    assert ki.groq_wartezeit(m, "x", jetzt) == 0                 # noch eine frei
+    ki._zaehle("anfragen", m, groq=True)
+    assert 55 < ki.groq_wartezeit(m, "x", jetzt) <= 62           # Minute voll
+    assert ki.groq_wartezeit(m, "x", jetzt + 62) == 0            # Fenster vorbei
+    assert ki.groq_wartezeit("groq:openai/gpt-oss-20b", "x", jetzt) == 0   # pro Modell
+
+
+def test_groq_tageslimit_pro_modell(monkeypatch, tmp_path):
+    ki, _, _ = _ki_setup(monkeypatch, tmp_path)
+    monkeypatch.setenv("GROQ_API_KEY", "g")
+    monkeypatch.delenv("KI_GROQ_MODELS", raising=False)
+    monkeypatch.setattr(ki, "available_groq_models", lambda: None)
+    voll, frei = "groq:openai/gpt-oss-120b", "groq:openai/gpt-oss-20b"
+    z = ki.zaehler()
+    z["modelle"][voll] = ki.GROQ_TAGESLIMIT
+    (tmp_path / "anfragen.json").write_text(ki.json.dumps(z))
+    assert ki.groq_rest(voll) == 0 and ki.groq_rest(frei) == ki.GROQ_TAGESLIMIT
+    kette = ki.model_chain(voll, [frei])
+    assert voll not in kette and kette[0] == frei
+    # Header meldet weniger verbleibende Tagesanfragen → zählt
+    ki._merke_groq_fenster(frei, {"x-ratelimit-remaining-tokens": "8000",
+                                  "x-ratelimit-remaining-requests": "3"})
+    assert ki.groq_rest(frei) == 3
+
+
 def test_themengruppen_vor_ki0():
     import ki_client as ki
     items = {

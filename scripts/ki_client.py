@@ -46,6 +46,14 @@ v9 (Groq zuerst):
 - Ist GROQ_API_KEY gesetzt, laufen auch KI0 und KI1 zuerst über Groq. Die
   OpenRouter-Modelle (Gemma, dann Fallbacks) folgen erst danach — die
   Gratis-Modelle dort waren fast immer gedrosselt (429).
+
+v10 (Groq-Limits pro Modell, ab 14.12.2026: 10 Anfragen/Minute, 100/Tag):
+- KNALL_GROQ_TAGESLIMIT gilt jetzt PRO MODELL (Default 90, Puffer zu 100).
+  Ein ausgeschöpftes Modell fällt aus der Kette, die anderen bleiben.
+  Meldet Groq per Header weniger verbleibende Tagesanfragen, zählt das.
+- Vorab-Drosselung auch für Anfragen pro Minute (KNALL_GROQ_RPM, Default 9):
+  Sind im letzten 60-s-Fenster schon so viele Anfragen an das Modell gegangen,
+  wird bis zum Freiwerden gewartet statt in eine 429 zu laufen.
 """
 import os
 import re
@@ -76,7 +84,8 @@ DEFAULT_GROQ_AUSWAHL = ["groq:openai/gpt-oss-20b", "groq:openai/gpt-oss-120b"]
 GROQ_TPM_VERSUCHE = 3            # Token-pro-Minute-Limit: so oft die genannte Wartezeit abwarten
 GROQ_TPM_MAX_WARTEN = 65
 GROQ = "groq:"
-GROQ_TAGESLIMIT = int(os.environ.get("KNALL_GROQ_TAGESLIMIT") or 900)
+GROQ_TAGESLIMIT = int(os.environ.get("KNALL_GROQ_TAGESLIMIT") or 90)   # pro Modell
+GROQ_RPM = int(os.environ.get("KNALL_GROQ_RPM") or 9)                    # pro Modell
 # Eigene Kennung: Groq (Cloudflare) sperrt die Python-Standardkennung
 # "Python-urllib" mit HTTP 403 / "error code: 1010".
 USER_AGENT = "knall-pipeline/1.0"
@@ -161,6 +170,11 @@ def _zaehle(art, model=None, groq=False):
     z[art] = z.get(art, 0) + 1
     if art.endswith("anfragen") and model:
         z["modelle"][model] = z["modelle"].get(model, 0) + 1
+    if art == "groq_anfragen" and model:
+        # Zeitpunkte der letzten Minute (für die Anfragen-pro-Minute-Drosselung)
+        jetzt = time.time()
+        zeiten = z.setdefault("groq_zeiten", {}).get(model, [])
+        z["groq_zeiten"][model] = [t for t in zeiten if t > jetzt - 60] + [round(jetzt, 1)]
     f = _zaehler_pfad()
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(z, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -184,8 +198,22 @@ def budget_rest():
     return max(0, TAGESLIMIT - zaehler()["anfragen"])
 
 
-def groq_rest():
-    return max(0, GROQ_TAGESLIMIT - zaehler()["groq_anfragen"])
+def alle_groq_modelle():
+    if not os.environ.get("GROQ_API_KEY"):
+        return []
+    return list(dict.fromkeys(groq_modelle() + groq_modelle(schreiben=True) + DEFAULT_GROQ_AUSWAHL))
+
+
+def groq_rest(model=None):
+    """Verbleibende Groq-Anfragen heute: pro Modell, ohne Modell die Summe."""
+    z = zaehler()
+    if model is None:
+        return sum(groq_rest(m) for m in alle_groq_modelle())
+    rest = GROQ_TAGESLIMIT - z["modelle"].get(model, 0)
+    tag_rest = z.get("groq_fenster", {}).get(model, {}).get("tag_rest")
+    if tag_rest is not None:
+        rest = min(rest, tag_rest)
+    return max(0, rest)
 
 
 def budget_verfuegbar():
@@ -271,10 +299,10 @@ def model_chain(primary, backup=None):
     if any(ist_groq(m) for m in chain):
         if not os.environ.get("GROQ_API_KEY"):
             chain = [m for m in chain if not ist_groq(m)]
-        elif groq_rest() <= 0:
-            print("  Groq-Tageskontingent aufgebraucht — nur OpenRouter")
-            chain = [m for m in chain if not ist_groq(m)]
         else:
+            for m in [m for m in chain if ist_groq(m) and groq_rest(m) <= 0]:
+                print(f"  Groq-Tageskontingent fuer {m} aufgebraucht — uebersprungen")
+            chain = [m for m in chain if not ist_groq(m) or groq_rest(m) > 0]
             gavail = available_groq_models()
             if gavail:
                 for m in [m for m in chain if ist_groq(m) and m[len(GROQ):] not in gavail]:
@@ -324,8 +352,8 @@ def _post_groq(model, prompt, max_tokens, temperature):
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         raise GroqUebersprungen("GROQ_API_KEY fehlt")
-    if groq_rest() <= 0:
-        raise GroqUebersprungen(f"Groq-Tageszaehler: {GROQ_TAGESLIMIT} Anfragen erreicht")
+    if groq_rest(model) <= 0:
+        raise GroqUebersprungen(f"Groq-Tageszaehler fuer {model}: Limit erreicht")
     _warte_auf_groq_fenster(model, prompt)
     _zaehle("anfragen", model, groq=True)
     name = model[len(GROQ):]
@@ -400,31 +428,41 @@ def _merke_groq_fenster(model, headers):
         return
     reset = _dauer_s(headers.get("x-ratelimit-reset-tokens"))
     z = zaehler()
-    z.setdefault("groq_fenster", {})[model] = {
+    fenster = {
         "rest": rest,
         "frei_ab": round(time.time() + (reset or 60), 1),
     }
+    try:   # bei Groq: verbleibende Anfragen des TAGES (nicht der Minute)
+        fenster["tag_rest"] = int(headers.get("x-ratelimit-remaining-requests"))
+    except (TypeError, ValueError):
+        pass
+    z.setdefault("groq_fenster", {})[model] = fenster
     f = _zaehler_pfad()
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(z, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def groq_wartezeit(model, prompt, jetzt=None):
-    """Sekunden, die vor der nächsten Groq-Anfrage zu warten sind (0 = sofort)."""
-    fenster = zaehler().get("groq_fenster", {}).get(model)
-    if not fenster:
-        return 0
+    """Sekunden, die vor der nächsten Groq-Anfrage zu warten sind (0 = sofort).
+    Berücksichtigt Token pro Minute (Header) und Anfragen pro Minute (eigene Zeiten)."""
+    z = zaehler()
     jetzt = time.time() if jetzt is None else jetzt
-    bedarf = len(prompt) // GROQ_ZEICHEN_PRO_TOKEN + GROQ_TPM_PUFFER
-    if fenster.get("rest", 0) >= bedarf or fenster.get("frei_ab", 0) <= jetzt:
-        return 0
-    return min(GROQ_TPM_MAX_WARTEN, fenster["frei_ab"] - jetzt + 1)
+    warten = 0
+    zeiten = sorted(t for t in z.get("groq_zeiten", {}).get(model, []) if t > jetzt - 60)
+    if len(zeiten) >= GROQ_RPM:
+        warten = zeiten[-GROQ_RPM] + 60 - jetzt + 1
+    fenster = z.get("groq_fenster", {}).get(model)
+    if fenster:
+        bedarf = len(prompt) // GROQ_ZEICHEN_PRO_TOKEN + GROQ_TPM_PUFFER
+        if fenster.get("rest", 0) < bedarf and fenster.get("frei_ab", 0) > jetzt:
+            warten = max(warten, fenster["frei_ab"] - jetzt + 1)
+    return min(GROQ_TPM_MAX_WARTEN, warten) if warten > 0 else 0
 
 
 def _warte_auf_groq_fenster(model, prompt):
     w = groq_wartezeit(model, prompt)
     if w > 0:
-        print(f"  Groq-Minutenlimit fast erreicht ({model}) — warte {w:.0f} s")
+        print(f"  Groq-Minutenlimit (Token/Anfragen) fast erreicht ({model}) — warte {w:.0f} s")
         time.sleep(w)
 
 
@@ -475,9 +513,9 @@ def llm_call(prompt, model=None, max_tokens=DEFAULT_MAX_TOKENS, temperature=0.3)
                 groq = ist_groq(chain_model)
                 _zaehle("r429" if exc.code == 429 else "fehler", groq=groq)
                 if groq and (exc.code in (401, 403, 413) or (exc.code == 429 and _is_daily_quota(body))):
-                    # Groq-Tageslimit, Schlüsselproblem oder Anfrage zu groß fürs Gratis-Limit:
-                    # Groq überspringen, OpenRouter übernimmt.
-                    print(f"  Groq HTTP {exc.code} bei {chain_model}: {body} — weiter ohne Groq")
+                    # Groq-Tageslimit (gilt pro Modell), Schlüsselproblem oder Anfrage zu
+                    # groß fürs Gratis-Limit: dieses Modell überspringen, nächstes in der Kette.
+                    print(f"  Groq HTTP {exc.code} bei {chain_model}: {body} — naechstes Modell")
                     if exc.code != 413 and "1010" not in body:
                         sperre_modell(chain_model, 24 * 3600)
                     last_error = RuntimeError(f"Groq HTTP {exc.code}: {body}")
