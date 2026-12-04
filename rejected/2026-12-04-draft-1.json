@@ -1,0 +1,109 @@
+{
+  "thema": "Militarisierung des Gesundheitswesens",
+  "ressort": "kohle",
+  "quellen": [
+    {
+      "titel": "Debatte: Militarisierung des Gesundheitswesens | Krankenhaus statt Kaserne (Teil 1)",
+      "url": "https://www.nd-aktuell.de/artikel/1204335.debatte-militarisierung-des-gesundheitswesens-krankenhaus-statt-kaserne-teil.html",
+      "medium": "nd"
+    }
+  ],
+  "quellen_verworfen": 0,
+  "ablehnungsgruende": [
+    "KI2 rot/gelb-erschoepft"
+  ],
+  "abbruch": false,
+  "gelb_erschoepft": false,
+  "rot_korrekturen": 2,
+  "ki2_endampel": "rot",
+  "ki2_validierung": [
+    {
+      "ampel": "rot",
+      "gruende": []
+    },
+    {
+      "ampel": "rot",
+      "gruende": []
+    },
+    {
+      "ampel": "rot",
+      "gruende": []
+    }
+  ],
+  "ki2": {
+    "ampel": "rot",
+    "titel_befund": "rot",
+    "saetze": [
+      {
+        "satz_nr": 0,
+        "befund": "rot",
+        "pruefposten": [
+          "P1"
+        ]
+      },
+      {
+        "satz_nr": 1,
+        "befund": "rot",
+        "pruefposten": [
+          "P3"
+        ]
+      },
+      {
+        "satz_nr": 2,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 3,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 4,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 5,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 6,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 7,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 8,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 9,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 10,
+        "befund": "ok",
+        "pruefposten": []
+      }
+    ]
+  },
+  "special_checks": {
+    "bestaende": true,
+    "zahlen_fehler": 0,
+    "entities_fehler": 0,
+    "plagiat": false,
+    "injection": false,
+    "leer": false
+  },
+  "ki3": null,
+  "ki3_validierung": null,
+  "ki3_nachbesserung": false
+}

@@ -385,21 +385,23 @@
     }
   },
   "2026-12-04": {
-    "rot": 1,
+    "rot": 3,
     "gelb": 0,
     "ki3_stopp": 0,
     "fehler": 0,
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
-      "Sonderpruefung nicht bestanden"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 8,
+      "groq_anfragen": 25,
       "ok": 0,
-      "groq_ok": 8,
+      "groq_ok": 25,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -407,19 +409,19 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 1,
-        "groq:openai/gpt-oss-120b": 7
+        "groq:openai/gpt-oss-20b": 2,
+        "groq:openai/gpt-oss-120b": 23
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 2100,
-          "frei_ab": 1796350888.7
+          "rest": 2082,
+          "frei_ab": 1796368916.1
         },
         "groq:openai/gpt-oss-120b": {
-          "rest": 4264,
-          "frei_ab": 1796351058.1
+          "rest": 2467,
+          "frei_ab": 1796369399.2
         }
       }
     }
@@ -433,7 +435,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 33.5,
+    "groq_schnitt_anfragen": 35.2,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -469,19 +471,19 @@
       "tage": 9
     },
     "bt_gesundheit": {
-      "ok": 22,
+      "ok": 23,
       "blockiert": 4,
       "tage": 10
     },
     "bt_haushalt": {
-      "ok": 6,
+      "ok": 7,
       "blockiert": 10,
-      "tage": 9
+      "tage": 10
     },
     "bt_hib": {
-      "ok": 30,
+      "ok": 31,
       "blockiert": 21,
-      "tage": 9
+      "tage": 10
     },
     "bt_menschenrechte": {
       "ok": 0,
@@ -491,7 +493,7 @@
     "bt_petitionen": {
       "ok": 0,
       "blockiert": 0,
-      "tage": 9
+      "tage": 10
     },
     "bt_recht_verbraucher": {
       "ok": 0,
@@ -500,13 +502,13 @@
     },
     "bt_umwelt_klima": {
       "ok": 18,
-      "blockiert": 7,
-      "tage": 9
+      "blockiert": 8,
+      "tage": 10
     },
     "bt_wirtschaft_energie": {
       "ok": 9,
-      "blockiert": 13,
-      "tage": 9
+      "blockiert": 14,
+      "tage": 10
     },
     "bt_wohnen": {
       "ok": 1,
@@ -524,8 +526,8 @@
       "tage": 6
     },
     "deutschlandfunk": {
-      "ok": 43,
-      "blockiert": 13,
+      "ok": 45,
+      "blockiert": 14,
       "tage": 10
     },
     "dgb_pm": {
@@ -540,8 +542,8 @@
     },
     "freie_presse": {
       "ok": 5,
-      "blockiert": 10,
-      "tage": 5
+      "blockiert": 11,
+      "tage": 6
     },
     "gerichte": {
       "ok": 2,
@@ -554,8 +556,8 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 35,
-      "blockiert": 12,
+      "ok": 37,
+      "blockiert": 14,
       "tage": 10
     },
     "l_iz": {
@@ -565,7 +567,7 @@
     },
     "lr_online": {
       "ok": 37,
-      "blockiert": 13,
+      "blockiert": 15,
       "tage": 10
     },
     "mdr_sachsen": {
@@ -579,7 +581,7 @@
       "tage": 9
     },
     "mdr_thueringen": {
-      "ok": 29,
+      "ok": 31,
       "blockiert": 13,
       "tage": 10
     },
@@ -594,7 +596,7 @@
       "tage": 2
     },
     "nd_gesamt": {
-      "ok": 50,
+      "ok": 55,
       "blockiert": 0,
       "tage": 10
     },
@@ -629,7 +631,7 @@
       "tage": 2
     },
     "schwulissimo": {
-      "ok": 53,
+      "ok": 56,
       "blockiert": 3,
       "tage": 10
     },
@@ -639,24 +641,24 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 36,
-      "blockiert": 16,
-      "tage": 9
+      "ok": 37,
+      "blockiert": 18,
+      "tage": 10
     },
     "t_online": {
-      "ok": 50,
+      "ok": 55,
       "blockiert": 0,
       "tage": 10
     },
     "tagesschau": {
-      "ok": 57,
+      "ok": 60,
       "blockiert": 0,
       "tage": 10
     },
     "taz_gesamt": {
-      "ok": 53,
+      "ok": 58,
       "blockiert": 0,
-      "tage": 9
+      "tage": 10
     },
     "test_de": {
       "ok": 1,
@@ -664,9 +666,9 @@
       "tage": 1
     },
     "test_de_alles": {
-      "ok": 24,
-      "blockiert": 1,
-      "tage": 7
+      "ok": 29,
+      "blockiert": 2,
+      "tage": 8
     },
     "test_de_presse": {
       "ok": 9,
@@ -695,7 +697,7 @@
     },
     "volksstimme": {
       "ok": 33,
-      "blockiert": 17,
+      "blockiert": 19,
       "tage": 10
     }
   }
