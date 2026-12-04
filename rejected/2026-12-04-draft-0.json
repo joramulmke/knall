@@ -1,0 +1,100 @@
+{
+  "thema": "Leipzig NGG Arbeitszeit",
+  "ressort": "kohle",
+  "quellen": [
+    {
+      "titel": "Tausenden Beschäftigten in Leipzig drohen Arbeitstage von über zwölf Stunden",
+      "url": "https://www.l-iz.de/melder/wortmelder/2026/12/tausenden-beschaeftigten-in-leipzig-drohen-arbeitstage-von-ueber-zwoelf-stunden-677821",
+      "medium": "Leipziger Internet Zeitung"
+    },
+    {
+      "titel": "Indien: Zehntausende gegen Modi-Regierung",
+      "url": "https://www.jungewelt.de/artikel/534569.indien-zehntausende-gegen-modi-regierung.html",
+      "medium": "junge Welt"
+    }
+  ],
+  "quellen_verworfen": 0,
+  "ablehnungsgruende": [
+    "Sonderpruefung nicht bestanden"
+  ],
+  "abbruch": false,
+  "gelb_erschoepft": false,
+  "rot_korrekturen": 2,
+  "ki2_endampel": "gruen",
+  "ki2_validierung": [
+    {
+      "ampel": "rot",
+      "gruende": []
+    },
+    {
+      "ampel": "rot",
+      "gruende": []
+    },
+    {
+      "ampel": "gruen",
+      "gruende": []
+    }
+  ],
+  "ki2": {
+    "ampel": "gruen",
+    "titel_befund": "ok",
+    "saetze": [
+      {
+        "satz_nr": 0,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 1,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 2,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 3,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 4,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 5,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 6,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 7,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 8,
+        "befund": "ok",
+        "pruefposten": []
+      }
+    ]
+  },
+  "special_checks": {
+    "bestaende": false,
+    "zahlen_fehler": 0,
+    "entities_fehler": 1,
+    "plagiat": false,
+    "injection": false,
+    "leer": false
+  },
+  "ki3": null,
+  "ki3_validierung": null,
+  "ki3_nachbesserung": false
+}

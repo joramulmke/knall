@@ -384,16 +384,56 @@
       }
     }
   },
+  "2026-12-04": {
+    "rot": 1,
+    "gelb": 0,
+    "ki3_stopp": 0,
+    "fehler": 0,
+    "abgelaufen": 0,
+    "published": 0,
+    "gruende": [
+      "Sonderpruefung nicht bestanden"
+    ],
+    "warnung_rot_quote": true,
+    "anfragen": {
+      "anfragen": 0,
+      "groq_anfragen": 8,
+      "ok": 0,
+      "groq_ok": 8,
+      "r429": 0,
+      "groq_r429": 0,
+      "fehler": 0,
+      "groq_fehler": 0,
+      "leer": 0,
+      "groq_leer": 0,
+      "modelle": {
+        "groq:openai/gpt-oss-20b": 1,
+        "groq:openai/gpt-oss-120b": 7
+      },
+      "limit": 50,
+      "groq_limit": 900,
+      "groq_fenster": {
+        "groq:openai/gpt-oss-20b": {
+          "rest": 2100,
+          "frei_ab": 1796350888.7
+        },
+        "groq:openai/gpt-oss-120b": {
+          "rest": 4264,
+          "frei_ab": 1796351058.1
+        }
+      }
+    }
+  },
   "_kontingent": {
-    "tage": 9,
+    "tage": 10,
     "limit": 50,
-    "schnitt_anfragen": 7.8,
+    "schnitt_anfragen": 7.0,
     "max_anfragen": 50,
     "tage_am_limit": 1,
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 36.3,
+    "groq_schnitt_anfragen": 33.5,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -430,8 +470,8 @@
     },
     "bt_gesundheit": {
       "ok": 22,
-      "blockiert": 3,
-      "tage": 9
+      "blockiert": 4,
+      "tage": 10
     },
     "bt_haushalt": {
       "ok": 6,
@@ -484,9 +524,9 @@
       "tage": 6
     },
     "deutschlandfunk": {
-      "ok": 40,
+      "ok": 43,
       "blockiert": 13,
-      "tage": 9
+      "tage": 10
     },
     "dgb_pm": {
       "ok": 1,
@@ -514,39 +554,39 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 33,
+      "ok": 35,
       "blockiert": 12,
-      "tage": 9
+      "tage": 10
     },
     "l_iz": {
-      "ok": 51,
+      "ok": 57,
       "blockiert": 0,
-      "tage": 9
+      "tage": 10
     },
     "lr_online": {
-      "ok": 34,
+      "ok": 37,
       "blockiert": 13,
-      "tage": 9
+      "tage": 10
     },
     "mdr_sachsen": {
-      "ok": 30,
-      "blockiert": 8,
-      "tage": 9
+      "ok": 35,
+      "blockiert": 9,
+      "tage": 10
     },
     "mdr_sachsen_anhalt": {
-      "ok": 37,
+      "ok": 43,
       "blockiert": 6,
-      "tage": 8
+      "tage": 9
     },
     "mdr_thueringen": {
       "ok": 29,
-      "blockiert": 11,
-      "tage": 9
+      "blockiert": 13,
+      "tage": 10
     },
     "moz": {
-      "ok": 25,
-      "blockiert": 2,
-      "tage": 7
+      "ok": 30,
+      "blockiert": 3,
+      "tage": 8
     },
     "mz": {
       "ok": 2,
@@ -554,24 +594,24 @@
       "tage": 2
     },
     "nd_gesamt": {
-      "ok": 49,
+      "ok": 50,
       "blockiert": 0,
-      "tage": 9
+      "tage": 10
     },
     "ndr_mv": {
-      "ok": 19,
+      "ok": 22,
       "blockiert": 9,
-      "tage": 9
+      "tage": 10
     },
     "netzpolitik": {
-      "ok": 11,
+      "ok": 12,
       "blockiert": 0,
-      "tage": 6
+      "tage": 7
     },
     "nordkurier": {
-      "ok": 50,
-      "blockiert": 1,
-      "tage": 9
+      "ok": 54,
+      "blockiert": 3,
+      "tage": 10
     },
     "ossl": {
       "ok": 0,
@@ -579,9 +619,9 @@
       "tage": 1
     },
     "rbb24": {
-      "ok": 50,
+      "ok": 56,
       "blockiert": 4,
-      "tage": 9
+      "tage": 10
     },
     "saechsische": {
       "ok": 0,
@@ -589,9 +629,9 @@
       "tage": 2
     },
     "schwulissimo": {
-      "ok": 51,
+      "ok": 53,
       "blockiert": 3,
-      "tage": 9
+      "tage": 10
     },
     "surplus_magazin": {
       "ok": 0,
@@ -604,14 +644,14 @@
       "tage": 9
     },
     "t_online": {
-      "ok": 49,
+      "ok": 50,
       "blockiert": 0,
-      "tage": 9
+      "tage": 10
     },
     "tagesschau": {
-      "ok": 54,
+      "ok": 57,
       "blockiert": 0,
-      "tage": 9
+      "tage": 10
     },
     "taz_gesamt": {
       "ok": 53,
@@ -654,9 +694,9 @@
       "tage": 4
     },
     "volksstimme": {
-      "ok": 31,
+      "ok": 33,
       "blockiert": 17,
-      "tage": 9
+      "tage": 10
     }
   }
 }
