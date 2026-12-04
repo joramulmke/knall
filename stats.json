@@ -390,7 +390,7 @@
     "ki3_stopp": 0,
     "fehler": 0,
     "abgelaufen": 0,
-    "published": 1,
+    "published": 2,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
       "Sonderpruefung nicht bestanden",
@@ -399,9 +399,9 @@
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 32,
+      "groq_anfragen": 36,
       "ok": 0,
-      "groq_ok": 32,
+      "groq_ok": 36,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -409,19 +409,19 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 3,
-        "groq:openai/gpt-oss-120b": 29
+        "groq:openai/gpt-oss-20b": 4,
+        "groq:openai/gpt-oss-120b": 32
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 1964,
-          "frei_ab": 1796390471.3
+          "rest": 2046,
+          "frei_ab": 1796412009.4
         },
         "groq:openai/gpt-oss-120b": {
-          "rest": 1961,
-          "frei_ab": 1796390574.6
+          "rest": 4794,
+          "frei_ab": 1796412038.1
         }
       }
     }
@@ -435,7 +435,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 35.9,
+    "groq_schnitt_anfragen": 36.3,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -467,7 +467,7 @@
     },
     "bt_familie_senioren": {
       "ok": 4,
-      "blockiert": 29,
+      "blockiert": 31,
       "tage": 10
     },
     "bt_gesundheit": {
@@ -476,13 +476,13 @@
       "tage": 10
     },
     "bt_haushalt": {
-      "ok": 7,
-      "blockiert": 12,
+      "ok": 8,
+      "blockiert": 13,
       "tage": 10
     },
     "bt_hib": {
       "ok": 33,
-      "blockiert": 23,
+      "blockiert": 24,
       "tage": 10
     },
     "bt_menschenrechte": {
@@ -512,7 +512,7 @@
     },
     "bt_wohnen": {
       "ok": 1,
-      "blockiert": 5,
+      "blockiert": 6,
       "tage": 10
     },
     "bundesagentur_arbeit": {
