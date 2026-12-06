@@ -481,9 +481,9 @@
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 21,
+      "groq_anfragen": 22,
       "ok": 0,
-      "groq_ok": 21,
+      "groq_ok": 22,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -491,15 +491,15 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 3,
+        "groq:openai/gpt-oss-20b": 4,
         "groq:openai/gpt-oss-120b": 18
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 2038,
-          "frei_ab": 1796563246.9
+          "rest": 1847,
+          "frei_ab": 1796584824.7
         },
         "groq:openai/gpt-oss-120b": {
           "rest": 4938,
@@ -517,7 +517,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 35.5,
+    "groq_schnitt_anfragen": 35.6,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -549,7 +549,7 @@
     },
     "bt_familie_senioren": {
       "ok": 4,
-      "blockiert": 37,
+      "blockiert": 39,
       "tage": 12
     },
     "bt_gesundheit": {
@@ -559,7 +559,7 @@
     },
     "bt_haushalt": {
       "ok": 10,
-      "blockiert": 18,
+      "blockiert": 19,
       "tage": 12
     },
     "bt_hib": {
@@ -594,7 +594,7 @@
     },
     "bt_wohnen": {
       "ok": 1,
-      "blockiert": 11,
+      "blockiert": 12,
       "tage": 12
     },
     "bundesagentur_arbeit": {
