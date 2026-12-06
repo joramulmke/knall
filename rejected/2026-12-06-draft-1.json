@@ -1,0 +1,114 @@
+{
+  "thema": "Befristungen im Arbeitsrecht",
+  "ressort": "kohle",
+  "quellen": [
+    {
+      "titel": "Arbeitsrecht: Joghurt oder Schwei(t)zer Käse",
+      "url": "https://www.jungewelt.de/artikel/534620.arbeitsrecht-joghurt-oder-schwei-t-zer-käse.html",
+      "medium": "junge Welt"
+    }
+  ],
+  "quellen_verworfen": 0,
+  "ablehnungsgruende": [
+    "KI2 rot/gelb-erschoepft"
+  ],
+  "abbruch": false,
+  "gelb_erschoepft": false,
+  "rot_korrekturen": 2,
+  "ki2_endampel": "rot",
+  "ki2_validierung": [
+    {
+      "ampel": "rot",
+      "gruende": []
+    },
+    {
+      "ampel": "rot",
+      "gruende": []
+    },
+    {
+      "ampel": "rot",
+      "gruende": []
+    }
+  ],
+  "ki2": {
+    "ampel": "rot",
+    "titel_befund": "ok",
+    "saetze": [
+      {
+        "satz_nr": 0,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 1,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 2,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 3,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 4,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 5,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 6,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 7,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 8,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 9,
+        "befund": "rot",
+        "pruefposten": [
+          "P4"
+        ]
+      },
+      {
+        "satz_nr": 10,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 11,
+        "befund": "rot",
+        "pruefposten": [
+          "P3"
+        ]
+      }
+    ]
+  },
+  "special_checks": {
+    "bestaende": false,
+    "zahlen_fehler": 2,
+    "entities_fehler": 0,
+    "plagiat": false,
+    "injection": false,
+    "leer": false
+  },
+  "ki3": null,
+  "ki3_validierung": null,
+  "ki3_nachbesserung": false
+}
