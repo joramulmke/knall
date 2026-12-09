@@ -9,8 +9,8 @@
     "gruende": [
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
       "KI2 rot/gelb-erschoepft",
+      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
       "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
@@ -55,10 +55,10 @@
     "published": 2,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft",
       "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
@@ -145,8 +145,8 @@
     "published": 1,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden"
+      "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -310,8 +310,8 @@
     "abgelaufen": 0,
     "published": 1,
     "gruende": [
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -393,8 +393,8 @@
     "published": 2,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden"
+      "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -597,9 +597,9 @@
     ],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 10,
+      "groq_anfragen": 11,
       "ok": 0,
-      "groq_ok": 10,
+      "groq_ok": 11,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -607,15 +607,15 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 3,
+        "groq:openai/gpt-oss-20b": 4,
         "groq:openai/gpt-oss-120b": 7
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 2222,
-          "frei_ab": 1796822452.9
+          "rest": 2121,
+          "frei_ab": 1796844013.0
         },
         "groq:openai/gpt-oss-120b": {
           "rest": 2029,
@@ -633,7 +633,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 31.9,
+    "groq_schnitt_anfragen": 32.0,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -660,11 +660,11 @@
     },
     "bt_arbeit_soziales": {
       "ok": 0,
-      "blockiert": 12,
+      "blockiert": 13,
       "tage": 14
     },
     "bt_familie_senioren": {
-      "ok": 5,
+      "ok": 7,
       "blockiert": 46,
       "tage": 14
     },
@@ -709,8 +709,8 @@
       "tage": 14
     },
     "bt_wohnen": {
-      "ok": 1,
-      "blockiert": 20,
+      "ok": 2,
+      "blockiert": 21,
       "tage": 14
     },
     "bundesagentur_arbeit": {
