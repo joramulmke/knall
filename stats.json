@@ -9,8 +9,8 @@
     "gruende": [
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
       "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
@@ -55,10 +55,10 @@
     "published": 2,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
       "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
@@ -145,8 +145,8 @@
     "published": 1,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -310,8 +310,8 @@
     "abgelaufen": 0,
     "published": 1,
     "gruende": [
-      "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden"
+      "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -393,8 +393,8 @@
     "published": 2,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -597,9 +597,9 @@
     ],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 9,
+      "groq_anfragen": 10,
       "ok": 0,
-      "groq_ok": 9,
+      "groq_ok": 10,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -607,15 +607,15 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 2,
+        "groq:openai/gpt-oss-20b": 3,
         "groq:openai/gpt-oss-120b": 7
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 2068,
-          "frei_ab": 1796800914.9
+          "rest": 2222,
+          "frei_ab": 1796822452.9
         },
         "groq:openai/gpt-oss-120b": {
           "rest": 2029,
@@ -660,11 +660,11 @@
     },
     "bt_arbeit_soziales": {
       "ok": 0,
-      "blockiert": 14,
+      "blockiert": 12,
       "tage": 14
     },
     "bt_familie_senioren": {
-      "ok": 4,
+      "ok": 5,
       "blockiert": 46,
       "tage": 14
     },
@@ -675,11 +675,11 @@
     },
     "bt_haushalt": {
       "ok": 9,
-      "blockiert": 26,
+      "blockiert": 27,
       "tage": 14
     },
     "bt_hib": {
-      "ok": 43,
+      "ok": 47,
       "blockiert": 34,
       "tage": 14
     },
@@ -699,18 +699,18 @@
       "tage": 14
     },
     "bt_umwelt_klima": {
-      "ok": 18,
+      "ok": 19,
       "blockiert": 13,
       "tage": 14
     },
     "bt_wirtschaft_energie": {
-      "ok": 11,
-      "blockiert": 28,
+      "ok": 12,
+      "blockiert": 29,
       "tage": 14
     },
     "bt_wohnen": {
       "ok": 1,
-      "blockiert": 18,
+      "blockiert": 20,
       "tage": 14
     },
     "bundesagentur_arbeit": {
@@ -759,7 +759,7 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 53,
+      "ok": 56,
       "blockiert": 25,
       "tage": 14
     },
@@ -905,7 +905,7 @@
     },
     "volksstimme": {
       "ok": 46,
-      "blockiert": 30,
+      "blockiert": 31,
       "tage": 14
     }
   }
