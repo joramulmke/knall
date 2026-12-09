@@ -1,0 +1,155 @@
+{
+  "thema": "AfD‑Ministerpräsident in Sachsen‑Anhalt",
+  "ressort": "alle-gleich",
+  "quellen": [
+    {
+      "titel": "Nach Wahl in Sachsen-Anhalt: Merz setzt auf die Institutionen der Demokratie",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/reaktionen-wahl-siegmund-100.html",
+      "medium": "tagesschau.de"
+    },
+    {
+      "titel": "Tausende demonstrieren bundesweit gegen AfD-Regierung in Sachsen-Anhalt",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/afd-sachsen-anhalt-protest-100.html",
+      "medium": "tagesschau.de"
+    },
+    {
+      "titel": "Thüringens Ministerpräsident Mario Voigt: \"Die Achse Höcke-Siegmund darf Thüringen nicht schwächen\"",
+      "url": "https://www.mdr.de/nachrichten/thueringen/ministerpraesidentenwahl-sachsen-anhalt-fazit-brombeere,mario-voigt-328.html",
+      "medium": "MDR"
+    }
+  ],
+  "quellen_verworfen": 0,
+  "ablehnungsgruende": [
+    "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)"
+  ],
+  "abbruch": false,
+  "gelb_erschoepft": false,
+  "rot_korrekturen": 2,
+  "ki2_endampel": "gruen",
+  "ki2_validierung": [
+    {
+      "ampel": "rot",
+      "gruende": []
+    },
+    {
+      "ampel": "rot",
+      "gruende": []
+    },
+    {
+      "ampel": "gruen",
+      "gruende": []
+    }
+  ],
+  "ki2": {
+    "ampel": "gruen",
+    "titel_befund": "ok",
+    "saetze": [
+      {
+        "satz_nr": 0,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 1,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 2,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 3,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 4,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 5,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 6,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 7,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 8,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 9,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 10,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 11,
+        "befund": "ok",
+        "pruefposten": []
+      }
+    ]
+  },
+  "special_checks": {
+    "bestaende": true,
+    "zahlen_fehler": 0,
+    "entities_fehler": 0,
+    "plagiat": false,
+    "injection": false,
+    "leer": false
+  },
+  "ki3": {
+    "entscheidung": "nachbesserung",
+    "risiken": [
+      {
+        "frage": "R1",
+        "urteil": "unauffaellig"
+      },
+      {
+        "frage": "R2",
+        "urteil": "grenzwertig"
+      },
+      {
+        "frage": "R3",
+        "urteil": "unauffaellig"
+      },
+      {
+        "frage": "R4",
+        "urteil": "unauffaellig"
+      },
+      {
+        "frage": "R5",
+        "urteil": "unauffaellig"
+      },
+      {
+        "frage": "R6",
+        "urteil": "unauffaellig"
+      },
+      {
+        "frage": "R2",
+        "urteil": "kritisch"
+      }
+    ]
+  },
+  "ki3_validierung": {
+    "entscheidung": "nachbesserung",
+    "gruende": []
+  },
+  "ki3_nachbesserung": false
+}
