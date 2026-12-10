@@ -634,9 +634,9 @@
     "gruende": [],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 15,
+      "groq_anfragen": 16,
       "ok": 0,
-      "groq_ok": 15,
+      "groq_ok": 16,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -644,15 +644,15 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 2,
+        "groq:openai/gpt-oss-20b": 3,
         "groq:openai/gpt-oss-120b": 13
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 2068,
-          "frei_ab": 1796887343.3
+          "rest": 2011,
+          "frei_ab": 1796908847.3
         },
         "groq:openai/gpt-oss-120b": {
           "rest": 4193,
@@ -670,7 +670,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 30.9,
+    "groq_schnitt_anfragen": 31.0,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -696,27 +696,27 @@
       "tage": 1
     },
     "bt_arbeit_soziales": {
-      "ok": 0,
-      "blockiert": 13,
+      "ok": 1,
+      "blockiert": 10,
       "tage": 14
     },
     "bt_familie_senioren": {
-      "ok": 7,
-      "blockiert": 46,
+      "ok": 6,
+      "blockiert": 45,
       "tage": 14
     },
     "bt_gesundheit": {
-      "ok": 20,
+      "ok": 21,
       "blockiert": 10,
       "tage": 14
     },
     "bt_haushalt": {
       "ok": 8,
-      "blockiert": 26,
+      "blockiert": 28,
       "tage": 14
     },
     "bt_hib": {
-      "ok": 51,
+      "ok": 52,
       "blockiert": 32,
       "tage": 14
     },
@@ -726,7 +726,7 @@
       "tage": 14
     },
     "bt_petitionen": {
-      "ok": 0,
+      "ok": 1,
       "blockiert": 0,
       "tage": 14
     },
@@ -736,18 +736,18 @@
       "tage": 14
     },
     "bt_umwelt_klima": {
-      "ok": 18,
+      "ok": 19,
       "blockiert": 14,
       "tage": 14
     },
     "bt_wirtschaft_energie": {
-      "ok": 12,
-      "blockiert": 29,
+      "ok": 10,
+      "blockiert": 30,
       "tage": 14
     },
     "bt_wohnen": {
       "ok": 2,
-      "blockiert": 21,
+      "blockiert": 23,
       "tage": 14
     },
     "bundesagentur_arbeit": {
@@ -756,12 +756,12 @@
       "tage": 1
     },
     "destatis": {
-      "ok": 16,
+      "ok": 17,
       "blockiert": 0,
       "tage": 9
     },
     "deutschlandfunk": {
-      "ok": 67,
+      "ok": 68,
       "blockiert": 16,
       "tage": 14
     },
@@ -886,7 +886,7 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 49,
+      "ok": 51,
       "blockiert": 33,
       "tage": 14
     },
