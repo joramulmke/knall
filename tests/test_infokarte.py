@@ -5,7 +5,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import infokarte  # noqa: E402
-from build_site import kopf_meta, render_seite  # noqa: E402
+from build_site import kopf_meta, render, render_seite  # noqa: E402
 
 
 def test_zahl_aus_titel_mit_passendem_satz():
@@ -42,10 +42,13 @@ def test_bild(tmp_path):
     assert Image.open(f).size == (1200, 630)
 
 
-def test_kasten_escaped_und_og_image():
+def test_kopfbild_statt_typo_und_og_image():
     karte = {"gross": "<b>5 Euro</b>", "klein": "x", "zahl": True, "datei": "s/infokarte.png"}
-    html = render_seite({"datum": "2026-12-10"}, "Titel\n\nText.", karte)
-    assert "&lt;b&gt;5 Euro" in html and 'href="s/infokarte.png" download' in html
+    for html in (render_seite({"datum": "2026-12-10"}, "Titel\n\nText.", karte),
+                 render({"datum": "2026-12-10"}, "Titel\n\nText.", link="s/", karte=karte)):
+        assert '<img src="s/infokarte.png"' in html and 'alt="&lt;b&gt;5 Euro' in html
+        assert "<span style=" not in html   # kein Typo-Block
+    assert "<span style=" in render({"datum": "2026-12-10"}, "Titel\n\nText.")   # ohne Karte wie bisher
     meta = kopf_meta("https://x.org/", "d", [], {"titel": "T", "url": "u", "zeit": "z", "ressort": "r",
                                                   "bild": "https://x.org/s/infokarte.png", "bild_alt": "a"})
     assert 'og:image" content="https://x.org/s/infokarte.png"' in meta

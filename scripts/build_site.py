@@ -334,13 +334,22 @@ def anker(stem):
     return "a-" + (re.sub(r"[^a-z0-9-]", "", str(stem).lower()) or "artikel")
 
 
+def kopf_bild(karte, slug, gross=False):
+    """Infokarte als Kopfbild statt des Typo-Blocks (Startseite + Artikelseite).
+    Pfad relativ zur Startseite — Artikelseiten haben <base href="../">."""
+    laden = "eager" if gross else "lazy"
+    return (f'<div class="typo bild r-{e(slug)}">'
+            f'<img src="{e(karte["datei"])}" width="1200" height="630" loading="{laden}" '
+            f'alt="{e(infokarte.alt_text(karte))}"></div>\n')
+
+
 def typo_block(meta, titel, slug):
     wort = str(meta.get("knaller") or "").strip()[:KNALLER_MAX_ZEICHEN] or schlagwort(titel)
     return (f'<div class="typo r-{e(slug)}" aria-hidden="true">'
             f'<span style="--n:{max(len(wort), 5)}">{e(wort)}</span></div>\n')
 
 
-def render(meta, body, aufmacher=False, neu=False, id_=None, link=None):
+def render(meta, body, aufmacher=False, neu=False, id_=None, link=None, karte=None):
     """Kachel/Aufmacher auf der Startseite — führt zur Artikelseite (link)."""
     titel, absaetze, _ = zerlegen(meta, body)
     slug = ressort_slug(meta.get("ressort"))
@@ -355,7 +364,7 @@ def render(meta, body, aufmacher=False, neu=False, id_=None, link=None):
     return (
         f'<article class="{klasse}" data-ressort="{e(slug)}"'
         + (f' id="{e(id_)}"' if id_ else "") + '>\n'
-        + typo_block(meta, titel, slug)
+        + (kopf_bild(karte, slug, aufmacher) if karte else typo_block(meta, titel, slug))
         + '<div class="inhalt">\n'
         f'<div class="dach">{"".join(stoerer)}<span class="ressort">{e(ressort_name(meta.get("ressort")))}</span></div>\n'
         f"<h2>{kopf}</h2>\n"
@@ -366,19 +375,6 @@ def render(meta, body, aufmacher=False, neu=False, id_=None, link=None):
     )
 
 
-def infokasten(karte):
-    """Kasten mit der Kernzahl und Download der Infokarte (nur mit Karte)."""
-    if not karte:
-        return ""
-    laden = (f'<a class="infokarte-laden" href="{e(karte["datei"])}" download>'
-             'Infokarte herunterladen</a>')
-    if not karte["zahl"]:
-        return f'<div class="infokarte nur-link">{laden}</div>\n'
-    return ('<aside class="infokarte" aria-label="Infokarte">'
-            f'<div class="infokarte-zahl">{e(karte["gross"])}</div>'
-            f'<p>{e(karte["klein"])}</p>{laden}</aside>\n')
-
-
 def render_seite(meta, body, karte=None):
     """Der eine Artikel einer Artikelseite, voll ausgeklappt."""
     titel, absaetze, quellen = zerlegen(meta, body)
@@ -387,7 +383,7 @@ def render_seite(meta, body, karte=None):
     volltext = "".join(f"<p>{e(a)}</p>" for a in absaetze[1:])
     return (
         f'<article class="seite" data-ressort="{e(slug)}">\n'
-        + typo_block(meta, titel, slug)
+        + (kopf_bild(karte, slug, True) if karte else typo_block(meta, titel, slug))
         + '<div class="inhalt">\n'
         '<a class="zurueck" href="./">← Zur Übersicht</a>\n'
         f'<div class="dach"><span class="ressort">{e(ressort_name(meta.get("ressort")))}</span></div>\n'
@@ -395,9 +391,7 @@ def render_seite(meta, body, karte=None):
         f'<div class="zeile"><span>{e(datum_lang(meta.get("datum", "")))} · {lesezeit(absaetze)} Min. Lesezeit · KI-generiert, maschinell geprüft</span>'
         '<button type="button" class="teilen" data-teilen hidden>Teilen</button></div>\n'
         + lead
-        + (infokasten(karte) if karte and karte["zahl"] else "")
         + f'<div class="body">{volltext}</div>\n'
-        + (infokasten(karte) if karte and not karte["zahl"] else "")
         + (f'<div class="quellen-titel">Quellen</div><ul class="quellen">{"".join(quellen)}</ul>\n' if quellen else "")
         + "</div>\n</article>"
     )
@@ -600,12 +594,21 @@ def main():
     base = site_url()
     ziel = target.parent
 
+    # Infokarten zuerst: Startseite und Artikelseiten zeigen sie als Kopfbild
+    ziel.mkdir(parents=True, exist_ok=True)
+    alte_artikelseiten_entfernen(ziel, set(slugs.values()))
+    karten = {}
+    for stem, meta, body in alle:
+        titel, absaetze, _ = zerlegen(meta, body)
+        karten[stem] = karte_bauen(ziel, slugs[stem], meta, titel, absaetze)
+
     blocks, ticker, ressorts, feed, artikel_ld = [], [], {}, [], []
     for i, (stem, meta, body) in enumerate(artikel):
         neu = str(meta.get("datum", ""))[:10] == heute.isoformat()
         id_ = anker(stem)
         slug = slugs[stem]
-        blocks.append(render(meta, body, aufmacher=(i == 0), neu=neu, id_=id_, link=f"{slug}/"))
+        blocks.append(render(meta, body, aufmacher=(i == 0), neu=neu, id_=id_, link=f"{slug}/",
+                             karte=karten[stem]))
         titel, absaetze, quellen = zerlegen(meta, body)
         if len(feed) < MAX_FEED:
             feed.append({"id": id_, "slug": slug, "titel": titel, "absaetze": absaetze, "quellen": quellen,
@@ -642,16 +645,13 @@ def main():
     vorlage_seite = css_version(vorlage, ziel)
     knoepfe_links = ressort_knoepfe(ressorts, als_links=True)
     neueste = [(stem, meta, body) for stem, meta, body in alle[:MEHR_KNALL + 1]]
-    alte_artikelseiten_entfernen(ziel, set(slugs.values()))
     for stem, meta, body in alle:
         slug = slugs[stem]
-        mehr = [render(m, b, id_=None, link=f"{slugs[s]}/")
+        mehr = [render(m, b, id_=None, link=f"{slugs[s]}/", karte=karten[s])
                 for s, m, b in neueste if s != stem][:MEHR_KNALL]
         (ziel / slug).mkdir(exist_ok=True)
-        titel, absaetze, _ = zerlegen(meta, body)
-        karte = karte_bauen(ziel, slug, meta, titel, absaetze)
         html_seite = artikelseite(vorlage_seite, base, stem, meta, body, slug, mehr,
-                                  heute_text, ticker_html, knoepfe_links, karte)
+                                  heute_text, ticker_html, knoepfe_links, karten[stem])
         (ziel / slug / "index.html").write_text(html_seite, encoding="utf-8")
 
     jetzt = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
