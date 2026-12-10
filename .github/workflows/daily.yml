@@ -171,6 +171,8 @@ jobs:
           # Öffentliche Adresse für Vorschaukarten, Feed und Sitemap.
           # Eigene Domain später: Repo-Variable KNALL_URL setzen.
           KNALL_URL: ${{ vars.KNALL_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+          # Nur für den Mastodon-Handle im Footer (@knall@<Host>)
+          FEDI_ENDPOINT: ${{ secrets.FEDI_ENDPOINT }}
         run: python scripts/build_site.py
 
       - name: Commit pipeline output
@@ -234,6 +236,7 @@ jobs:
       - name: Build site
         env:
           KNALL_URL: ${{ vars.KNALL_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+          FEDI_ENDPOINT: ${{ secrets.FEDI_ENDPOINT }}
         run: |
           # Pillow für die Infokarten (fehlt es, gibt es nur keine Karten)
           python3 -m pip install -q --user pillow==13.0.0
