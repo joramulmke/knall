@@ -1,0 +1,30 @@
+name: Fediverse folgen
+
+# Manuell starten (Actions → "Fediverse folgen" → Run workflow).
+# Der Knall-Account folgt dem angegebenen Konto. Standard ist die
+# Bluesky-Brücke: Sie folgt zurück und bringt die Posts ins Atmosphere-Netz.
+
+on:
+  workflow_dispatch:
+    inputs:
+      handle:
+        description: "Fediverse-Handle (@nutzer@server)"
+        required: true
+        default: "@bsky.brid.gy@bsky.brid.gy"
+
+permissions:
+  contents: read
+
+jobs:
+  folgen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Folgen
+        env:
+          FEDI_ENDPOINT: ${{ secrets.FEDI_ENDPOINT }}
+          FEDI_PRIVATE_KEY: ${{ secrets.FEDI_PRIVATE_KEY }}
+          HANDLE: ${{ inputs.handle }}
+        run: |
+          python3 -m pip install -q --user requests==2.32.3
+          python3 scripts/fediverse_folgen.py "$HANDLE"

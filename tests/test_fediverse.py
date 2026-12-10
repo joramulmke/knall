@@ -36,3 +36,26 @@ def test_ohne_einrichtung_still(monkeypatch, capsys):
         monkeypatch.delenv(k, raising=False)
     fediverse.main()
     assert "übersprungen" in capsys.readouterr().out
+
+
+def test_folgen_handle_und_aktivitaet():
+    import fediverse_folgen as ff
+    assert ff.zerlege("@bsky.brid.gy@bsky.brid.gy") == ("bsky.brid.gy", "bsky.brid.gy")
+    assert ff.zerlege("a_b~c@My.Social") == ("a_b~c", "my.social")
+    for falsch in ("bsky.brid.gy", "@x@y", "@a b@c.de", ""):
+        try:
+            ff.zerlege(falsch)
+            assert False, falsch
+        except ValueError:
+            pass
+    a = ff.follow_aktivitaet("https://fedi.example", "https://bsky.brid.gy/bsky.brid.gy")
+    assert a["type"] == "Follow" and a["actor"] == "https://fedi.example/actor"
+    assert a["object"] == "https://bsky.brid.gy/bsky.brid.gy"
+    assert a["id"].startswith("https://fedi.example/follow/")
+
+
+def test_folgen_ohne_einrichtung(monkeypatch):
+    import fediverse_folgen as ff
+    monkeypatch.delenv("FEDI_ENDPOINT", raising=False)
+    monkeypatch.delenv("FEDI_PRIVATE_KEY", raising=False)
+    assert ff.main(["x"]) == 1

@@ -27,3 +27,11 @@ Artikel erscheint als Post (Schlagzeile, Teaser, Link) in ihrer Timeline.
 5. Prüfen: in Mastodon nach `@knall@<Adresse des Dienstes>` suchen.
 
 Ohne die Secrets überspringt die Pipeline den Schritt still.
+
+## Bluesky-Brücke (Bridgy Fed)
+
+Damit Knall-Posts auch in Bluesky erscheinen: Actions → „Fediverse folgen“ →
+Run workflow (Standard-Handle `@bsky.brid.gy@bsky.brid.gy`). Die Brücke folgt
+zurück, der Dienst nimmt das automatisch an. Danach heißt der Account in
+Bluesky `knall.<Adresse des Dienstes>.ap.brid.gy`. Der Workflow folgt auch
+jedem anderen Handle (`scripts/fediverse_folgen.py`).
