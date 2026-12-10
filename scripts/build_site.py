@@ -577,10 +577,8 @@ def alte_artikelseiten_entfernen(ziel, behalten):
 
 
 def karte_bauen(ziel, slug, meta, titel, absaetze):
-    """Infokarte zeichnen → dict für Kasten/og:image, oder None (Altbestand,
-    Pillow fehlt, Fehler). Eine fehlende Karte bricht den Build nie ab."""
-    if not infokarte.hat_karte(meta):
-        return None
+    """Infokarte zeichnen → dict für Kasten/og:image, oder None (Pillow
+    fehlt, Fehler). Eine fehlende Karte bricht den Build nie ab."""
     karte = infokarte.inhalt(meta, titel, absaetze)
     try:
         infokarte.zeichnen(karte, ressort_name(meta.get("ressort")),

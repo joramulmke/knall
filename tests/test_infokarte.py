@@ -35,12 +35,6 @@ def test_fehlende_glyphen_ersetzt():
     assert "‑" not in k["gross"]
 
 
-def test_stichtag():
-    assert infokarte.hat_karte({"datum": infokarte.INFOKARTE_AB})
-    assert not infokarte.hat_karte({"datum": "2026-11-26"})
-    assert not infokarte.hat_karte({})
-
-
 def test_bild(tmp_path):
     from PIL import Image
     karte = {"gross": "786 Millionen", "klein": "Ein sehr langer Satz " * 20, "zahl": True}

@@ -7,16 +7,14 @@ Ohne KI: Die Karte nutzt nur Text, der schon alle Prüfungen bestanden hat.
   sonst aus dem Text; darunter der Satz, aus dem sie stammt.
 - Ohne Zahl: Schlagzeile groß, darunter der erste Satz.
 
-Karten gibt es nur für Artikel ab INFOKARTE_AB (Altbestand bleibt beim
-gemeinsamen og.png). Sie entstehen wie die Artikelseiten bei jedem Build
-frisch und liegen nicht im Git.
+Jeder veröffentlichte Artikel bekommt eine Karte (auch der Altbestand). Sie
+entsteht wie die Artikelseiten bei jedem Build frisch und liegt nicht im Git.
 """
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "site" / "fonts"
-INFOKARTE_AB = "2026-12-10"
 DATEI = "infokarte.png"
 BREITE, HOEHE = 1200, 630
 RAND = 64
@@ -29,10 +27,6 @@ ABKUERZUNGEN = {"abs", "nr", "art", "bzw", "ca", "dr", "prof", "z", "b", "u", "a
 # Zeichen, die in den Web-Schriften (latin-Teilmenge) fehlen
 ERSATZ = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2212": "-",
                         "\u00ad": None, "\u200b": None})
-
-
-def hat_karte(meta):
-    return str(meta.get("datum", ""))[:10] >= INFOKARTE_AB
 
 
 def saetze(text):
