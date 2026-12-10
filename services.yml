@@ -1,0 +1,24 @@
+# Datenschutz-Angaben für diese Webseite (joram.eu/knall).
+# Wird monatlich von shared-workflows/privacy ausgewertet und landet in der
+# Datenschutzerklärung auf joram.eu/imp. Anleitung:
+# https://github.com/joramulmke/shared-workflows/blob/main/privacy/README.md
+#
+# unknown_domains und storage-Einträge mit "TODO" wurden automatisch gefunden:
+# bitte einordnen (in services verschieben oder nach ignored_domains, wenn es
+# nur ein Link ist).
+services: []
+storage: []
+unknown_domains: [schwulissimo.de, www.berliner-mieterverein.de, www.bundestag.de, www.deutschlandfunk.de, www.freiepresse.de, www.gegen-hartz.de, www.jungewelt.de, www.l-iz.de, www.lr-online.de, www.mdr.de, www.nd-aktuell.de, www.ndr.de, www.presseportal.de, www.rbb24.de, www.sueddeutsche.de, www.tagesschau.de, www.taz.de, www.volksstimme.de]
+credits:
+  - what: 'site/fonts: Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)'
+    by: TODO
+    license: TODO
+    source: site/fonts/OFL-Anton.txt
+  - what: "site/fonts: Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Rese"
+    by: TODO
+    license: TODO
+    source: site/fonts/OFL-SourceSans3.txt
+  - what: Schriften lokal (SIL OFL, siehe fonts/) — keine Anfragen an Dritte
+    by: TODO
+    license: TODO
+    source: site/style.css
