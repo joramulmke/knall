@@ -37,6 +37,8 @@ import shutil
 import sys
 import unicodedata
 
+import infokarte
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAX_ARTIKEL = 30
 MAX_TICKER = 8
@@ -364,7 +366,20 @@ def render(meta, body, aufmacher=False, neu=False, id_=None, link=None):
     )
 
 
-def render_seite(meta, body):
+def infokasten(karte):
+    """Kasten mit der Kernzahl und Download der Infokarte (nur mit Karte)."""
+    if not karte:
+        return ""
+    laden = (f'<a class="infokarte-laden" href="{e(karte["datei"])}" download>'
+             'Infokarte herunterladen</a>')
+    if not karte["zahl"]:
+        return f'<div class="infokarte nur-link">{laden}</div>\n'
+    return ('<aside class="infokarte" aria-label="Infokarte">'
+            f'<div class="infokarte-zahl">{e(karte["gross"])}</div>'
+            f'<p>{e(karte["klein"])}</p>{laden}</aside>\n')
+
+
+def render_seite(meta, body, karte=None):
     """Der eine Artikel einer Artikelseite, voll ausgeklappt."""
     titel, absaetze, quellen = zerlegen(meta, body)
     slug = ressort_slug(meta.get("ressort"))
@@ -380,7 +395,9 @@ def render_seite(meta, body):
         f'<div class="zeile"><span>{e(datum_lang(meta.get("datum", "")))} · {lesezeit(absaetze)} Min. Lesezeit · KI-generiert, maschinell geprüft</span>'
         '<button type="button" class="teilen" data-teilen hidden>Teilen</button></div>\n'
         + lead
+        + (infokasten(karte) if karte and karte["zahl"] else "")
         + f'<div class="body">{volltext}</div>\n'
+        + (infokasten(karte) if karte and not karte["zahl"] else "")
         + (f'<div class="quellen-titel">Quellen</div><ul class="quellen">{"".join(quellen)}</ul>\n' if quellen else "")
         + "</div>\n</article>"
     )
@@ -404,9 +421,12 @@ def site_url():
 
 def kopf_meta(base, beschreibung, artikel_ld, seite=None):
     """Meta-Tags für Suchmaschinen und Vorschaukarten (Mastodon, Messenger).
-    seite = {"titel", "url", "datum", "ressort"} für eine Artikelseite."""
+    seite = {"titel", "url", "datum", "ressort", "bild"?, "bild_alt"?} für eine
+    Artikelseite; "bild" = eigene Infokarte (absolut), sonst og.png."""
     titel = seite["titel"] if seite else SITE_TITEL
     url = seite["url"] if seite else base
+    bild = (seite or {}).get("bild") or f"{base}og.png"
+    bild_alt = (seite or {}).get("bild_alt") or "Schriftzug KNALL — Das linke Boulevard"
     t = []
     if seite:
         # Artikelseiten liegen in <slug>/ — alle relativen Adressen der
@@ -423,10 +443,10 @@ def kopf_meta(base, beschreibung, artikel_ld, seite=None):
         '<meta property="og:site_name" content="Knall">',
         f'<meta property="og:title" content="{e(titel)}">',
         f'<meta property="og:description" content="{e(beschreibung)}">',
-        f'<meta property="og:image" content="{e(base)}og.png">',
+        f'<meta property="og:image" content="{e(bild)}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        '<meta property="og:image:alt" content="Schriftzug KNALL — Das linke Boulevard">',
+        f'<meta property="og:image:alt" content="{e(bild_alt)}">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
     if seite:
@@ -442,7 +462,7 @@ def kopf_meta(base, beschreibung, artikel_ld, seite=None):
               "publisher": {"@type": "Organization", "name": "Knall"}}
         if base:
             ld["url"] = url
-            ld["image"] = f"{base}og.png"
+            ld["image"] = bild
             ld["mainEntityOfPage"] = url
     else:
         ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Knall",
@@ -525,10 +545,10 @@ def css_version(page, ordner):
     return re.sub(r'href="style\.css[^"]*"', f'href="style.css?v={v}"', page)
 
 
-def artikelseite(vorlage, base, stem, meta, body, slug, mehr, heute_text, ticker, knoepfe):
+def artikelseite(vorlage, base, stem, meta, body, slug, mehr, heute_text, ticker, knoepfe, karte=None):
     titel, absaetze, _ = zerlegen(meta, body)
     page = re.sub(r"<title>.*?</title>", f"<title>{e(titel)} — Knall</title>", vorlage, count=1, flags=re.S)
-    inner = render_seite(meta, body)
+    inner = render_seite(meta, body, karte)
     if mehr:
         inner += ('\n<h2 class="mehr-titel">Mehr Knall</h2>\n<div class="raster">\n'
                   + "\n".join(mehr) + "\n</div>")
@@ -538,6 +558,9 @@ def artikelseite(vorlage, base, stem, meta, body, slug, mehr, heute_text, ticker
     page = ersetze(page, "DATUM", heute_text)
     seite = {"titel": titel, "url": f"{base}{slug}/", "zeit": zeitstempel(meta.get("datum")),
              "ressort": ressort_name(meta.get("ressort"))}
+    if karte and base:   # og:image braucht eine absolute Adresse
+        seite["bild"] = f"{base}{slug}/{infokarte.DATEI}"
+        seite["bild_alt"] = infokarte.alt_text(karte)
     return ersetze(page, "META", kopf_meta(base, teaser(absaetze) or SITE_BESCHREIBUNG, [], seite))
 
 
@@ -551,6 +574,22 @@ def alte_artikelseiten_entfernen(ziel, behalten):
                     shutil.rmtree(d)
             except OSError:
                 pass
+
+
+def karte_bauen(ziel, slug, meta, titel, absaetze):
+    """Infokarte zeichnen → dict für Kasten/og:image, oder None (Altbestand,
+    Pillow fehlt, Fehler). Eine fehlende Karte bricht den Build nie ab."""
+    if not infokarte.hat_karte(meta):
+        return None
+    karte = infokarte.inhalt(meta, titel, absaetze)
+    try:
+        infokarte.zeichnen(karte, ressort_name(meta.get("ressort")),
+                           datum_lang(meta.get("datum", "")), ziel / slug / infokarte.DATEI)
+    except Exception as exc:   # noqa: BLE001 — Seite lieber ohne Karte als gar nicht
+        print(f"Infokarte {slug}: übersprungen ({type(exc).__name__}: {exc})")
+        return None
+    karte["datei"] = f"{slug}/{infokarte.DATEI}"   # relativ zu <base href="../">
+    return karte
 
 
 def main():
@@ -610,9 +649,11 @@ def main():
         slug = slugs[stem]
         mehr = [render(m, b, id_=None, link=f"{slugs[s]}/")
                 for s, m, b in neueste if s != stem][:MEHR_KNALL]
-        html_seite = artikelseite(vorlage_seite, base, stem, meta, body, slug, mehr,
-                                  heute_text, ticker_html, knoepfe_links)
         (ziel / slug).mkdir(exist_ok=True)
+        titel, absaetze, _ = zerlegen(meta, body)
+        karte = karte_bauen(ziel, slug, meta, titel, absaetze)
+        html_seite = artikelseite(vorlage_seite, base, stem, meta, body, slug, mehr,
+                                  heute_text, ticker_html, knoepfe_links, karte)
         (ziel / slug / "index.html").write_text(html_seite, encoding="utf-8")
 
     jetzt = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

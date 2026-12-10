@@ -1,0 +1,59 @@
+"""Infokarte: Auswahl von Kernzahl/Satz ohne KI, Bild und Einbau in die Seite."""
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import infokarte  # noqa: E402
+from build_site import kopf_meta, render_seite  # noqa: E402
+
+
+def test_zahl_aus_titel_mit_passendem_satz():
+    k = infokarte.inhalt({}, "20 Kilo für Paketboten",
+                         ["Seit 2020 gilt das Gesetz. ver.di will 20 Kilo als Grenze."])
+    assert k == {"gross": "20 Kilo", "klein": "ver.di will 20 Kilo als Grenze.", "zahl": True}
+
+
+def test_zahl_aus_text_wenn_titel_ohne():
+    k = infokarte.inhalt({}, "Mieten steigen", ["Die Mieten steigen um 4,3 % im Jahr. Mehr nicht."])
+    assert k["zahl"] and k["gross"] == "4,3 %"
+    assert k["klein"] == "Die Mieten steigen um 4,3 % im Jahr."
+
+
+def test_ohne_zahl_schlagzeile():
+    k = infokarte.inhalt({}, "Pflege am Limit", ["Ab dem 1. Mai fehlt Personal. Zweiter Satz."])
+    assert k == {"gross": "Pflege am Limit", "klein": "Ab dem 1. Mai fehlt Personal.", "zahl": False}
+
+
+def test_saetze_ordinal_und_abkuerzung():
+    assert infokarte.saetze("Nach Abs. 2 gilt ab dem 1. Mai mehr. Gut so!") == [
+        "Nach Abs. 2 gilt ab dem 1. Mai mehr.", "Gut so!"]
+
+
+def test_fehlende_glyphen_ersetzt():
+    k = infokarte.inhalt({}, "Amazon‑Streik", ["Ein Satz."])
+    assert "‑" not in k["gross"]
+
+
+def test_stichtag():
+    assert infokarte.hat_karte({"datum": infokarte.INFOKARTE_AB})
+    assert not infokarte.hat_karte({"datum": "2026-11-26"})
+    assert not infokarte.hat_karte({})
+
+
+def test_bild(tmp_path):
+    from PIL import Image
+    karte = {"gross": "786 Millionen", "klein": "Ein sehr langer Satz " * 20, "zahl": True}
+    f = infokarte.zeichnen(karte, "Kohle", "10. Dezember 2026", tmp_path / "k.png")
+    assert Image.open(f).size == (1200, 630)
+
+
+def test_kasten_escaped_und_og_image():
+    karte = {"gross": "<b>5 Euro</b>", "klein": "x", "zahl": True, "datei": "s/infokarte.png"}
+    html = render_seite({"datum": "2026-12-10"}, "Titel\n\nText.", karte)
+    assert "&lt;b&gt;5 Euro" in html and 'href="s/infokarte.png" download' in html
+    meta = kopf_meta("https://x.org/", "d", [], {"titel": "T", "url": "u", "zeit": "z", "ressort": "r",
+                                                  "bild": "https://x.org/s/infokarte.png", "bild_alt": "a"})
+    assert 'og:image" content="https://x.org/s/infokarte.png"' in meta
+    alt = kopf_meta("https://x.org/", "d", [], {"titel": "T", "url": "u", "zeit": "z", "ressort": "r"})
+    assert 'og:image" content="https://x.org/og.png"' in alt
