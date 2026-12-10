@@ -634,9 +634,9 @@
     "gruende": [],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 16,
+      "groq_anfragen": 17,
       "ok": 0,
-      "groq_ok": 16,
+      "groq_ok": 17,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -644,15 +644,15 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 3,
+        "groq:openai/gpt-oss-20b": 4,
         "groq:openai/gpt-oss-120b": 13
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 2011,
-          "frei_ab": 1796908847.3
+          "rest": 2010,
+          "frei_ab": 1796919707.0
         },
         "groq:openai/gpt-oss-120b": {
           "rest": 4193,
@@ -670,7 +670,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 31.0,
+    "groq_schnitt_anfragen": 31.1,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -697,12 +697,12 @@
     },
     "bt_arbeit_soziales": {
       "ok": 1,
-      "blockiert": 10,
+      "blockiert": 12,
       "tage": 14
     },
     "bt_familie_senioren": {
-      "ok": 6,
-      "blockiert": 45,
+      "ok": 9,
+      "blockiert": 46,
       "tage": 14
     },
     "bt_gesundheit": {
@@ -741,13 +741,13 @@
       "tage": 14
     },
     "bt_wirtschaft_energie": {
-      "ok": 10,
+      "ok": 12,
       "blockiert": 30,
       "tage": 14
     },
     "bt_wohnen": {
-      "ok": 2,
-      "blockiert": 23,
+      "ok": 3,
+      "blockiert": 24,
       "tage": 14
     },
     "bundesagentur_arbeit": {
