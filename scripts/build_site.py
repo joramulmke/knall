@@ -416,6 +416,23 @@ def ersetze(page, name, inhalt, pflicht=False):
     return f"{pre}{start}{inhalt}{end}{post}"
 
 
+def fedi_handle():
+    """@knall@<Host des Fediverse-Dienstes> — Host kommt aus FEDI_ENDPOINT
+    (Secret), steht also nicht im Code. Ohne Secret: kein Mastodon-Block."""
+    u = safe_url(os.environ.get("FEDI_ENDPOINT"))
+    m = re.match(r"^https://([a-z0-9.-]+\.[a-z]{2,})(?::\d+)?/?$", u or "", re.I)
+    return f"@knall@{m.group(1).lower()}" if m else ""
+
+
+def mastodon_block(handle):
+    if not handle:
+        return ""
+    return ('<div class="mastodon">Knall im Fediverse: '
+            f'<span class="handle">{e(handle)}</span>'
+            f'<button type="button" class="teilen" data-handle="{e(handle)}" hidden>Auf Mastodon folgen</button>'
+            '<span>Handle in der eigenen Instanz suchen und folgen.</span></div>')
+
+
 def site_url():
     u = safe_url(os.environ.get("KNALL_URL"))
     return u.rstrip("/") + "/" if u else ""
@@ -458,6 +475,11 @@ def kopf_meta(base, beschreibung, artikel_ld, seite=None):
     if base:
         t += [f'<link rel="canonical" href="{e(url)}">',
               f'<meta property="og:url" content="{e(url)}">']
+    if base and not seite:
+        # Rücklink für den grünen Haken in Mastodon: Das Profil des
+        # Fediverse-Dienstes nennt die Startseite als "url" und "Website";
+        # Mastodon prüft, ob die Startseite per rel=me genau darauf verweist.
+        t.append(f'<link rel="me" href="{e(base)}">')
     if seite:
         ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": titel,
               "description": beschreibung, "datePublished": seite["zeit"], "inLanguage": "de",
@@ -605,6 +627,7 @@ def karte_bauen(ziel, slug, meta, titel, absaetze):
 def main():
     target = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site" / "index.html"
     vorlage = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    vorlage = ersetze(vorlage, "MASTODON", mastodon_block(fedi_handle()))
     alle = alle_artikel()
     slugs = slugs_fuer(alle)
     artikel = alle[:MAX_ARTIKEL]

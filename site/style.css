@@ -127,3 +127,6 @@ footer { background: var(--schwarz); color: #ccc; font-size: 0.85rem; line-heigh
 footer a { color: var(--gelb); }
 .fuss-logo { font: 400 1.8rem var(--schlagzeile); color: #fff; margin-bottom: 0.4rem; }
 .fuss-links { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+.mastodon { margin-top: 0.8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+.mastodon .handle { color: #fff; font-weight: 700; user-select: all; }
+.mastodon .teilen:hover { background: var(--gelb); color: var(--schwarz); }

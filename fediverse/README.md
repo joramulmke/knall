@@ -35,3 +35,13 @@ Run workflow (Standard-Handle `@bsky.brid.gy@bsky.brid.gy`). Die Brücke folgt
 zurück, der Dienst nimmt das automatisch an. Danach heißt der Account in
 Bluesky `knall.<Adresse des Dienstes>.ap.brid.gy`. Der Workflow folgt auch
 jedem anderen Handle (`scripts/fediverse_folgen.py`).
+
+## Grüner Haken und Folgen-Button
+
+- Die Startseite verweist per `<link rel="me">` auf sich selbst. Das Profil
+  nennt die Startseite als `url` und im Feld „Website“, also zeigt Mastodon
+  dort einen grünen Haken. Er erscheint, sobald eine Instanz das Profil neu
+  abruft (z. B. nach einer Suche nach dem Handle, dann ein paar Minuten warten).
+- Der Footer zeigt `@knall@<Host>` samt Button „Auf Mastodon folgen“ (kopiert
+  den Handle). Der Host stammt beim Build aus dem Secret `FEDI_ENDPOINT`.
+  Ohne Secret fehlt der Block.
