@@ -60,12 +60,13 @@ def test_bild_quadrat(tmp_path):
     from PIL import Image
     karte = {"gross": "Eine sehr lange Schlagzeile " * 4, "klein": "Satz. " * 30, "zahl": False}
     f = infokarte.zeichnen(karte, "", "", tmp_path / "q.png", quadrat=True)
-    assert Image.open(f).size == (infokarte.QUADRAT, infokarte.QUADRAT)
+    assert Image.open(f).size == (infokarte.QUADRAT, infokarte.QUADRAT + infokarte.FUSS)
 
 
-def test_aufmacher_picture_quadrat():
+def test_startseite_quadrat_artikelseite_quer():
     karte = {"gross": "5 Euro", "klein": "x", "zahl": True, "datei": "s/infokarte.png",
              "quadrat": "s/infokarte-quadrat.png"}
-    html = render({"datum": "2026-12-10"}, "Titel\n\nText.", aufmacher=True, link="s/", karte=karte)
-    assert '<source media="(min-width: 52rem)" srcset="s/infokarte-quadrat.png"' in html
-    assert "<picture>" not in render({"datum": "2026-12-10"}, "Titel\n\nText.", link="s/", karte=karte)
+    start = render({"datum": "2026-12-10"}, "Titel\n\nText.", link="s/", karte=karte)
+    seite = render_seite({"datum": "2026-12-10"}, "Titel\n\nText.", karte)
+    assert 'class="typo bild quadrat' in start and 'src="s/infokarte-quadrat.png"' in start
+    assert 'src="s/infokarte.png"' in seite and "quadrat" not in seite

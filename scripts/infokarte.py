@@ -16,7 +16,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "site" / "fonts"
 DATEI = "infokarte.png"              # 1200×630 mit Fußleiste: Artikelseite, og:image
-DATEI_QUADRAT = "infokarte-quadrat.png"   # 1080×1080 ohne Fußleiste: Aufmacher
+DATEI_QUADRAT = "infokarte-quadrat.png"   # 1080×(1080+Fuß): Startseite (ohne Fuß), og:image
 BREITE, HOEHE = 1200, 630
 FUSS = 84
 QUADRAT = 1080
@@ -137,14 +137,15 @@ def _zeilen(draw, xy, zeilen, font, farbe, abstand):
 
 
 def zeichnen(karte, ressort, datum, ziel, quadrat=False):
-    """quadrat=False: 1200×630 mit Fußleiste (KNALL · Ressort · Datum);
-    quadrat=True: 1080×1080 ohne Fußleiste, mehr Zeilen."""
+    """Immer mit Fußleiste (KNALL · Ressort · Datum) unten.
+    quadrat=False: 1200×630; quadrat=True: 1080×1080 Inhalt + Fußleiste
+    (1080×1164) — die Startseite schneidet die Fußleiste ab → 1:1."""
     from PIL import Image, ImageDraw
-    b, h = (QUADRAT, QUADRAT) if quadrat else (BREITE, HOEHE)
+    b, h = (QUADRAT, QUADRAT + FUSS) if quadrat else (BREITE, HOEHE)
     img = Image.new("RGB", (b, h), LILA)
     d = ImageDraw.Draw(img)
     breite = b - 2 * RAND
-    fuss = 0 if quadrat else FUSS
+    fuss = FUSS
     if fuss:
         d.rectangle([0, h - fuss, b, h], fill=LILA_DUNKEL)
         logo = _font("anton-latin.woff2", 46)
@@ -155,9 +156,8 @@ def zeichnen(karte, ressort, datum, ziel, quadrat=False):
     # Inhalt: groß (gelb) + klein (weiß), als Block vertikal zentriert
     flaeche = h - fuss - 2 * RAND
     if karte["zahl"]:
-        groessen, text, max_gross = range(220 if quadrat else 200, 80, -10), karte["gross"], \
-            2 if quadrat else 1
-        a_gross, max_klein, luecke = 1.05, 6 if quadrat else 3, 36
+        groessen, text, max_gross = range(400 if quadrat else 200, 80, -10), karte["gross"], 1
+        a_gross, max_klein, luecke = 1.05, 6 if quadrat else 3, 48 if quadrat else 36
     else:
         groessen = range(120, 44, -4) if quadrat else range(88, 44, -4)
         text, max_gross = karte["gross"].upper(), 6 if quadrat else 3
@@ -165,7 +165,7 @@ def zeichnen(karte, ressort, datum, ziel, quadrat=False):
     klein, h_klein = None, 0
     if karte["klein"]:
         klein = _einpassen(d, karte["klein"], "sourcesans3-latin.woff2",
-                           range(48 if quadrat else 40, 25, -2),
+                           range(58 if quadrat else 40, 25, -2),
                            breite, max_klein, 600)
         h_klein = luecke + _block(klein[1], klein[0], 1.25)
     # größte Schrift, bei der groß + klein zusammen passen; sonst ohne klein

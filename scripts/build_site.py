@@ -334,18 +334,19 @@ def anker(stem):
     return "a-" + (re.sub(r"[^a-z0-9-]", "", str(stem).lower()) or "artikel")
 
 
-def kopf_bild(karte, slug, gross=False, aufmacher=False):
-    """Infokarte als Kopfbild statt des Typo-Blocks (Startseite + Artikelseite).
-    Pfad relativ zur Startseite — Artikelseiten haben <base href="../">.
-    Startseite: Fußleiste per CSS abgeschnitten; Aufmacher ab Desktop-Breite
-    quadratisch (eigene Datei ohne Fußleiste)."""
-    laden = "eager" if gross or aufmacher else "lazy"
-    img = (f'<img src="{e(karte["datei"])}" width="1200" height="630" loading="{laden}" '
-           f'alt="{e(infokarte.alt_text(karte))}">')
-    if aufmacher and karte.get("quadrat"):
-        img = (f'<picture><source media="(min-width: 52rem)" srcset="{e(karte["quadrat"])}" '
-               f'width="{infokarte.QUADRAT}" height="{infokarte.QUADRAT}">{img}</picture>')
-    return f'<div class="typo bild r-{e(slug)}">{img}</div>\n'
+def kopf_bild(karte, slug, gross=False, startseite=False):
+    """Infokarte als Kopfbild statt des Typo-Blocks.
+    Startseite: quadratische Fassung, Fußleiste per CSS abgeschnitten (1:1);
+    Artikelseite: Querformat mit Fußleiste.
+    Pfad relativ zur Startseite — Artikelseiten haben <base href="../">."""
+    laden = "eager" if gross else "lazy"
+    if startseite and karte.get("quadrat"):
+        src, b, h, klasse = karte["quadrat"], infokarte.QUADRAT, infokarte.QUADRAT + infokarte.FUSS, " quadrat"
+    else:
+        src, b, h, klasse = karte["datei"], infokarte.BREITE, infokarte.HOEHE, ""
+    return (f'<div class="typo bild{klasse} r-{e(slug)}">'
+            f'<img src="{e(src)}" width="{b}" height="{h}" loading="{laden}" '
+            f'alt="{e(infokarte.alt_text(karte))}"></div>\n')
 
 
 def typo_block(meta, titel, slug):
@@ -369,7 +370,8 @@ def render(meta, body, aufmacher=False, neu=False, id_=None, link=None, karte=No
     return (
         f'<article class="{klasse}" data-ressort="{e(slug)}"'
         + (f' id="{e(id_)}"' if id_ else "") + '>\n'
-        + (kopf_bild(karte, slug, aufmacher=aufmacher) if karte else typo_block(meta, titel, slug))
+        + (kopf_bild(karte, slug, gross=aufmacher, startseite=True) if karte
+           else typo_block(meta, titel, slug))
         + '<div class="inhalt">\n'
         f'<div class="dach">{"".join(stoerer)}<span class="ressort">{e(ressort_name(meta.get("ressort")))}</span></div>\n'
         f"<h2>{kopf}</h2>\n"
@@ -425,6 +427,7 @@ def kopf_meta(base, beschreibung, artikel_ld, seite=None):
     titel = seite["titel"] if seite else SITE_TITEL
     url = seite["url"] if seite else base
     bild = (seite or {}).get("bild") or f"{base}og.png"
+    bild_b, bild_h = (seite or {}).get("bild_masse") or (1200, 630)
     bild_alt = (seite or {}).get("bild_alt") or "Schriftzug KNALL — Das linke Boulevard"
     t = []
     if seite:
@@ -443,8 +446,8 @@ def kopf_meta(base, beschreibung, artikel_ld, seite=None):
         f'<meta property="og:title" content="{e(titel)}">',
         f'<meta property="og:description" content="{e(beschreibung)}">',
         f'<meta property="og:image" content="{e(bild)}">',
-        '<meta property="og:image:width" content="1200">',
-        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:width" content="{bild_b}">',
+        f'<meta property="og:image:height" content="{bild_h}">',
         f'<meta property="og:image:alt" content="{e(bild_alt)}">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
@@ -558,7 +561,11 @@ def artikelseite(vorlage, base, stem, meta, body, slug, mehr, heute_text, ticker
     seite = {"titel": titel, "url": f"{base}{slug}/", "zeit": zeitstempel(meta.get("datum")),
              "ressort": ressort_name(meta.get("ressort"))}
     if karte and base:   # og:image braucht eine absolute Adresse
-        seite["bild"] = f"{base}{slug}/{infokarte.DATEI}"
+        if karte.get("quadrat"):
+            seite["bild"] = f"{base}{karte['quadrat']}"
+            seite["bild_masse"] = (infokarte.QUADRAT, infokarte.QUADRAT + infokarte.FUSS)
+        else:
+            seite["bild"] = f"{base}{slug}/{infokarte.DATEI}"
         seite["bild_alt"] = infokarte.alt_text(karte)
     return ersetze(page, "META", kopf_meta(base, teaser(absaetze) or SITE_BESCHREIBUNG, [], seite))
 
@@ -575,23 +582,22 @@ def alte_artikelseiten_entfernen(ziel, behalten):
                 pass
 
 
-def karte_bauen(ziel, slug, meta, titel, absaetze, aufmacher=False):
+def karte_bauen(ziel, slug, meta, titel, absaetze):
     """Infokarte zeichnen → dict für Kasten/og:image, oder None (Pillow
     fehlt, Fehler). Eine fehlende Karte bricht den Build nie ab."""
     karte = infokarte.inhalt(meta, titel, absaetze)
+    ressort, datum = ressort_name(meta.get("ressort")), datum_lang(meta.get("datum", ""))
     try:
-        infokarte.zeichnen(karte, ressort_name(meta.get("ressort")),
-                           datum_lang(meta.get("datum", "")), ziel / slug / infokarte.DATEI)
+        infokarte.zeichnen(karte, ressort, datum, ziel / slug / infokarte.DATEI)
     except Exception as exc:   # noqa: BLE001 — Seite lieber ohne Karte als gar nicht
         print(f"Infokarte {slug}: übersprungen ({type(exc).__name__}: {exc})")
         return None
     karte["datei"] = f"{slug}/{infokarte.DATEI}"   # relativ zu <base href="../">
-    if aufmacher:
-        try:
-            infokarte.zeichnen(karte, "", "", ziel / slug / infokarte.DATEI_QUADRAT, quadrat=True)
-            karte["quadrat"] = f"{slug}/{infokarte.DATEI_QUADRAT}"
-        except Exception as exc:   # noqa: BLE001 — dann eben quer
-            print(f"Infokarte quadratisch {slug}: übersprungen ({type(exc).__name__}: {exc})")
+    try:
+        infokarte.zeichnen(karte, ressort, datum, ziel / slug / infokarte.DATEI_QUADRAT, quadrat=True)
+        karte["quadrat"] = f"{slug}/{infokarte.DATEI_QUADRAT}"
+    except Exception as exc:   # noqa: BLE001 — dann eben quer
+        print(f"Infokarte quadratisch {slug}: übersprungen ({type(exc).__name__}: {exc})")
     return karte
 
 
@@ -611,8 +617,7 @@ def main():
     karten = {}
     for stem, meta, body in alle:
         titel, absaetze, _ = zerlegen(meta, body)
-        karten[stem] = karte_bauen(ziel, slugs[stem], meta, titel, absaetze,
-                                   aufmacher=(stem == artikel[0][0]) if artikel else False)
+        karten[stem] = karte_bauen(ziel, slugs[stem], meta, titel, absaetze)
 
     blocks, ticker, ressorts, feed, artikel_ld = [], [], {}, [], []
     for i, (stem, meta, body) in enumerate(artikel):
