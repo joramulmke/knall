@@ -634,9 +634,9 @@
     "gruende": [],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 17,
+      "groq_anfragen": 18,
       "ok": 0,
-      "groq_ok": 17,
+      "groq_ok": 18,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -644,15 +644,15 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 4,
+        "groq:openai/gpt-oss-20b": 5,
         "groq:openai/gpt-oss-120b": 13
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 2010,
-          "frei_ab": 1796919707.0
+          "rest": 1910,
+          "frei_ab": 1796920308.4
         },
         "groq:openai/gpt-oss-120b": {
           "rest": 4193,
@@ -697,7 +697,7 @@
     },
     "bt_arbeit_soziales": {
       "ok": 1,
-      "blockiert": 12,
+      "blockiert": 13,
       "tage": 14
     },
     "bt_familie_senioren": {
