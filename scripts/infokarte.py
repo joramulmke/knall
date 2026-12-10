@@ -15,8 +15,11 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "site" / "fonts"
-DATEI = "infokarte.png"
+DATEI = "infokarte.png"              # 1200×630 mit Fußleiste: Artikelseite, og:image
+DATEI_QUADRAT = "infokarte-quadrat.png"   # 1080×1080 ohne Fußleiste: Aufmacher
 BREITE, HOEHE = 1200, 630
+FUSS = 84
+QUADRAT = 1080
 RAND = 64
 LILA, LILA_DUNKEL, GELB, WEISS = "#6d4aff", "#3e1fc2", "#ffe14d", "#ffffff"
 SATZ_RX = re.compile(r"([.!?])\s+(?=[A-Za-zÄÖÜäöü0-9„\"])")
@@ -133,30 +136,36 @@ def _zeilen(draw, xy, zeilen, font, farbe, abstand):
     return y
 
 
-def zeichnen(karte, ressort, datum, ziel):
+def zeichnen(karte, ressort, datum, ziel, quadrat=False):
+    """quadrat=False: 1200×630 mit Fußleiste (KNALL · Ressort · Datum);
+    quadrat=True: 1080×1080 ohne Fußleiste, mehr Zeilen."""
     from PIL import Image, ImageDraw
-    img = Image.new("RGB", (BREITE, HOEHE), LILA)
+    b, h = (QUADRAT, QUADRAT) if quadrat else (BREITE, HOEHE)
+    img = Image.new("RGB", (b, h), LILA)
     d = ImageDraw.Draw(img)
-    breite = BREITE - 2 * RAND
-    # Fußleiste
-    fuss = 84
-    d.rectangle([0, HOEHE - fuss, BREITE, HOEHE], fill=LILA_DUNKEL)
-    logo = _font("anton-latin.woff2", 46)
-    d.text((RAND, HOEHE - fuss / 2), "KNALL", font=logo, fill=GELB, anchor="lm")
-    info = _font("sourcesans3-latin.woff2", 26, 700)
-    d.text((BREITE - RAND, HOEHE - fuss / 2), f"{ressort.upper()} · {datum}",
-           font=info, fill=WEISS, anchor="rm")
+    breite = b - 2 * RAND
+    fuss = 0 if quadrat else FUSS
+    if fuss:
+        d.rectangle([0, h - fuss, b, h], fill=LILA_DUNKEL)
+        logo = _font("anton-latin.woff2", 46)
+        d.text((RAND, h - fuss / 2), "KNALL", font=logo, fill=GELB, anchor="lm")
+        info = _font("sourcesans3-latin.woff2", 26, 700)
+        d.text((b - RAND, h - fuss / 2), f"{ressort.upper()} · {datum}",
+               font=info, fill=WEISS, anchor="rm")
     # Inhalt: groß (gelb) + klein (weiß), als Block vertikal zentriert
-    flaeche = HOEHE - fuss - 2 * RAND
+    flaeche = h - fuss - 2 * RAND
     if karte["zahl"]:
-        groessen, text, max_gross = range(200, 80, -10), karte["gross"], 1
-        a_gross, max_klein, luecke = 1.05, 3, 36
+        groessen, text, max_gross = range(220 if quadrat else 200, 80, -10), karte["gross"], \
+            2 if quadrat else 1
+        a_gross, max_klein, luecke = 1.05, 6 if quadrat else 3, 36
     else:
-        groessen, text, max_gross = range(88, 44, -4), karte["gross"].upper(), 3
-        a_gross, max_klein, luecke = 1.12, 2, 28
+        groessen = range(120, 44, -4) if quadrat else range(88, 44, -4)
+        text, max_gross = karte["gross"].upper(), 6 if quadrat else 3
+        a_gross, max_klein, luecke = 1.12, 4 if quadrat else 2, 28
     klein, h_klein = None, 0
     if karte["klein"]:
-        klein = _einpassen(d, karte["klein"], "sourcesans3-latin.woff2", range(40, 25, -2),
+        klein = _einpassen(d, karte["klein"], "sourcesans3-latin.woff2",
+                           range(48 if quadrat else 40, 25, -2),
                            breite, max_klein, 600)
         h_klein = luecke + _block(klein[1], klein[0], 1.25)
     # größte Schrift, bei der groß + klein zusammen passen; sonst ohne klein

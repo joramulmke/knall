@@ -54,3 +54,18 @@ def test_kopfbild_statt_typo_und_og_image():
     assert 'og:image" content="https://x.org/s/infokarte.png"' in meta
     alt = kopf_meta("https://x.org/", "d", [], {"titel": "T", "url": "u", "zeit": "z", "ressort": "r"})
     assert 'og:image" content="https://x.org/og.png"' in alt
+
+
+def test_bild_quadrat(tmp_path):
+    from PIL import Image
+    karte = {"gross": "Eine sehr lange Schlagzeile " * 4, "klein": "Satz. " * 30, "zahl": False}
+    f = infokarte.zeichnen(karte, "", "", tmp_path / "q.png", quadrat=True)
+    assert Image.open(f).size == (infokarte.QUADRAT, infokarte.QUADRAT)
+
+
+def test_aufmacher_picture_quadrat():
+    karte = {"gross": "5 Euro", "klein": "x", "zahl": True, "datei": "s/infokarte.png",
+             "quadrat": "s/infokarte-quadrat.png"}
+    html = render({"datum": "2026-12-10"}, "Titel\n\nText.", aufmacher=True, link="s/", karte=karte)
+    assert '<source media="(min-width: 52rem)" srcset="s/infokarte-quadrat.png"' in html
+    assert "<picture>" not in render({"datum": "2026-12-10"}, "Titel\n\nText.", link="s/", karte=karte)
