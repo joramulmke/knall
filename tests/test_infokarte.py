@@ -70,3 +70,4 @@ def test_startseite_quadrat_artikelseite_quer():
     seite = render_seite({"datum": "2026-12-10"}, "Titel\n\nText.", karte)
     assert 'class="typo bild quadrat' in start and 'src="s/infokarte-quadrat.png"' in start
     assert 'src="s/infokarte.png"' in seite and "quadrat" not in seite
+    assert 'class="typo bild quer' in seite

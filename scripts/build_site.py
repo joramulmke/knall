@@ -336,14 +336,15 @@ def anker(stem):
 
 def kopf_bild(karte, slug, gross=False, startseite=False):
     """Infokarte als Kopfbild statt des Typo-Blocks.
-    Startseite: quadratische Fassung, Fußleiste per CSS abgeschnitten (1:1);
-    Artikelseite: Querformat mit Fußleiste.
+    Startseite: quadratische Fassung (1:1); Artikelseite: Querformat. Die
+    Fußleiste ist nie zu sehen (per CSS abgeschnitten) — nur in der Datei
+    (Speichern, Download, og:image).
     Pfad relativ zur Startseite — Artikelseiten haben <base href="../">."""
     laden = "eager" if gross else "lazy"
     if startseite and karte.get("quadrat"):
         src, b, h, klasse = karte["quadrat"], infokarte.QUADRAT, infokarte.QUADRAT + infokarte.FUSS, " quadrat"
     else:
-        src, b, h, klasse = karte["datei"], infokarte.BREITE, infokarte.HOEHE, ""
+        src, b, h, klasse = karte["datei"], infokarte.BREITE, infokarte.HOEHE, " quer"
     return (f'<div class="typo bild{klasse} r-{e(slug)}">'
             f'<img src="{e(src)}" width="{b}" height="{h}" loading="{laden}" '
             f'alt="{e(infokarte.alt_text(karte))}"></div>\n')

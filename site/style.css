@@ -54,6 +54,9 @@ article[hidden] { display: none; }
 /* Startseite: quadratische Karte, Fußleiste (unten 84 von 1164 px) abgeschnitten → 1:1 */
 .typo.bild.quadrat { aspect-ratio: 1 / 1; }
 .typo.bild.quadrat img { height: 100%; object-fit: cover; object-position: top; }
+/* Artikelseite: Querformat, Fußleiste (unten 84 von 630 px) abgeschnitten */
+.typo.bild.quer { aspect-ratio: 1200 / 546; }
+.typo.bild.quer img { height: 100%; object-fit: cover; object-position: top; }
 @media (min-width: 52rem) {
   /* Aufmacher: Spalte so hoch wie der Text, Quadrat mittig auf Lila */
   .aufmacher .typo.bild.quadrat { aspect-ratio: auto; min-height: 100%; align-items: center; }
