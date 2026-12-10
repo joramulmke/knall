@@ -430,7 +430,16 @@ def mastodon_block(handle):
     return ('<div class="mastodon">Knall im Fediverse: '
             f'<span class="handle">{e(handle)}</span>'
             f'<button type="button" class="teilen" data-handle="{e(handle)}" hidden>Auf Mastodon folgen</button>'
-            '<span>Handle in der eigenen Instanz suchen und folgen.</span></div>')
+            '<span>Handle in der eigenen Instanz suchen und folgen.</span>'
+            # Spiegel in Bluesky über die Brücke (Bridgy Fed): knall.<Host>.ap.brid.gy
+            f'<a class="bluesky" href="https://bsky.app/profile/{e(bsky_handle(handle))}" rel="noopener">'
+            'Auf Bluesky folgen</a></div>')
+
+
+def bsky_handle(handle):
+    """@knall@<Host> → knall.<Host>.ap.brid.gy (Bluesky-Spiegel über Bridgy Fed)."""
+    nutzer, host = handle.lstrip("@").split("@", 1)
+    return f"{nutzer}.{host}.ap.brid.gy"
 
 
 def site_url():

@@ -44,4 +44,5 @@ jedem anderen Handle (`scripts/fediverse_folgen.py`).
   abruft (z. B. nach einer Suche nach dem Handle, dann ein paar Minuten warten).
 - Der Footer zeigt `@knall@<Host>` samt Button „Auf Mastodon folgen“ (kopiert
   den Handle). Der Host stammt beim Build aus dem Secret `FEDI_ENDPOINT`.
-  Ohne Secret fehlt der Block.
+  Daneben verlinkt „Auf Bluesky folgen“ den Spiegel `knall.<Host>.ap.brid.gy`
+  (siehe Bluesky-Brücke). Ohne Secret fehlt der Block.

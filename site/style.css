@@ -130,3 +130,5 @@ footer a { color: var(--gelb); }
 .mastodon { margin-top: 0.8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
 .mastodon .handle { color: #fff; font-weight: 700; user-select: all; }
 .mastodon .teilen:hover { background: var(--gelb); color: var(--schwarz); }
+.mastodon .bluesky { font: 800 0.8rem var(--fliess); text-transform: uppercase; letter-spacing: 0.05em; color: #fff; background: #1185fe; padding: 0.4rem 0.75rem; text-decoration: none; }
+.mastodon .bluesky:hover { background: var(--gelb); color: var(--schwarz); }
