@@ -58,6 +58,10 @@ article[hidden] { display: none; }
 .typo.bild.quer { aspect-ratio: 1200 / 546; }
 .typo.bild.quer img { height: 100%; object-fit: cover; object-position: top; }
 @media (min-width: 52rem) {
+  /* Desktop: Karte so breit wie die Textspalte, damit Schlagzeile und Text sichtbar bleiben */
+  .seite .typo.bild.quer { width: 100%; max-width: 42rem; margin: 1.5rem auto 0; }
+}
+@media (min-width: 52rem) {
   /* Aufmacher: Spalte so hoch wie der Text, Quadrat mittig auf Lila */
   .aufmacher .typo.bild.quadrat { aspect-ratio: auto; min-height: 100%; align-items: center; }
   .aufmacher .typo.bild.quadrat img { height: auto; aspect-ratio: 1 / 1; }
