@@ -59,3 +59,10 @@ def test_folgen_ohne_einrichtung(monkeypatch):
     monkeypatch.delenv("FEDI_ENDPOINT", raising=False)
     monkeypatch.delenv("FEDI_PRIVATE_KEY", raising=False)
     assert ff.main(["x"]) == 1
+
+
+def test_bluesky_url():
+    import build_site as b
+    assert b.bluesky_url("@knall@x.example") == "https://bsky.app/profile/knall.x.example.ap.brid.gy"
+    assert b.bluesky_url("@a_b~c@my.social") == "https://bsky.app/profile/a-b-c.my.social.ap.brid.gy"
+    assert b.bluesky_url("") == ""

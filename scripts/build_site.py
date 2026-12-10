@@ -424,13 +424,24 @@ def fedi_handle():
     return f"@knall@{m.group(1).lower()}" if m else ""
 
 
+def bluesky_url(handle=None):
+    """Profil des über die Bluesky-Brücke gespiegelten Accounts:
+    @nutzer@host → bsky.app/profile/nutzer.host.ap.brid.gy (_ und ~ → -)."""
+    m = re.match(r"^@([^@]+)@([^@]+)$", handle if handle is not None else fedi_handle())
+    if not m:
+        return ""
+    nutzer = re.sub(r"[_~]", "-", m.group(1))
+    return f"https://bsky.app/profile/{nutzer}.{m.group(2)}.ap.brid.gy"
+
+
 def mastodon_block(handle):
     if not handle:
         return ""
     return ('<div class="mastodon">Knall im Fediverse: '
             f'<span class="handle">{e(handle)}</span>'
             f'<button type="button" class="teilen" data-handle="{e(handle)}" hidden>Auf Mastodon folgen</button>'
-            '<span>Handle in der eigenen Instanz suchen und folgen.</span></div>')
+            '<span>Handle in der eigenen Instanz suchen und folgen.</span>'
+            f'<a href="{e(bluesky_url(handle))}" rel="me">Knall auf Bluesky</a></div>')
 
 
 def site_url():
@@ -480,6 +491,8 @@ def kopf_meta(base, beschreibung, artikel_ld, seite=None):
         # Fediverse-Dienstes nennt die Startseite als "url" und "Website";
         # Mastodon prüft, ob die Startseite per rel=me genau darauf verweist.
         t.append(f'<link rel="me" href="{e(base)}">')
+        if bluesky_url():
+            t.append(f'<link rel="me" href="{e(bluesky_url())}">')
     if seite:
         ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": titel,
               "description": beschreibung, "datePublished": seite["zeit"], "inLanguage": "de",
