@@ -47,6 +47,25 @@ article[hidden] { display: none; }
 .typo { container-type: inline-size; background: var(--schwarz); color: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0.6rem; aspect-ratio: 16 / 7; }
 /* Schriftgröße passt sich der Wortlänge an (--n), damit nichts mitten im Wort umbricht */
 .typo span { font-family: var(--schlagzeile); text-transform: uppercase; line-height: 0.95; font-size: min(3.4rem, calc(170cqi / var(--n, 8))); text-align: center; white-space: nowrap; }
+/* Infokarte als Kopfbild: füllt die Breite, Rest in Kartenfarbe */
+.typo.bild { padding: 0; background: var(--lila); aspect-ratio: auto; color: inherit; }
+.typo.bild img { display: block; width: 100%; height: auto; }
+.seite .typo.bild, .aufmacher .typo.bild { min-height: 0; }
+/* Startseite: quadratische Karte, Fußleiste (unten 84 von 1164 px) abgeschnitten → 1:1 */
+.typo.bild.quadrat { aspect-ratio: 1 / 1; }
+.typo.bild.quadrat img { height: 100%; object-fit: cover; object-position: top; }
+/* Artikelseite: Querformat, Fußleiste (unten 84 von 630 px) abgeschnitten */
+.typo.bild.quer { aspect-ratio: 1200 / 546; }
+.typo.bild.quer img { height: 100%; object-fit: cover; object-position: top; }
+@media (min-width: 52rem) {
+  /* Desktop: Karte so breit wie die Textspalte, damit Schlagzeile und Text sichtbar bleiben */
+  .seite .typo.bild.quer { width: 100%; max-width: 42rem; margin: 1.5rem auto 0; }
+}
+@media (min-width: 52rem) {
+  /* Aufmacher: Spalte so hoch wie der Text, Quadrat mittig auf Lila */
+  .aufmacher .typo.bild.quadrat { aspect-ratio: auto; min-height: 100%; align-items: center; }
+  .aufmacher .typo.bild.quadrat img { height: auto; aspect-ratio: 1 / 1; }
+}
 .typo.r-kohle, .typo.r-wohnen { background: var(--lila); }
 .typo.r-klima, .typo.r-lokal { background: var(--lila-dunkel); }
 .typo.r-alle-gleich, .typo.r-pflege { background: var(--gelb); color: var(--schwarz); }
