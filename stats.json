@@ -671,9 +671,9 @@
     "gruende": [],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 7,
+      "groq_anfragen": 8,
       "ok": 0,
-      "groq_ok": 7,
+      "groq_ok": 8,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -681,15 +681,15 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 2,
+        "groq:openai/gpt-oss-20b": 3,
         "groq:openai/gpt-oss-120b": 5
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 2010,
-          "frei_ab": 1796971312.2
+          "rest": 2036,
+          "frei_ab": 1796973705.2
         },
         "groq:openai/gpt-oss-120b": {
           "rest": 3373,
@@ -733,13 +733,13 @@
       "tage": 1
     },
     "bt_arbeit_soziales": {
-      "ok": 1,
-      "blockiert": 13,
+      "ok": 4,
+      "blockiert": 11,
       "tage": 14
     },
     "bt_familie_senioren": {
       "ok": 9,
-      "blockiert": 46,
+      "blockiert": 45,
       "tage": 14
     },
     "bt_gesundheit": {
@@ -748,8 +748,8 @@
       "tage": 14
     },
     "bt_haushalt": {
-      "ok": 8,
-      "blockiert": 28,
+      "ok": 7,
+      "blockiert": 29,
       "tage": 14
     },
     "bt_hib": {
@@ -763,7 +763,7 @@
       "tage": 14
     },
     "bt_petitionen": {
-      "ok": 1,
+      "ok": 3,
       "blockiert": 0,
       "tage": 14
     },
@@ -773,18 +773,18 @@
       "tage": 14
     },
     "bt_umwelt_klima": {
-      "ok": 15,
-      "blockiert": 14,
+      "ok": 17,
+      "blockiert": 16,
       "tage": 14
     },
     "bt_wirtschaft_energie": {
-      "ok": 12,
+      "ok": 14,
       "blockiert": 30,
       "tage": 14
     },
     "bt_wohnen": {
-      "ok": 3,
-      "blockiert": 24,
+      "ok": 4,
+      "blockiert": 26,
       "tage": 14
     },
     "bundesagentur_arbeit": {
@@ -793,12 +793,12 @@
       "tage": 1
     },
     "destatis": {
-      "ok": 18,
+      "ok": 21,
       "blockiert": 0,
       "tage": 10
     },
     "deutschlandfunk": {
-      "ok": 68,
+      "ok": 69,
       "blockiert": 15,
       "tage": 14
     },
@@ -814,8 +814,8 @@
     },
     "dlf_politik": {
       "ok": 0,
-      "blockiert": 6,
-      "tage": 3
+      "blockiert": 7,
+      "tage": 4
     },
     "freie_presse": {
       "ok": 7,
@@ -923,8 +923,8 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 48,
-      "blockiert": 33,
+      "ok": 50,
+      "blockiert": 34,
       "tage": 14
     },
     "t_online": {
@@ -979,7 +979,7 @@
     },
     "volksstimme": {
       "ok": 41,
-      "blockiert": 32,
+      "blockiert": 33,
       "tage": 14
     }
   }
