@@ -667,13 +667,13 @@
     "ki3_stopp": 0,
     "fehler": 0,
     "abgelaufen": 0,
-    "published": 0,
+    "published": 1,
     "gruende": [],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 1,
+      "groq_anfragen": 7,
       "ok": 0,
-      "groq_ok": 1,
+      "groq_ok": 7,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -681,14 +681,19 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 1
+        "groq:openai/gpt-oss-20b": 2,
+        "groq:openai/gpt-oss-120b": 5
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 1792,
-          "frei_ab": 1796955712.3
+          "rest": 2010,
+          "frei_ab": 1796971312.2
+        },
+        "groq:openai/gpt-oss-120b": {
+          "rest": 3373,
+          "frei_ab": 1796971407.2
         }
       }
     }
@@ -702,7 +707,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 29.4,
+    "groq_schnitt_anfragen": 29.8,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -738,8 +743,8 @@
       "tage": 14
     },
     "bt_gesundheit": {
-      "ok": 21,
-      "blockiert": 10,
+      "ok": 19,
+      "blockiert": 11,
       "tage": 14
     },
     "bt_haushalt": {
@@ -748,8 +753,8 @@
       "tage": 14
     },
     "bt_hib": {
-      "ok": 52,
-      "blockiert": 32,
+      "ok": 55,
+      "blockiert": 29,
       "tage": 14
     },
     "bt_menschenrechte": {
@@ -768,7 +773,7 @@
       "tage": 14
     },
     "bt_umwelt_klima": {
-      "ok": 19,
+      "ok": 15,
       "blockiert": 14,
       "tage": 14
     },
@@ -793,8 +798,8 @@
       "tage": 10
     },
     "deutschlandfunk": {
-      "ok": 66,
-      "blockiert": 14,
+      "ok": 68,
+      "blockiert": 15,
       "tage": 14
     },
     "dgb_pm": {
@@ -828,8 +833,8 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 57,
-      "blockiert": 22,
+      "ok": 61,
+      "blockiert": 23,
       "tage": 14
     },
     "l_iz": {
@@ -838,8 +843,8 @@
       "tage": 14
     },
     "lr_online": {
-      "ok": 57,
-      "blockiert": 18,
+      "ok": 60,
+      "blockiert": 19,
       "tage": 14
     },
     "mdr_sachsen": {
@@ -868,7 +873,7 @@
       "tage": 2
     },
     "nd_gesamt": {
-      "ok": 79,
+      "ok": 83,
       "blockiert": 0,
       "tage": 14
     },
@@ -908,8 +913,8 @@
       "tage": 2
     },
     "schwulissimo": {
-      "ok": 81,
-      "blockiert": 3,
+      "ok": 80,
+      "blockiert": 4,
       "tage": 14
     },
     "surplus_magazin": {
@@ -918,22 +923,22 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 51,
+      "ok": 48,
       "blockiert": 33,
       "tage": 14
     },
     "t_online": {
-      "ok": 76,
+      "ok": 81,
       "blockiert": 0,
       "tage": 14
     },
     "tagesschau": {
-      "ok": 79,
+      "ok": 83,
       "blockiert": 1,
       "tage": 14
     },
     "taz_gesamt": {
-      "ok": 78,
+      "ok": 83,
       "blockiert": 0,
       "tage": 14
     },
@@ -943,8 +948,8 @@
       "tage": 1
     },
     "test_de_alles": {
-      "ok": 51,
-      "blockiert": 5,
+      "ok": 54,
+      "blockiert": 6,
       "tage": 14
     },
     "test_de_presse": {
@@ -974,7 +979,7 @@
     },
     "volksstimme": {
       "ok": 41,
-      "blockiert": 30,
+      "blockiert": 32,
       "tage": 14
     }
   }
