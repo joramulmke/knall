@@ -673,9 +673,9 @@
     ],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 19,
+      "groq_anfragen": 20,
       "ok": 0,
-      "groq_ok": 19,
+      "groq_ok": 20,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -683,15 +683,15 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 4,
+        "groq:openai/gpt-oss-20b": 5,
         "groq:openai/gpt-oss-120b": 15
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 2004,
-          "frei_ab": 1796995208.9
+          "rest": 1996,
+          "frei_ab": 1797016844.2
         },
         "groq:openai/gpt-oss-120b": {
           "rest": 3276,
