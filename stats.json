@@ -700,16 +700,48 @@
       }
     }
   },
+  "2026-12-12": {
+    "rot": 0,
+    "gelb": 0,
+    "ki3_stopp": 0,
+    "fehler": 0,
+    "abgelaufen": 0,
+    "published": 0,
+    "gruende": [],
+    "anfragen": {
+      "anfragen": 0,
+      "groq_anfragen": 1,
+      "ok": 0,
+      "groq_ok": 1,
+      "r429": 0,
+      "groq_r429": 0,
+      "fehler": 0,
+      "groq_fehler": 0,
+      "leer": 0,
+      "groq_leer": 0,
+      "modelle": {
+        "groq:openai/gpt-oss-20b": 1
+      },
+      "limit": 50,
+      "groq_limit": 900,
+      "groq_fenster": {
+        "groq:openai/gpt-oss-20b": {
+          "rest": 2070,
+          "frei_ab": 1797035962.0
+        }
+      }
+    }
+  },
   "_kontingent": {
-    "tage": 17,
+    "tage": 18,
     "limit": 50,
-    "schnitt_anfragen": 4.1,
+    "schnitt_anfragen": 3.9,
     "max_anfragen": 50,
     "tage_am_limit": 1,
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 30.5,
+    "groq_schnitt_anfragen": 28.9,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -720,9 +752,9 @@
       "tage": 2
     },
     "bgh_pressemitteilungen": {
-      "ok": 5,
+      "ok": 6,
       "blockiert": 0,
-      "tage": 5
+      "tage": 6
     },
     "bmas": {
       "ok": 0,
@@ -755,7 +787,7 @@
       "tage": 14
     },
     "bt_hib": {
-      "ok": 55,
+      "ok": 50,
       "blockiert": 29,
       "tage": 14
     },
@@ -768,6 +800,11 @@
       "ok": 3,
       "blockiert": 0,
       "tage": 14
+    },
+    "bt_pressemitteilungen": {
+      "ok": 1,
+      "blockiert": 0,
+      "tage": 1
     },
     "bt_recht_verbraucher": {
       "ok": 0,
@@ -795,12 +832,12 @@
       "tage": 1
     },
     "destatis": {
-      "ok": 21,
+      "ok": 22,
       "blockiert": 0,
-      "tage": 10
+      "tage": 11
     },
     "deutschlandfunk": {
-      "ok": 69,
+      "ok": 64,
       "blockiert": 15,
       "tage": 14
     },
@@ -845,28 +882,28 @@
       "tage": 14
     },
     "lr_online": {
-      "ok": 60,
+      "ok": 56,
       "blockiert": 19,
       "tage": 14
     },
     "mdr_sachsen": {
-      "ok": 60,
+      "ok": 61,
       "blockiert": 11,
       "tage": 14
     },
     "mdr_sachsen_anhalt": {
-      "ok": 63,
-      "blockiert": 11,
+      "ok": 62,
+      "blockiert": 12,
       "tage": 14
     },
     "mdr_thueringen": {
-      "ok": 43,
-      "blockiert": 15,
+      "ok": 41,
+      "blockiert": 14,
       "tage": 14
     },
     "moz": {
       "ok": 45,
-      "blockiert": 11,
+      "blockiert": 13,
       "tage": 14
     },
     "mz": {
@@ -875,23 +912,23 @@
       "tage": 2
     },
     "nd_gesamt": {
-      "ok": 83,
+      "ok": 78,
       "blockiert": 0,
       "tage": 14
     },
     "ndr_mv": {
       "ok": 29,
-      "blockiert": 17,
+      "blockiert": 15,
       "tage": 14
     },
     "netzpolitik": {
-      "ok": 18,
+      "ok": 20,
       "blockiert": 0,
-      "tage": 10
+      "tage": 11
     },
     "nordkurier": {
-      "ok": 66,
-      "blockiert": 6,
+      "ok": 67,
+      "blockiert": 5,
       "tage": 14
     },
     "ossl": {
@@ -900,8 +937,8 @@
       "tage": 1
     },
     "rbb24": {
-      "ok": 80,
-      "blockiert": 4,
+      "ok": 81,
+      "blockiert": 3,
       "tage": 14
     },
     "rote_hilfe": {
@@ -925,22 +962,22 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 50,
-      "blockiert": 34,
+      "ok": 49,
+      "blockiert": 32,
       "tage": 14
     },
     "t_online": {
-      "ok": 81,
+      "ok": 77,
       "blockiert": 0,
       "tage": 14
     },
     "tagesschau": {
-      "ok": 83,
+      "ok": 78,
       "blockiert": 1,
       "tage": 14
     },
     "taz_gesamt": {
-      "ok": 83,
+      "ok": 78,
       "blockiert": 0,
       "tage": 14
     },
@@ -950,7 +987,7 @@
       "tage": 1
     },
     "test_de_alles": {
-      "ok": 54,
+      "ok": 50,
       "blockiert": 6,
       "tage": 14
     },
@@ -975,13 +1012,13 @@
       "tage": 2
     },
     "verdi_presseportal": {
-      "ok": 10,
+      "ok": 11,
       "blockiert": 0,
-      "tage": 4
+      "tage": 5
     },
     "volksstimme": {
-      "ok": 41,
-      "blockiert": 33,
+      "ok": 40,
+      "blockiert": 31,
       "tage": 14
     }
   }
