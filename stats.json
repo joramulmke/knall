@@ -710,9 +710,9 @@
     "gruende": [],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 3,
+      "groq_anfragen": 4,
       "ok": 0,
-      "groq_ok": 3,
+      "groq_ok": 4,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -720,14 +720,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 3
+        "groq:openai/gpt-oss-20b": 4
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 835,
-          "frei_ab": 1797060092.9
+          "rest": 2152,
+          "frei_ab": 1797081744.1
         }
       }
     }
@@ -741,7 +741,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 29.0,
+    "groq_schnitt_anfragen": 29.1,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -772,8 +772,8 @@
       "tage": 14
     },
     "bt_familie_senioren": {
-      "ok": 11,
-      "blockiert": 45,
+      "ok": 12,
+      "blockiert": 46,
       "tage": 14
     },
     "bt_gesundheit": {
@@ -823,7 +823,7 @@
     },
     "bt_wohnen": {
       "ok": 5,
-      "blockiert": 29,
+      "blockiert": 30,
       "tage": 14
     },
     "bundesagentur_arbeit": {
@@ -853,7 +853,7 @@
     },
     "dlf_politik": {
       "ok": 0,
-      "blockiert": 9,
+      "blockiert": 10,
       "tage": 5
     },
     "freie_presse": {
