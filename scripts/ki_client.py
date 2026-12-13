@@ -70,9 +70,9 @@ DEFAULT_CHECK_GROQ = "groq:openai/gpt-oss-120b"
 DEFAULT_GROQ_MODELS = ["groq:openai/gpt-oss-120b", "groq:openai/gpt-oss-20b"]
 # Schreiben (KI1): nur große Modelle — das kleine schrieb im Test ungenau.
 DEFAULT_GROQ_SCHREIBER = ["groq:openai/gpt-oss-120b", "groq:qwen/qwen3.8-27b"]
-# Themenauswahl (KI0): kleines Modell zuerst. Es hat ein eigenes
-# Token-pro-Minute-Kontingent und schont das große für Schreiben und Prüfen.
-DEFAULT_GROQ_AUSWAHL = ["groq:openai/gpt-oss-20b", "groq:openai/gpt-oss-120b"]
+# Themenauswahl (KI0): großes Modell zuerst, kleines als Reserve. Das kleine
+# lehnte im Dezember tagelang alle Kandidaten ab.
+DEFAULT_GROQ_AUSWAHL = ["groq:openai/gpt-oss-120b", "groq:openai/gpt-oss-20b"]
 GROQ_TPM_VERSUCHE = 3            # Token-pro-Minute-Limit: so oft die genannte Wartezeit abwarten
 GROQ_TPM_MAX_WARTEN = 65
 GROQ = "groq:"
@@ -578,7 +578,10 @@ def llm_json(prompt, model=None, max_tokens=DEFAULT_MAX_TOKENS, temperature=0.0)
 # wenn er mit deren Hauptquelle genug gemeinsame Ankerwörter hat (Namen, Orte,
 # Sachwörter, Zahlen). KI0 darf nur innerhalb einer Gruppe bündeln.
 # Kein Modell, keine Anfrage — reine Wortüberschneidung.
-CLUSTER_MIN_ANKER = 3
+# Nur Titel + Teaser: Im Volltext teilen fremde Meldungen fast immer 3 Allerweltsstämme
+# („Regierung“, „Politik“, Jahreszahl) — 20 Kandidaten fielen in 1–4 Gruppen zusammen.
+CLUSTER_MIN_ANKER = 4
+CLUSTER_TEXT_LAENGE = 400
 ANKER_MIN_LAENGE = 6             # kurze Wörter sind zu unspezifisch
 ANKER_STAMM = 7                  # grober Stamm: „Heizungsausfall“ ~ „Heizungen“ nicht, „Festnahmen“ ~ „Festnahme“ ja
 ANKER_STOPP = {
@@ -610,7 +613,8 @@ def passt_zum_thema(haupt, zweit):
 
 
 def _kandidat_text(item):
-    return f"{item.get('title', '')} {(item.get('volltext') or item.get('summary') or '')[:1500]}"
+    teaser = item.get('summary') or item.get('volltext') or ''
+    return f"{item.get('title', '')} {teaser[:CLUSTER_TEXT_LAENGE]}"
 
 
 def gruppieren(items):

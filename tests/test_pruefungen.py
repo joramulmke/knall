@@ -219,7 +219,7 @@ def test_ki0_kette_groq_zuerst(monkeypatch, tmp_path):
     monkeypatch.setattr(ki, "available_groq_models", lambda: None)
     aufrufe = []
     monkeypatch.setattr(ki, "_post_once", lambda model, *a: aufrufe.append(model) or "ok")
-    assert ki.llm_call("p", model="SMALL") == "ok" and aufrufe == ["groq:openai/gpt-oss-20b"]  # KI0: kleines Modell zuerst
+    assert ki.llm_call("p", model="SMALL") == "ok" and aufrufe == ["groq:openai/gpt-oss-120b"]  # KI0: großes Modell zuerst
 
 
 def test_groq_tageslimit_weiter_mit_openrouter(monkeypatch, tmp_path):
@@ -453,6 +453,21 @@ def test_themengruppen_vor_ki0():
     # KI0 mischt trotzdem → maschinell wieder getrennt
     assert ki.cluster_auf_gruppe(["a", "b", "c"], gruppe) == ["a", "c"]
     assert ki.cluster_auf_gruppe(["b"], gruppe) == ["b"]      # Einzelquelle bleibt
+
+
+def test_themengruppen_volltext_buendelt_fremdes_nicht():
+    import ki_client as ki
+    rauschen = (" Die Bundesregierung kündigte 2026 weitere Maßnahmen an. Politiker der Regierung "
+                "verwiesen auf Statistiken, Gewerkschaften kritisierten Entscheidungen.") * 20
+    liste = [
+        {"id": "a", "title": "Pflegeheim in Gera schließt", "summary": "Bewohner müssen umziehen.",
+         "volltext": "Pflegeheim Gera Bewohner" + rauschen},
+        {"id": "b", "title": "Streik bei Busbetrieben in Rostock", "summary": "Fahrer legen Arbeit nieder.",
+         "volltext": "Busfahrer Rostock Streik" + rauschen},
+        {"id": "c", "title": "Mieterhöhung in Halle angefochten", "summary": "Mieterverein klagt.",
+         "volltext": "Mieterverein Halle Klage" + rauschen},
+    ]
+    assert len(set(ki.gruppieren(liste).values())) == 3
 
 
 def _rot_prot(titel="ok", sys_fehler=None):
