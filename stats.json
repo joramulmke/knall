@@ -9,8 +9,8 @@
     "gruende": [
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
       "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
@@ -55,10 +55,10 @@
     "published": 2,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
       "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
@@ -145,8 +145,8 @@
     "published": 1,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -310,8 +310,8 @@
     "abgelaufen": 0,
     "published": 1,
     "gruende": [
-      "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden"
+      "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -393,8 +393,8 @@
     "published": 2,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -742,9 +742,9 @@
     "gruende": [],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 1,
+      "groq_anfragen": 2,
       "ok": 0,
-      "groq_ok": 1,
+      "groq_ok": 2,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -752,14 +752,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-20b": 1
+        "groq:openai/gpt-oss-20b": 2
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-20b": {
-          "rest": 1894,
-          "frei_ab": 1797128504.0
+          "rest": 2205,
+          "frei_ab": 1797146511.7
         }
       }
     }
@@ -773,7 +773,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 27.6,
+    "groq_schnitt_anfragen": 27.7,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -809,7 +809,7 @@
       "tage": 14
     },
     "bt_gesundheit": {
-      "ok": 15,
+      "ok": 14,
       "blockiert": 11,
       "tage": 14
     },
@@ -819,7 +819,7 @@
       "tage": 14
     },
     "bt_hib": {
-      "ok": 50,
+      "ok": 55,
       "blockiert": 29,
       "tage": 14
     },
@@ -844,13 +844,13 @@
       "tage": 14
     },
     "bt_umwelt_klima": {
-      "ok": 15,
-      "blockiert": 17,
+      "ok": 16,
+      "blockiert": 18,
       "tage": 14
     },
     "bt_wirtschaft_energie": {
-      "ok": 16,
-      "blockiert": 30,
+      "ok": 17,
+      "blockiert": 29,
       "tage": 14
     },
     "bt_wohnen": {
@@ -864,12 +864,12 @@
       "tage": 1
     },
     "destatis": {
-      "ok": 28,
+      "ok": 31,
       "blockiert": 0,
       "tage": 12
     },
     "deutschlandfunk": {
-      "ok": 66,
+      "ok": 67,
       "blockiert": 17,
       "tage": 14
     },
@@ -905,7 +905,7 @@
     },
     "junge_welt": {
       "ok": 53,
-      "blockiert": 26,
+      "blockiert": 28,
       "tage": 14
     },
     "l_iz": {
@@ -914,8 +914,8 @@
       "tage": 14
     },
     "lr_online": {
-      "ok": 52,
-      "blockiert": 20,
+      "ok": 53,
+      "blockiert": 22,
       "tage": 14
     },
     "mdr_sachsen": {
@@ -929,7 +929,7 @@
       "tage": 14
     },
     "mdr_thueringen": {
-      "ok": 40,
+      "ok": 42,
       "blockiert": 14,
       "tage": 14
     },
@@ -944,7 +944,7 @@
       "tage": 2
     },
     "nd_gesamt": {
-      "ok": 79,
+      "ok": 84,
       "blockiert": 0,
       "tage": 14
     },
@@ -994,22 +994,22 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 48,
+      "ok": 50,
       "blockiert": 32,
       "tage": 14
     },
     "t_online": {
-      "ok": 78,
+      "ok": 80,
       "blockiert": 0,
       "tage": 14
     },
     "tagesschau": {
-      "ok": 79,
+      "ok": 83,
       "blockiert": 1,
       "tage": 14
     },
     "taz_gesamt": {
-      "ok": 82,
+      "ok": 83,
       "blockiert": 0,
       "tage": 14
     },
@@ -1049,8 +1049,8 @@
       "tage": 6
     },
     "volksstimme": {
-      "ok": 41,
-      "blockiert": 31,
+      "ok": 39,
+      "blockiert": 29,
       "tage": 14
     }
   }
