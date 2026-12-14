@@ -769,16 +769,48 @@
       }
     }
   },
+  "2026-12-14": {
+    "rot": 0,
+    "gelb": 0,
+    "ki3_stopp": 0,
+    "fehler": 0,
+    "abgelaufen": 0,
+    "published": 0,
+    "gruende": [],
+    "anfragen": {
+      "anfragen": 0,
+      "groq_anfragen": 1,
+      "ok": 0,
+      "groq_ok": 1,
+      "r429": 0,
+      "groq_r429": 0,
+      "fehler": 0,
+      "groq_fehler": 0,
+      "leer": 0,
+      "groq_leer": 0,
+      "modelle": {
+        "groq:openai/gpt-oss-120b": 1
+      },
+      "limit": 50,
+      "groq_limit": 900,
+      "groq_fenster": {
+        "groq:openai/gpt-oss-120b": {
+          "rest": 940,
+          "frei_ab": 1797214917.9
+        }
+      }
+    }
+  },
   "_kontingent": {
-    "tage": 19,
+    "tage": 20,
     "limit": 50,
-    "schnitt_anfragen": 3.7,
+    "schnitt_anfragen": 3.5,
     "max_anfragen": 50,
     "tage_am_limit": 1,
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 27.8,
+    "groq_schnitt_anfragen": 26.4,
     "groq_r429_gesamt": 25,
     "im_kontingent": false
   },
@@ -824,7 +856,7 @@
       "tage": 14
     },
     "bt_hib": {
-      "ok": 55,
+      "ok": 50,
       "blockiert": 29,
       "tage": 14
     },
@@ -839,9 +871,9 @@
       "tage": 14
     },
     "bt_pressemitteilungen": {
-      "ok": 2,
+      "ok": 3,
       "blockiert": 0,
-      "tage": 2
+      "tage": 3
     },
     "bt_recht_verbraucher": {
       "ok": 0,
@@ -874,7 +906,7 @@
       "tage": 12
     },
     "deutschlandfunk": {
-      "ok": 67,
+      "ok": 63,
       "blockiert": 17,
       "tage": 14
     },
@@ -909,8 +941,8 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 55,
-      "blockiert": 29,
+      "ok": 53,
+      "blockiert": 26,
       "tage": 14
     },
     "l_iz": {
@@ -919,27 +951,27 @@
       "tage": 14
     },
     "lr_online": {
-      "ok": 53,
+      "ok": 50,
       "blockiert": 23,
       "tage": 14
     },
     "mdr_sachsen": {
-      "ok": 60,
-      "blockiert": 12,
-      "tage": 14
-    },
-    "mdr_sachsen_anhalt": {
-      "ok": 61,
+      "ok": 59,
       "blockiert": 13,
       "tage": 14
     },
-    "mdr_thueringen": {
-      "ok": 42,
+    "mdr_sachsen_anhalt": {
+      "ok": 60,
       "blockiert": 14,
       "tage": 14
     },
-    "moz": {
+    "mdr_thueringen": {
       "ok": 41,
+      "blockiert": 16,
+      "tage": 14
+    },
+    "moz": {
+      "ok": 39,
       "blockiert": 14,
       "tage": 14
     },
@@ -949,23 +981,23 @@
       "tage": 2
     },
     "nd_gesamt": {
-      "ok": 84,
+      "ok": 82,
       "blockiert": 0,
       "tage": 14
     },
     "ndr_mv": {
       "ok": 29,
-      "blockiert": 15,
+      "blockiert": 14,
       "tage": 14
     },
     "netzpolitik": {
-      "ok": 22,
+      "ok": 23,
       "blockiert": 0,
-      "tage": 12
+      "tage": 13
     },
     "nordkurier": {
-      "ok": 63,
-      "blockiert": 5,
+      "ok": 62,
+      "blockiert": 6,
       "tage": 14
     },
     "ossl": {
@@ -974,8 +1006,8 @@
       "tage": 1
     },
     "rbb24": {
-      "ok": 82,
-      "blockiert": 2,
+      "ok": 83,
+      "blockiert": 1,
       "tage": 14
     },
     "rote_hilfe": {
@@ -989,8 +1021,8 @@
       "tage": 2
     },
     "schwulissimo": {
-      "ok": 80,
-      "blockiert": 4,
+      "ok": 76,
+      "blockiert": 3,
       "tage": 14
     },
     "surplus_magazin": {
@@ -999,12 +1031,12 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 52,
+      "ok": 47,
       "blockiert": 32,
       "tage": 14
     },
     "t_online": {
-      "ok": 80,
+      "ok": 75,
       "blockiert": 0,
       "tage": 14
     },
@@ -1014,7 +1046,7 @@
       "tage": 14
     },
     "taz_gesamt": {
-      "ok": 83,
+      "ok": 79,
       "blockiert": 0,
       "tage": 14
     },
@@ -1049,9 +1081,9 @@
       "tage": 2
     },
     "verdi_presseportal": {
-      "ok": 12,
+      "ok": 13,
       "blockiert": 0,
-      "tage": 6
+      "tage": 7
     },
     "volksstimme": {
       "ok": 40,
