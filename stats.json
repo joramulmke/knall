@@ -10,8 +10,8 @@
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -58,8 +58,8 @@
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -145,8 +145,8 @@
     "published": 1,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -849,15 +849,15 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 27,
+      "groq_anfragen": 28,
       "ok": 0,
-      "groq_ok": 26,
+      "groq_ok": 27,
       "r429": 0,
       "groq_r429": 1,
       "fehler": 0,
@@ -865,14 +865,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-120b": 27
+        "groq:openai/gpt-oss-120b": 28
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-120b": {
-          "rest": 2108,
-          "frei_ab": 1797427268.8
+          "rest": 2079,
+          "frei_ab": 1797444111.1
         }
       }
     }
@@ -918,7 +918,7 @@
     },
     "bt_familie_senioren": {
       "ok": 12,
-      "blockiert": 45,
+      "blockiert": 47,
       "tage": 14
     },
     "bt_gesundheit": {
@@ -928,7 +928,7 @@
     },
     "bt_haushalt": {
       "ok": 6,
-      "blockiert": 35,
+      "blockiert": 36,
       "tage": 14
     },
     "bt_hib": {
