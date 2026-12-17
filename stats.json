@@ -892,9 +892,9 @@
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 26,
+      "groq_anfragen": 27,
       "ok": 0,
-      "groq_ok": 26,
+      "groq_ok": 27,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -902,14 +902,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-120b": 26
+        "groq:openai/gpt-oss-120b": 27
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-120b": {
-          "rest": 1906,
-          "frei_ab": 1797492088.8
+          "rest": 2111,
+          "frei_ab": 1797513611.6
         }
       }
     }
@@ -955,7 +955,7 @@
     },
     "bt_familie_senioren": {
       "ok": 11,
-      "blockiert": 45,
+      "blockiert": 47,
       "tage": 14
     },
     "bt_gesundheit": {
@@ -965,7 +965,7 @@
     },
     "bt_haushalt": {
       "ok": 4,
-      "blockiert": 36,
+      "blockiert": 37,
       "tage": 14
     },
     "bt_hib": {
@@ -1004,8 +1004,8 @@
       "tage": 14
     },
     "bt_wohnen": {
-      "ok": 4,
-      "blockiert": 39,
+      "ok": 5,
+      "blockiert": 41,
       "tage": 14
     },
     "bundesagentur_arbeit": {
