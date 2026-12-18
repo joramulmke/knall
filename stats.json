@@ -924,9 +924,9 @@
     "gruende": [],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 38,
+      "groq_anfragen": 39,
       "ok": 0,
-      "groq_ok": 38,
+      "groq_ok": 39,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -934,14 +934,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-120b": 38
+        "groq:openai/gpt-oss-120b": 39
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-120b": {
-          "rest": 2052,
-          "frei_ab": 1797617530.7
+          "rest": 2075,
+          "frei_ab": 1797621676.1
         }
       }
     }
@@ -987,7 +987,7 @@
     },
     "bt_familie_senioren": {
       "ok": 11,
-      "blockiert": 48,
+      "blockiert": 50,
       "tage": 14
     },
     "bt_gesundheit": {
