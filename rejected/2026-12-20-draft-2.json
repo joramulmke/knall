@@ -1,0 +1,47 @@
+{
+  "thema": "Pflegereform belastet Senioren in Mecklenburg-Vorpommern",
+  "ressort": "pflege",
+  "quellen": [
+    {
+      "titel": "Pflegereform: Neue Budgets und höhere Hürden für Pflegebedürftige",
+      "url": "https://www.ndr.de/nachrichten/mecklenburg-vorpommern/pflegereform-neue-budgets-und-hoehere-huerden-fuer-pflegebeduerftige,pflegereform-238.html",
+      "medium": "NDR"
+    }
+  ],
+  "quellen_verworfen": 0,
+  "ablehnungsgruende": [
+    "KI2 rot/gelb-erschoepft"
+  ],
+  "abbruch": false,
+  "gelb_erschoepft": false,
+  "rot_korrekturen": 1,
+  "ki2_endampel": "rot",
+  "ki2_validierung": [
+    {
+      "ampel": "rot",
+      "gruende": []
+    },
+    {
+      "ampel": "rot",
+      "gruende": [
+        "keine Satzpruefung im Protokoll"
+      ]
+    }
+  ],
+  "ki2": {
+    "ampel": "rot",
+    "titel_befund": "rot",
+    "saetze": []
+  },
+  "special_checks": {
+    "bestaende": false,
+    "zahlen_fehler": 0,
+    "entities_fehler": 3,
+    "plagiat": false,
+    "injection": false,
+    "leer": false
+  },
+  "ki3": null,
+  "ki3_validierung": null,
+  "ki3_nachbesserung": false
+}
