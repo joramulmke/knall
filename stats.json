@@ -990,9 +990,9 @@
     ],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 23,
+      "groq_anfragen": 24,
       "ok": 0,
-      "groq_ok": 23,
+      "groq_ok": 24,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -1000,14 +1000,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-120b": 23
+        "groq:openai/gpt-oss-120b": 24
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-120b": {
-          "rest": 4514,
-          "frei_ab": 1797751725.4
+          "rest": 1815,
+          "frei_ab": 1797772882.6
         }
       }
     }
@@ -1021,7 +1021,7 @@
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 28.8,
+    "groq_schnitt_anfragen": 28.9,
     "groq_r429_gesamt": 26,
     "im_kontingent": false
   },
@@ -1053,22 +1053,22 @@
     },
     "bt_familie_senioren": {
       "ok": 11,
-      "blockiert": 52,
+      "blockiert": 50,
       "tage": 14
     },
     "bt_gesundheit": {
-      "ok": 13,
+      "ok": 14,
       "blockiert": 6,
       "tage": 14
     },
     "bt_haushalt": {
       "ok": 0,
-      "blockiert": 39,
+      "blockiert": 36,
       "tage": 14
     },
     "bt_hib": {
-      "ok": 51,
-      "blockiert": 25,
+      "ok": 53,
+      "blockiert": 26,
       "tage": 14
     },
     "bt_menschenrechte": {
@@ -1088,11 +1088,11 @@
     },
     "bt_recht_verbraucher": {
       "ok": 3,
-      "blockiert": 2,
+      "blockiert": 3,
       "tage": 14
     },
     "bt_umwelt_klima": {
-      "ok": 22,
+      "ok": 25,
       "blockiert": 26,
       "tage": 14
     },
@@ -1103,7 +1103,7 @@
     },
     "bt_wohnen": {
       "ok": 7,
-      "blockiert": 43,
+      "blockiert": 42,
       "tage": 14
     },
     "bundesagentur_arbeit": {
@@ -1112,7 +1112,7 @@
       "tage": 1
     },
     "destatis": {
-      "ok": 44,
+      "ok": 48,
       "blockiert": 0,
       "tage": 14
     },
@@ -1152,7 +1152,7 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 50,
+      "ok": 52,
       "blockiert": 23,
       "tage": 14
     },
@@ -1243,7 +1243,7 @@
     },
     "sz_politik": {
       "ok": 47,
-      "blockiert": 34,
+      "blockiert": 36,
       "tage": 14
     },
     "t_online": {
@@ -1257,7 +1257,7 @@
       "tage": 14
     },
     "taz_gesamt": {
-      "ok": 82,
+      "ok": 83,
       "blockiert": 0,
       "tage": 14
     },
@@ -1298,7 +1298,7 @@
     },
     "volksstimme": {
       "ok": 31,
-      "blockiert": 34,
+      "blockiert": 35,
       "tage": 14
     }
   }
