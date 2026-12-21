@@ -32,6 +32,19 @@ def unique_path(base):
     return path
 
 
+def quellen_score(cluster, tag):
+    """Höchster Vorbewertungs-Score der Quellen (score.py) — wählt u. a. den
+    Artikel fürs Tagesvideo."""
+    werte = []
+    for aid in cluster.get("artikel_ids") or []:
+        p = ROOT / "sources" / tag / f"{aid}.json"
+        try:
+            werte.append(float(json.loads(p.read_text(encoding="utf-8")).get("score") or 0))
+        except (OSError, ValueError, AttributeError):
+            continue
+    return max(werte, default=0)
+
+
 def main():
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -69,6 +82,7 @@ def main():
             "ki3": (draft.get("ki3_validierung") or {}).get("entscheidung"),
             "ki3_nachbesserung": bool(draft.get("ki3_nachbesserung")),
             "ki_generiert": True,
+            "score": quellen_score(cluster, draft.get("tag") or today),
         }
         # Knaller-Zeile (geprüft wie der Titel) aus dem Text in die Metadaten
         body, knaller = knaller_abtrennen(draft["text"].strip())
