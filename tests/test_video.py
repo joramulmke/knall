@@ -48,18 +48,31 @@ def test_beschreibung_mit_link_quellen_ki_hinweis():
 
 
 def test_ffmpeg_ueberblendungen_und_laenge():
-    cmd = video.ffmpeg_befehl(["a.png", "b.png", "c.png"], [2.0, 3.0, 4.0], "t.wav", "o.mp4")
+    cmd = video.ffmpeg_befehl(["a.txt", "b.txt", "c.txt"], [2.0, 3.0, 4.0], "t.wav", "o.mp4")
     graph = cmd[cmd.index("-filter_complex") + 1]
     assert "offset=2.000" in graph and "offset=5.000" in graph
     assert cmd[cmd.index("-t") + 1] == "9.000"
     # jede Folie außer der letzten läuft um die Überblendung länger
-    assert f"d={round((2.0 + video.UEBERGANG) * video.FPS)}" in graph
-    assert f"d={round(4.0 * video.FPS)}" in graph
+    assert f"trim=duration={2.0 + video.UEBERGANG:.3f}" in graph
+    assert "trim=duration=4.000" in graph
+
+
+def test_wort_dauern_verteilt_sprechzeit():
+    z = video.wort_dauern([2, 0, 6], 0.5, 4.5, 5.0)
+    assert z == [1.5, 0.0, 3.5]
+    assert sum(z) == 5.0
+    assert video.wort_dauern([0, 0], 0, 1, 2.0) == [2.0, 0.0]
+
+
+def test_bildliste_letztes_bild_doppelt(tmp_path):
+    p = video.bildliste([("a.png", 1.0), ("b.png", 0.5)], tmp_path / "l.txt")
+    zeilen = p.read_text().splitlines()
+    assert zeilen == ["file 'a.png'", "duration 1.000", "file 'b.png'", "duration 0.500", "file 'b.png'"]
 
 
 def test_folien_zeichnen(tmp_path):
     p = tmp_path / "f.png"
-    video.folie_zeichnen("satz", "Ein ziemlich langer Satz " * 12, "Kohle", "KI-generiert", 1, 3, p)
+    video.folie_zeichnen("satz", "Ein ziemlich langer Satz " * 12, "Kohle", "KI-generiert", 1, 3, p, aktiv=5)
     video.outro_zeichnen("Kohle", "KI-generiert", "knall.example", ["Taz"], tmp_path / "o.png")
     from PIL import Image
     assert Image.open(p).size == (1080, 1920)

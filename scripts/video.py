@@ -2,8 +2,10 @@
 video.py — Hochkant-Video (1080×1920, 9:16) zum Top-Artikel des Tages.
 
 Ablauf: Text → Sätze (Überschrift zuerst) → je Satz eine Folie (Pillow) und
-eine Tonspur (Piper, Stimme thorsten-medium) → FFmpeg setzt alles mit leichtem
-Zoom und Überblendungen zusammen; am Ende eine Outro-Folie mit Link und Quellen.
+eine Tonspur (Piper, Stimme thorsten-medium); das gerade gesprochene Wort ist
+markiert (Zeit je Wort aus der Zahl seiner Laute geschätzt). FFmpeg setzt alles
+mit Überblendungen zusammen; am Ende eine Outro-Folie mit Link und Quellen.
+Unten steht dauerhaft „KI-generiert · Quelle: …“.
 
 Ohne KI: Es wird nur Text vorgelesen, der schon alle Prüfungen bestanden hat.
 Top-Artikel = höchster `score` unter den Artikeln des Tages (bei Gleichstand
@@ -13,6 +15,7 @@ Aufruf:  python scripts/video.py [--slug SLUG] [--ziel ORDNER]
 Ergebnis: <ziel>/<datum>-<slug>.mp4 und .txt (Beschreibung für Uploads).
 """
 import argparse
+import array
 import json
 import os
 import pathlib
@@ -30,7 +33,9 @@ from infokarte import (ERSATZ, GELB, LILA, LILA_DUNKEL, WEISS, _block,  # noqa: 
 
 BREITE, HOEHE, FPS = 1080, 1920, 30
 RAND = 90
-OBEN, UNTEN = 360, 1500          # Textfläche: frei von den Bedienelementen der Apps
+KOPF, FUSS = 230, 110            # Kopfleiste (KNALL, Ressort), Fußleiste (KI-Hinweis)
+OBEN, UNTEN = 320, 1560          # Textfläche
+SCHWELLE = 500                   # ab dieser Lautstärke (16 bit) gilt ein Ton als Sprache
 PAUSE = 0.35                     # Sekunden Stille nach jedem Satz
 UEBERGANG = 0.3                  # Überblendung zwischen Folien
 OUTRO_SEK = 3.5
@@ -91,30 +96,49 @@ def beschreibung(titel, meta, base):
 
 # --- Folien zeichnen ---------------------------------------------------------
 def _rahmen(ressort, hinweis):
+    """Kopf (KNALL, Ressort) und Fuß (KI-Hinweis mit Quelle)."""
     from PIL import Image, ImageDraw
     img = Image.new("RGB", (BREITE, HOEHE), LILA)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, BREITE, 230], fill=LILA_DUNKEL)
-    d.text((RAND, 130), "KNALL", font=_font(ANTON, 96), fill=GELB, anchor="lm")
-    d.text((BREITE - RAND, 130), str(ressort or "").upper(), font=_font(SANS, 40, 800),
+    d.rectangle([0, 0, BREITE, KOPF], fill=LILA_DUNKEL)
+    d.text((RAND, KOPF / 2 + 15), "KNALL", font=_font(ANTON, 96), fill=GELB, anchor="lm")
+    d.text((BREITE - RAND, KOPF / 2 + 15), str(ressort or "").upper(), font=_font(SANS, 40, 800),
            fill=WEISS, anchor="rm")
-    d.text((RAND, 280), hinweis, font=_font(SANS, 30, 600), fill="#d9d0ff", anchor="lm")
+    d.rectangle([0, HOEHE - FUSS, BREITE, HOEHE], fill=LILA_DUNKEL)
+    f, zeilen = _einpassen(d, hinweis, SANS, range(34, 22, -2), BREITE - 2 * RAND, 1, 600)
+    d.text((BREITE / 2, HOEHE - FUSS / 2), zeilen[0], font=f, fill=WEISS, anchor="mm")
     return img, d
 
 
-def folie_zeichnen(art, text, ressort, hinweis, nr, gesamt, ziel):
+def folie_zeichnen(art, text, ressort, hinweis, nr, gesamt, ziel, aktiv=None):
+    """aktiv: Index des gerade gesprochenen Worts (text.split()) → markiert."""
     img, d = _rahmen(ressort, hinweis)
     breite, flaeche = BREITE - 2 * RAND, UNTEN - OBEN
     if art == "titel":
         f, zeilen = _einpassen(d, text.upper(), ANTON, range(150, 60, -6), breite, 7)
-        farbe, abstand = GELB, 1.12
+        farbe, abstand, mark_farbe = GELB, 1.12, WEISS
     else:
         f, zeilen = _einpassen(d, text, SANS, range(84, 40, -2), breite, 11, 800)
-        farbe, abstand = WEISS, 1.22
+        farbe, abstand, mark_farbe = WEISS, 1.22, GELB
     h = _block(zeilen, f, abstand)
-    _zeilen(d, (RAND, OBEN + max(0, (flaeche - h) / 2)), zeilen, f, farbe, abstand)
+    y = OBEN + max(0, (flaeche - h) / 2)
+    k = 0
+    for zeile in zeilen:
+        x = RAND
+        for wort in zeile.split(" "):
+            if k == aktiv:
+                b = d.textbbox((x, y), wort, font=f)
+                px, py = f.size * 0.07, f.size * 0.12
+                d.rounded_rectangle([b[0] - px, b[1] - py, b[2] + px, b[3] + py],
+                                    radius=py, fill=mark_farbe)
+                d.text((x, y), wort, font=f, fill=LILA_DUNKEL)
+            else:
+                d.text((x, y), wort, font=f, fill=farbe)
+            x += d.textlength(wort + " ", font=f)
+            k += 1
+        y += f.size * abstand
     # Fortschritt: gelber Balken unter dem Kopf
-    d.rectangle([0, 230, int(BREITE * nr / gesamt), 242], fill=GELB)
+    d.rectangle([0, KOPF, int(BREITE * nr / gesamt), KOPF + 12], fill=GELB)
     img.save(ziel, "PNG")
 
 
@@ -151,10 +175,42 @@ def stimme_laden():
 
 
 def sprechen(voice, text, ziel):
+    """→ (Länge, Beginn, Ende der Sprache) in Sekunden."""
     with wave.open(str(ziel), "wb") as wf:
         voice.synthesize_wav(sprechtext(text), wf)
     with wave.open(str(ziel), "rb") as wf:
-        return wf.getnframes() / wf.getframerate()
+        rate, roh = wf.getframerate(), wf.readframes(wf.getnframes())
+    werte = array.array("h", roh)
+    laut = [i for i in range(0, len(werte), rate // 100) if abs(werte[i]) > SCHWELLE]
+    sek = len(werte) / rate
+    if not laut:
+        return sek, 0.0, sek
+    return sek, laut[0] / rate, min(sek, laut[-1] / rate + 0.01)
+
+
+def wort_gewicht(voice, wort):
+    """Ungefähre Sprechdauer eines Worts: Zahl der Laute, Satzzeichen = Pause.
+    Piper liefert für diese Stimme keine Zeitmarken je Laut."""
+    laute = sum(len([p for p in satz if p not in ("ˈ", "ˌ", "ː", " ")])
+                for satz in voice.phonemize(sprechtext(wort))) if any(c.isalnum() for c in wort) else 0
+    if laute and wort.rstrip("“”\"'»«)").endswith((",", ";", ":")):
+        laute += 3
+    elif laute and wort.rstrip("“”\"'»«)").endswith((".", "!", "?")):
+        laute += 4
+    return laute
+
+
+def wort_dauern(gewichte, beginn, ende, gesamt):
+    """Standzeit je Wort: Sprechzeit nach Gewicht verteilt; die Stille davor
+    zählt zum ersten, die danach zum letzten Wort mit Gewicht."""
+    summe = sum(gewichte)
+    if not summe:
+        return [gesamt] + [0.0] * (len(gewichte) - 1)
+    dauern = [(ende - beginn) * g / summe for g in gewichte]
+    mit = [i for i, g in enumerate(gewichte) if g]
+    dauern[mit[0]] += beginn
+    dauern[mit[-1]] += gesamt - ende
+    return dauern
 
 
 def ton_zusammenfuegen(dateien, pausen, ziel):
@@ -170,22 +226,31 @@ def ton_zusammenfuegen(dateien, pausen, ziel):
 
 
 # --- Video -------------------------------------------------------------------
-def ffmpeg_befehl(bilder, dauern, ton, ziel):
-    """Ein FFmpeg-Aufruf: je Bild Zoom (zoompan), Überblendungen (xfade), Ton.
-    dauern[i] = Standzeit der Folie i ohne Überblendung; jede Folie außer der
-    letzten läuft UEBERGANG länger, damit die Überblendung nichts abschneidet."""
+def bildliste(bilder, ziel):
+    """Concat-Liste für FFmpeg: [(png, sekunden)] → Datei (letztes Bild doppelt,
+    sonst gilt seine Dauer nicht)."""
+    zeilen = []
+    for png, sek in bilder:
+        zeilen += [f"file '{pathlib.Path(png).as_posix()}'", f"duration {sek:.3f}"]
+    zeilen.append(f"file '{pathlib.Path(bilder[-1][0]).as_posix()}'")
+    pathlib.Path(ziel).write_text("\n".join(zeilen) + "\n", encoding="utf-8")
+    return ziel
+
+
+def ffmpeg_befehl(listen, dauern, ton, ziel):
+    """Ein FFmpeg-Aufruf: je Folie eine Bildliste (Wortmarkierung), dazwischen
+    Überblendungen (xfade), dazu der Ton. dauern[i] = Standzeit der Folie i
+    ohne Überblendung; jede Folie außer der letzten läuft UEBERGANG länger
+    (letztes Bild verlängert), damit die Überblendung nichts abschneidet."""
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
-    for b in bilder:
-        cmd += ["-i", str(b)]
+    for liste in listen:
+        cmd += ["-f", "concat", "-safe", "0", "-i", str(liste)]
     cmd += ["-i", str(ton)]
-    teile, n = [], len(bilder)
+    teile, n = [], len(listen)
     for i, dauer in enumerate(dauern):
-        frames = max(1, round((dauer + (UEBERGANG if i < n - 1 else 0)) * FPS))
-        teile.append(
-            f"[{i}:v]scale={BREITE * 2}:{HOEHE * 2},"
-            f"zoompan=z='1+0.05*on/{frames}':d={frames}:"
-            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={BREITE}x{HOEHE}:fps={FPS},"
-            f"setsar=1,format=yuv420p[v{i}]")
+        lang = dauer + (UEBERGANG if i < n - 1 else 0)
+        teile.append(f"[{i}:v]fps={FPS},tpad=stop_mode=clone:stop_duration={UEBERGANG + 1},"
+                     f"trim=duration={lang:.3f},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[v{i}]")
     letzte, offset = "v0", 0.0
     for i in range(1, n):
         offset += dauern[i - 1]
@@ -217,25 +282,33 @@ def video_bauen(stem, meta, body, base, zielordner):
     ziel = zielordner / f"{meta.get('datum')}-{slug}.mp4"
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
-        bilder, dauern, wavs, pausen = [], [], [], []
+        listen, dauern, wavs, pausen = [], [], [], []
         for i, (art, text) in enumerate(liste):
-            png, wav = tmp / f"f{i:03}.png", tmp / f"f{i:03}.wav"
-            folie_zeichnen(art, text, ressort, hinweis, i + 1, len(liste), png)
-            sek = sprechen(voice, text, wav)
-            bilder.append(png)
+            wav = tmp / f"f{i:03}.wav"
+            sek, beginn, ende = sprechen(voice, text, wav)
+            woerter = text.split()
+            zeiten = wort_dauern([wort_gewicht(voice, w) for w in woerter], beginn, ende, sek + PAUSE)
+            bilder = []
+            for k, z in enumerate(zeiten):
+                if z <= 0:
+                    continue
+                png = tmp / f"f{i:03}-{k:03}.png"
+                folie_zeichnen(art, text, ressort, hinweis, i + 1, len(liste), png, aktiv=k)
+                bilder.append((png, z))
+            listen.append(bildliste(bilder, tmp / f"f{i:03}.txt"))
             wavs.append(wav)
             pausen.append(PAUSE)
             dauern.append(sek + PAUSE)
         png, wav = tmp / "outro.png", tmp / "outro.wav"
         outro_zeichnen(ressort, hinweis, adresse, quellen, png)
-        sek = sprechen(voice, OUTRO_TEXT, wav)
-        bilder.append(png)
+        sek = sprechen(voice, OUTRO_TEXT, wav)[0]
         wavs.append(wav)
         pausen.append(max(0.0, OUTRO_SEK - sek))
         dauern.append(max(OUTRO_SEK, sek + 0.5))
+        listen.append(bildliste([(png, dauern[-1])], tmp / "outro.txt"))
         ton = tmp / "ton.wav"
         ton_zusammenfuegen(wavs, pausen, ton)
-        subprocess.run(ffmpeg_befehl(bilder, dauern, ton, ziel), check=True)
+        subprocess.run(ffmpeg_befehl(listen, dauern, ton, ziel), check=True)
     ziel.with_suffix(".txt").write_text(beschreibung(titel, meta, base), encoding="utf-8")
     print(f"Video: {ziel} ({sum(dauern):.0f} s, {len(liste)} Folien)")
     return ziel
