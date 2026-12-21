@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://joramulmke.github.io/knall/sitemap.xml
+Sitemap: https://knall.ai.joram.eu/sitemap.xml
+Sitemap: https://knall.ai.joram.eu/news-sitemap.xml

@@ -2,17 +2,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
 <title>Knall — Das linke Boulevard</title>
 <subtitle>Linke Nachrichten im Boulevard-Format: Arbeit, Miete, Pflege, Klima und Ostdeutschland — automatisch aus verlinkten Quellen, mehrstufig geprüft.</subtitle>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/"/>
-<link rel="self" type="application/atom+xml" href="https://joramulmke.github.io/knall/feed.xml"/>
-<id>https://joramulmke.github.io/knall/</id>
-<updated>2026-12-21T02:27:46Z</updated>
-<author><name>Knall</name></author>
-<icon>https://joramulmke.github.io/knall/icon.png</icon>
-<logo>https://joramulmke.github.io/knall/og.png</logo>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/"/>
+<link rel="self" type="application/atom+xml" href="https://knall.ai.joram.eu/feed.xml"/>
+<id>https://knall.ai.joram.eu/</id>
+<updated>2026-12-21T07:25:18Z</updated>
+<author><name>Knall KI-Redaktion</name></author>
+<icon>https://knall.ai.joram.eu/icon.png</icon>
+<logo>https://knall.ai.joram.eu/og.png</logo>
 <entry>
 <title>Leipzig streicht 300 Stellen – Bürger zahlen</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/leipzig-streicht-300-stellen/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-21-stadtrat-leipzig-streicht-300-stellen</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/leipzig-streicht-300-stellen/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-21-stadtrat-leipzig-streicht-300-stellen</id>
 <published>2026-12-21T06:00:00Z</published>
 <updated>2026-12-21T06:00:00Z</updated>
 <category term="Kohle"/>
@@ -21,8 +21,8 @@
 </entry>
 <entry>
 <title>Mieter in Südvorstadt verlieren – über 19 % werden verdrängt</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/mietverdraengung-in-leipzig-suedvorstadt/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-21-mietverdraengung-in-leipzigsuedvorstadt</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/mietverdraengung-in-leipzig-suedvorstadt/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-21-mietverdraengung-in-leipzigsuedvorstadt</id>
 <published>2026-12-21T06:00:00Z</published>
 <updated>2026-12-21T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -31,8 +31,8 @@
 </entry>
 <entry>
 <title>Stadtrat lehnt 30 Stellen gegen Mietwucher ab – Mieter bleiben allein</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/mietwucher-kampf-in-leipzig/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-20-mietwucherkampf-in-leipzig</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/mietwucher-kampf-in-leipzig/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-20-mietwucherkampf-in-leipzig</id>
 <published>2026-12-20T06:00:00Z</published>
 <updated>2026-12-20T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -41,8 +41,8 @@
 </entry>
 <entry>
 <title>Vermieter vertreiben – über 19 % der Südvorstadt‑Mieter verlieren Wohnung</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/vermieter-vertreiben/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-20-leipziger-studie-belegt-mietverdraengung-in-suedvorstadt</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/vermieter-vertreiben/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-20-leipziger-studie-belegt-mietverdraengung-in-suedvorstadt</id>
 <published>2026-12-20T06:00:00Z</published>
 <updated>2026-12-20T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -51,8 +51,8 @@
 </entry>
 <entry>
 <title>Crowne Plaza schließt — 39 Beschäftigte verlieren Job</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/crowne-plaza-schliesst/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-20-hotel-crowne-plaza-betriebsrat-gewinnt-gegen-union-busting</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/crowne-plaza-schliesst/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-20-hotel-crowne-plaza-betriebsrat-gewinnt-gegen-union-busting</id>
 <published>2026-12-20T06:00:00Z</published>
 <updated>2026-12-20T06:00:00Z</updated>
 <category term="Kohle"/>
@@ -61,8 +61,8 @@
 </entry>
 <entry>
 <title>Quality Jobs Act: Schutz für 48 Millionen Beschäftigte begrenzt</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/quality-jobs-act-schutz-fuer-48/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-20-euvorschlag-zur-digitalen-leistungskontrolle-von-beschaeftig</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/quality-jobs-act-schutz-fuer-48/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-20-euvorschlag-zur-digitalen-leistungskontrolle-von-beschaeftig</id>
 <published>2026-12-20T06:00:00Z</published>
 <updated>2026-12-20T06:00:00Z</updated>
 <category term="Kohle"/>
@@ -71,8 +71,8 @@
 </entry>
 <entry>
 <title>Entlastungsbetrag für Pflegegrad‑1‑Betroffene bleibt bis Juni 2028</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/entlastungsbetrag-fuer-pflegegrad-1-betroffene/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-19-pflegereform-belastet-senioren-in-mecklenburg-vorpommern</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/entlastungsbetrag-fuer-pflegegrad-1-betroffene/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-19-pflegereform-belastet-senioren-in-mecklenburg-vorpommern</id>
 <published>2026-12-19T06:00:00Z</published>
 <updated>2026-12-19T06:00:00Z</updated>
 <category term="Pflege"/>
@@ -81,8 +81,8 @@
 </entry>
 <entry>
 <title>Stadtrat lehnt 30 Stellen gegen Mietwucher ab</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/stadtrat-lehnt-30-stellen-gegen-mietwucher/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-19-mietwucherbekaempfung-stadtrat-lehnt-stellen-ab</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/stadtrat-lehnt-30-stellen-gegen-mietwucher/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-19-mietwucherbekaempfung-stadtrat-lehnt-stellen-ab</id>
 <published>2026-12-19T06:00:00Z</published>
 <updated>2026-12-19T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -91,8 +91,8 @@
 </entry>
 <entry>
 <title>Mieter in Südvorstadt verlieren – über 19 % werden verdrängt</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/mieter-in-suedvorstadt-verlieren/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-19-mietverdraengung-in-leipzig-studie-zeigt-ausgrenzung</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/mieter-in-suedvorstadt-verlieren/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-19-mietverdraengung-in-leipzig-studie-zeigt-ausgrenzung</id>
 <published>2026-12-19T06:00:00Z</published>
 <updated>2026-12-19T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -101,8 +101,8 @@
 </entry>
 <entry>
 <title>Sicherheitsdienst sperrt 12 Wohnungen – Besucher verwehrt</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/sicherheitsdienst-sperrt-12-wohnungen/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-19-illegale-raeumung-und-noetigung-in-der-rigaer-94</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/sicherheitsdienst-sperrt-12-wohnungen/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-19-illegale-raeumung-und-noetigung-in-der-rigaer-94</id>
 <published>2026-12-19T06:00:00Z</published>
 <updated>2026-12-19T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -111,8 +111,8 @@
 </entry>
 <entry>
 <title>EU‑Kommission schwächt Schutz – 48 Millionen Arbeiter riskieren Überwachung</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/eu-kommission-schwaecht-schutz/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-19-euvorschlag-zur-digitalen-leistungsueberwachung-von-beschaef</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/eu-kommission-schwaecht-schutz/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-19-euvorschlag-zur-digitalen-leistungsueberwachung-von-beschaef</id>
 <published>2026-12-19T06:00:00Z</published>
 <updated>2026-12-19T06:00:00Z</updated>
 <category term="Kohle"/>
@@ -121,8 +121,8 @@
 </entry>
 <entry>
 <title>Novum schließt Hotel – 39 Beschäftigte verlieren Job</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/novum-schliesst-hotel/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-19-crowne-plaza-betriebsrat-stoppt-geplante-hotel-schliessung</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/novum-schliesst-hotel/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-19-crowne-plaza-betriebsrat-stoppt-geplante-hotel-schliessung</id>
 <published>2026-12-19T06:00:00Z</published>
 <updated>2026-12-19T06:00:00Z</updated>
 <category term="Kohle"/>
@@ -131,8 +131,8 @@
 </entry>
 <entry>
 <title>Polizei führt Durchsuchung in Rigaer Straße 94 durch – 4 abgeführt, 17 Polizisten verletzt</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/polizei-fuehrt-durchsuchung-in-rigaer-strasse/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-18-polizeieinsatz-nach-raeumungen-in-berlinfriedrichshain</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/polizei-fuehrt-durchsuchung-in-rigaer-strasse/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-18-polizeieinsatz-nach-raeumungen-in-berlinfriedrichshain</id>
 <published>2026-12-18T06:00:00Z</published>
 <updated>2026-12-18T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -141,8 +141,8 @@
 </entry>
 <entry>
 <title>Stadtrat lehnt 30 Stellen ab</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/stadtrat-lehnt-30-stellen-ab/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-18-mieter-innen-protestieren-gegen-mietwucherstellen</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/stadtrat-lehnt-30-stellen-ab/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-18-mieter-innen-protestieren-gegen-mietwucherstellen</id>
 <published>2026-12-18T06:00:00Z</published>
 <updated>2026-12-18T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -151,8 +151,8 @@
 </entry>
 <entry>
 <title>Kinderarzt zu 12 Jahre Haft verurteilt</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/kinderarzt-zu-12-jahre-haft-verurteilt/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-18-kinderarzt-missbrauch-verurteilt</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/kinderarzt-zu-12-jahre-haft-verurteilt/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-18-kinderarzt-missbrauch-verurteilt</id>
 <published>2026-12-18T06:00:00Z</published>
 <updated>2026-12-18T06:00:00Z</updated>
 <category term="Pflege"/>
@@ -161,8 +161,8 @@
 </entry>
 <entry>
 <title>Just Eat entlässt – Kurier*innen verlieren Lohn</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/just-eat-entlaesst/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-18-just-eat-zwingt-kuriere-in-scheinselbststaendigkeit</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/just-eat-entlaesst/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-18-just-eat-zwingt-kuriere-in-scheinselbststaendigkeit</id>
 <published>2026-12-18T06:00:00Z</published>
 <updated>2026-12-18T06:00:00Z</updated>
 <category term="Kohle"/>
@@ -171,8 +171,8 @@
 </entry>
 <entry>
 <title>EU‑Kommission schwächt Schutz für 48 Millionen Beschäftigte</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/eu-kommission-schwaecht-schutz-fuer-48/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-18-euvorschlag-zur-digitalen-leistungsueberwachung-von-beschaef</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/eu-kommission-schwaecht-schutz-fuer-48/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-18-euvorschlag-zur-digitalen-leistungsueberwachung-von-beschaef</id>
 <published>2026-12-18T06:00:00Z</published>
 <updated>2026-12-18T06:00:00Z</updated>
 <category term="Kohle"/>
@@ -181,8 +181,8 @@
 </entry>
 <entry>
 <title>Warmwasser in Dargitzer Straße zeitweise ausgefallen</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/warmwasser-in-dargitzer-strasse-zeitweise/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-16-warmwasser-ausfall-in-pasewalk-bewohner-ohne-verantwortung</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/warmwasser-in-dargitzer-strasse-zeitweise/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-16-warmwasser-ausfall-in-pasewalk-bewohner-ohne-verantwortung</id>
 <published>2026-12-16T06:00:00Z</published>
 <updated>2026-12-16T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -191,8 +191,8 @@
 </entry>
 <entry>
 <title>Mieter in Lauchhammer dürfen Wohnungen kurz betreten</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/mieter-in-lauchhammer-duerfen-wohnungen-kurz/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-16-mieter-duerfen-nach-zwei-monaten-zurueck-in-einsturzgefaehrd</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/mieter-in-lauchhammer-duerfen-wohnungen-kurz/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-16-mieter-duerfen-nach-zwei-monaten-zurueck-in-einsturzgefaehrd</id>
 <published>2026-12-16T06:00:00Z</published>
 <updated>2026-12-16T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -201,8 +201,8 @@
 </entry>
 <entry>
 <title>Bußgelder erst ab 30 % über der ortsüblichen Vergleichsmiete möglich</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/bussgelder-erst-ab-30-prozent-ueber/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-15-expertengruppe-empfiehlt-bussgelder-bei-mietwucher</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/bussgelder-erst-ab-30-prozent-ueber/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-15-expertengruppe-empfiehlt-bussgelder-bei-mietwucher</id>
 <published>2026-12-15T06:00:00Z</published>
 <updated>2026-12-15T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -211,8 +211,8 @@
 </entry>
 <entry>
 <title>AfD‑Fraktion erhält 151.000 Euro pro Monat – Untersuchungsausschuss prüft Mittel</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/afd-fraktion-erhaelt-151000-euro-pro/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-15-afd-missbraucht-fraktionsmittel</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/afd-fraktion-erhaelt-151000-euro-pro/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-15-afd-missbraucht-fraktionsmittel</id>
 <published>2026-12-15T06:00:00Z</published>
 <updated>2026-12-15T06:00:00Z</updated>
 <category term="Alle gleich"/>
@@ -221,8 +221,8 @@
 </entry>
 <entry>
 <title>Mercedes‑Stammwerk Untertürkheim – Tarifdeal mit bis zu 8 % Lohnverlust</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/mercedes-stammwerk-untertuerkheim/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-11-arbeitszeitverlaengerung-im-mercedesstammwerk</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/mercedes-stammwerk-untertuerkheim/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-11-arbeitszeitverlaengerung-im-mercedesstammwerk</id>
 <published>2026-12-11T06:00:00Z</published>
 <updated>2026-12-11T06:00:00Z</updated>
 <category term="Kohle"/>
@@ -231,8 +231,8 @@
 </entry>
 <entry>
 <title>Eigentümer fordert 520.000 Euro von 91‑Jähriger</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/eigentuemer-fordert-520000-euro-von-91/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-10-zwangsraeumung-koeln</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/eigentuemer-fordert-520000-euro-von-91/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-10-zwangsraeumung-koeln</id>
 <published>2026-12-10T06:00:00Z</published>
 <updated>2026-12-10T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -241,8 +241,8 @@
 </entry>
 <entry>
 <title>Zwangsräumung einer 91‑jährigen</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/zwangsraeumung-einer-91-jaehrigen/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-10-zwangsraeumung-91-jaehrige</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/zwangsraeumung-einer-91-jaehrigen/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-10-zwangsraeumung-91-jaehrige</id>
 <published>2026-12-10T06:00:00Z</published>
 <updated>2026-12-10T06:00:00Z</updated>
 <category term="Wohnen"/>
@@ -251,8 +251,8 @@
 </entry>
 <entry>
 <title>Metall‑ und Elektrobeschäftigte erhalten 4,3 % mehr</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/metall-und-elektrobeschaeftigte-erhalten-4-3/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-08-tarifabschluss-metall-und-elektroindustrie</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/metall-und-elektrobeschaeftigte-erhalten-4-3/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-08-tarifabschluss-metall-und-elektroindustrie</id>
 <published>2026-12-08T06:00:00Z</published>
 <updated>2026-12-08T06:00:00Z</updated>
 <category term="Kohle"/>
@@ -261,8 +261,8 @@
 </entry>
 <entry>
 <title>Charité bricht Verhandlungen – 6.000 Pflegekräfte ohne neuen Tarifvertrag</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/charite-bricht-verhandlungen/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-08-pflegekraefte-tarifverhandlungen-abgebrochen</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/charite-bricht-verhandlungen/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-08-pflegekraefte-tarifverhandlungen-abgebrochen</id>
 <published>2026-12-08T06:00:00Z</published>
 <updated>2026-12-08T06:00:00Z</updated>
 <category term="Pflege"/>
@@ -271,8 +271,8 @@
 </entry>
 <entry>
 <title>Schauspieler streiken – Revue startet verspätet</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/schauspieler-streiken/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-07-weihnachtsrevue-streik-kreuzfahrtschiff-lohnkuerzung</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/schauspieler-streiken/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-07-weihnachtsrevue-streik-kreuzfahrtschiff-lohnkuerzung</id>
 <published>2026-12-07T06:00:00Z</published>
 <updated>2026-12-07T06:00:00Z</updated>
 <category term="Kohle"/>
@@ -281,8 +281,8 @@
 </entry>
 <entry>
 <title>Theatermitarbeiter fordern 39‑Stunden‑Woche</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/theatermitarbeiter-fordern-39-stunden-woche/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-07-streik-in-thueringen</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/theatermitarbeiter-fordern-39-stunden-woche/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-07-streik-in-thueringen</id>
 <published>2026-12-07T06:00:00Z</published>
 <updated>2026-12-07T06:00:00Z</updated>
 <category term="Kohle"/>
@@ -291,8 +291,8 @@
 </entry>
 <entry>
 <title>Klinikum Frankfurt (Oder) schließt HNO‑Abteilung</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/klinikum-frankfurt-oder-schliesst-hno-abteilung/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-05-hno-abteilung-schliesst</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/klinikum-frankfurt-oder-schliesst-hno-abteilung/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-05-hno-abteilung-schliesst</id>
 <published>2026-12-05T06:00:00Z</published>
 <updated>2026-12-05T06:00:00Z</updated>
 <category term="Pflege"/>
@@ -301,8 +301,8 @@
 </entry>
 <entry>
 <title>Hamburgs Regelanfrage trifft vor allem Linke</title>
-<link rel="alternate" type="text/html" href="https://joramulmke.github.io/knall/hamburgs-regelanfrage-trifft-vor-allem-linke/"/>
-<id>https://joramulmke.github.io/knall/#a-2026-12-05-hamburg-berufsverbote-2-0</id>
+<link rel="alternate" type="text/html" href="https://knall.ai.joram.eu/hamburgs-regelanfrage-trifft-vor-allem-linke/"/>
+<id>https://knall.ai.joram.eu/#a-2026-12-05-hamburg-berufsverbote-2-0</id>
 <published>2026-12-05T06:00:00Z</published>
 <updated>2026-12-05T06:00:00Z</updated>
 <category term="Alle gleich"/>
