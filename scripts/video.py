@@ -33,7 +33,8 @@ from infokarte import (ERSATZ, GELB, LILA, LILA_DUNKEL, WEISS, _block,  # noqa: 
 
 BREITE, HOEHE, FPS = 1080, 1920, 30
 RAND = 90
-KOPF, FUSS = 230, 110            # Kopfleiste (KNALL, Ressort), Fußleiste (KI-Hinweis)
+KOPF, FUSS = 230, 110            # Kopfleiste (KNALL, Ressort), Fußzeile (KI-Hinweis)
+FUSS_FARBE = "#b3a1ff"           # KI-Hinweis: dezent, kaum heller als der Grund
 OBEN, UNTEN = 320, 1560          # Textfläche
 SCHWELLE = 500                   # ab dieser Lautstärke (16 bit) gilt ein Ton als Sprache
 PAUSE = 0.35                     # Sekunden Stille nach jedem Satz
@@ -104,9 +105,9 @@ def _rahmen(ressort, hinweis):
     d.text((RAND, KOPF / 2 + 15), "KNALL", font=_font(ANTON, 96), fill=GELB, anchor="lm")
     d.text((BREITE - RAND, KOPF / 2 + 15), str(ressort or "").upper(), font=_font(SANS, 40, 800),
            fill=WEISS, anchor="rm")
-    d.rectangle([0, HOEHE - FUSS, BREITE, HOEHE], fill=LILA_DUNKEL)
-    f, zeilen = _einpassen(d, hinweis, SANS, range(34, 22, -2), BREITE - 2 * RAND, 1, 600)
-    d.text((BREITE / 2, HOEHE - FUSS / 2), zeilen[0], font=f, fill=WEISS, anchor="mm")
+    # Fuß unauffällig: keine eigene Fläche, Schrift nur etwas heller als der Grund
+    f, zeilen = _einpassen(d, hinweis, SANS, range(28, 20, -2), BREITE - 2 * RAND, 1, 600)
+    d.text((BREITE / 2, HOEHE - FUSS / 2), zeilen[0], font=f, fill=FUSS_FARBE, anchor="mm")
     return img, d
 
 
