@@ -19,7 +19,8 @@ Adresse (Slug): wird beim Veröffentlichen einmal vergeben und steht im
 Frontmatter (slug:), damit sie sich nie ändert. Reihenfolge bei Kollisionen:
 Titel (vor dem Gedankenstrich) → Thema → zweiter Titelteil → + Tag → + Zahl.
 
-Daneben entstehen feed.xml (Atom), sitemap.xml und robots.txt. Absolute
+Daneben entstehen feed.xml (Atom), sitemap.xml, news-sitemap.xml (Google
+News, letzte 48 h), robots.txt und die Seite ueber/ („So arbeitet Knall“). Absolute
 Adressen kommen aus der Umgebungsvariable KNALL_URL (setzt der Workflow);
 ohne sie fehlen og:url/canonical und der Feed nutzt relative Links.
 
@@ -69,12 +70,20 @@ SLUG_MAX_WORTE = 6
 SLUG_MAX_ZEICHEN = 50
 # Namen, die schon Dateien/Ordner der Seite sind (oder werden könnten)
 SLUG_RESERVIERT = {"artikel", "fonts", "feed", "sitemap", "robots", "index", "icon", "og",
-                   "stats", "style", "assets", "static", "rss", "api", "impressum"}
+                   "stats", "style", "assets", "static", "rss", "api", "impressum",
+                   "ueber", "news-sitemap"}
 SLUG_RX = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 GENERATOR_ARTIKEL = '<meta name="generator" content="knall-artikelseite">'
 UMLAUTE = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "Ä": "ae", "Ö": "oe", "Ü": "ue"})
 # Wörter, die als Riesen-Schlagwort im Typo-Block nichts taugen
 FUELLWORTE = {"Bundesgerichtshof", "Pressemitteilung", "Bundesregierung"}
+# Bluesky-Konto (Domain-Handle); per Actions-Variable BSKY_HANDLE änderbar
+BSKY_STANDARD = "knall.ai.joram.eu"
+BSKY_RX = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$")
+# Autor in JSON-LD und Feed: ehrlich als KI-Redaktion benannt
+AUTOR = "Knall KI-Redaktion"
+UEBER = "ueber"            # Ordner der Seite „So arbeitet Knall“
+NEWS_STUNDEN = 48          # Google News nimmt nur Artikel der letzten 2 Tage
 
 
 def parse(md):
@@ -424,22 +433,26 @@ def fedi_handle():
     return f"@knall@{m.group(1).lower()}" if m else ""
 
 
-def mastodon_block(handle):
-    if not handle:
+def mastodon_block(handle, bsky=None):
+    bsky = bsky_handle() if bsky is None else bsky
+    if not handle and not bsky:
         return ""
-    return ('<div class="mastodon">Knall im Fediverse: '
-            f'<span class="handle">{e(handle)}</span>'
-            f'<button type="button" class="teilen" data-handle="{e(handle)}" hidden>Auf Mastodon folgen</button>'
-            '<span>Handle in der eigenen Instanz suchen und folgen.</span>'
-            # Spiegel in Bluesky über die Brücke (Bridgy Fed): knall.<Host>.ap.brid.gy
-            f'<a class="bluesky" href="https://bsky.app/profile/{e(bsky_handle(handle))}" rel="noopener">'
-            'Auf Bluesky folgen</a></div>')
+    teile = ['<div class="mastodon">']
+    if handle:
+        teile += ['Knall im Fediverse: ',
+                  f'<span class="handle">{e(handle)}</span>',
+                  f'<button type="button" class="teilen" data-handle="{e(handle)}" hidden>Auf Mastodon folgen</button>',
+                  '<span>Handle in der eigenen Instanz suchen und folgen.</span>']
+    if bsky:
+        teile.append(f'<a class="bluesky" href="https://bsky.app/profile/{e(bsky)}" rel="me noopener">'
+                     f'Auf Bluesky folgen: @{e(bsky)}</a>')
+    return "".join(teile) + "</div>"
 
 
-def bsky_handle(handle):
-    """@knall@<Host> → knall.<Host>.ap.brid.gy (Bluesky-Spiegel über Bridgy Fed)."""
-    nutzer, host = handle.lstrip("@").split("@", 1)
-    return f"{nutzer}.{host}.ap.brid.gy"
+def bsky_handle():
+    """Eigenes Bluesky-Konto (BSKY_HANDLE, sonst BSKY_STANDARD); "" = keins."""
+    h = os.environ.get("BSKY_HANDLE", BSKY_STANDARD).strip().lstrip("@").lower()
+    return h if BSKY_RX.match(h) else ""
 
 
 def site_url():
@@ -467,7 +480,7 @@ def kopf_meta(base, beschreibung, artikel_ld, seite=None):
         '<link rel="icon" href="icon.png" type="image/png">',
         '<link rel="apple-touch-icon" href="icon.png">',
         f'<link rel="alternate" type="application/atom+xml" title="{e(SITE_TITEL)}" href="{e(base)}feed.xml">',
-        f'<meta property="og:type" content="{"article" if seite else "website"}">',
+        f'<meta property="og:type" content="{"article" if seite and "zeit" in seite else "website"}">',
         '<meta property="og:locale" content="de_DE">',
         '<meta property="og:site_name" content="Knall">',
         f'<meta property="og:title" content="{e(titel)}">',
@@ -478,7 +491,7 @@ def kopf_meta(base, beschreibung, artikel_ld, seite=None):
         f'<meta property="og:image:alt" content="{e(bild_alt)}">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
-    if seite:
+    if seite and "zeit" in seite:
         t += [f'<meta property="article:published_time" content="{e(seite["zeit"])}">',
               f'<meta property="article:section" content="{e(seite["ressort"])}">']
     if base:
@@ -489,15 +502,22 @@ def kopf_meta(base, beschreibung, artikel_ld, seite=None):
         # Fediverse-Dienstes nennt die Startseite als "url" und "Website";
         # Mastodon prüft, ob die Startseite per rel=me genau darauf verweist.
         t.append(f'<link rel="me" href="{e(base)}">')
-    if seite:
-        ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": titel,
-              "description": beschreibung, "datePublished": seite["zeit"], "inLanguage": "de",
-              "articleSection": seite["ressort"], "isAccessibleForFree": True,
-              "publisher": {"@type": "Organization", "name": "Knall"}}
+    if seite and seite.get("typ") == "AboutPage":
+        ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": titel,
+              "description": beschreibung, "inLanguage": "de", "publisher": herausgeber(base)}
         if base:
             ld["url"] = url
-            ld["image"] = bild
+    elif seite:
+        ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": titel,
+              "description": beschreibung, "datePublished": seite["zeit"],
+              "dateModified": seite["zeit"], "inLanguage": "de",
+              "articleSection": seite["ressort"], "isAccessibleForFree": True,
+              "author": autor(base), "publisher": herausgeber(base)}
+        if base:
+            ld["url"] = url
+            ld["image"] = seite.get("bilder") or [bild]
             ld["mainEntityOfPage"] = url
+            ld["publishingPrinciples"] = f"{base}{UEBER}/"
     else:
         ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Knall",
               "alternateName": SITE_TITEL, "description": SITE_BESCHREIBUNG, "inLanguage": "de"}
@@ -510,6 +530,26 @@ def kopf_meta(base, beschreibung, artikel_ld, seite=None):
     js = json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")
     t.append(f'<script type="application/ld+json">{js}</script>')
     return "\n" + "\n".join(t) + "\n"
+
+
+def herausgeber(base):
+    """schema.org-Organisation für publisher (Google News will ein Logo)."""
+    org = {"@type": "NewsMediaOrganization", "name": "Knall"}
+    if base:
+        org.update({"url": base,
+                    "logo": {"@type": "ImageObject", "url": f"{base}icon.png", "width": 400, "height": 400},
+                    "publishingPrinciples": f"{base}{UEBER}/"})
+        profile = [f"https://bsky.app/profile/{h}" for h in [bsky_handle()] if h]
+        if profile:
+            org["sameAs"] = profile
+    return org
+
+
+def autor(base):
+    a = {"@type": "Organization", "name": AUTOR}
+    if base:
+        a["url"] = f"{base}{UEBER}/"
+    return a
 
 
 def atom_feed(base, eintraege, jetzt):
@@ -526,7 +566,7 @@ def atom_feed(base, eintraege, jetzt):
         f'<link rel="self" type="application/atom+xml" href="{e(self_url)}"/>',
         f"<id>{x(base or 'urn:knall:feed')}</id>",
         f"<updated>{jetzt}</updated>",
-        "<author><name>Knall</name></author>",
+        f"<author><name>{x(AUTOR)}</name></author>",
         f'<icon>{x(base)}icon.png</icon>',
         f'<logo>{x(base)}og.png</logo>',
     ]
@@ -593,6 +633,8 @@ def artikelseite(vorlage, base, stem, meta, body, slug, mehr, heute_text, ticker
     seite = {"titel": titel, "url": f"{base}{slug}/", "zeit": zeitstempel(meta.get("datum")),
              "ressort": ressort_name(meta.get("ressort"))}
     if karte and base:   # og:image braucht eine absolute Adresse
+        seite["bilder"] = [f"{base}{karte['datei']}"] + (
+            [f"{base}{karte['quadrat']}"] if karte.get("quadrat") else [])
         if karte.get("quadrat"):
             seite["bild"] = f"{base}{karte['quadrat']}"
             seite["bild_masse"] = (infokarte.QUADRAT, infokarte.QUADRAT + infokarte.FUSS)
@@ -633,6 +675,80 @@ def karte_bauen(ziel, slug, meta, titel, absaetze):
     return karte
 
 
+def news_sitemap(base, artikel, jetzt):
+    """Google-News-Sitemap: nur Artikel der letzten NEWS_STUNDEN Stunden.
+    artikel = [(slug, meta, titel)]; Zeit wie im JSON-LD (zeitstempel)."""
+    grenze = jetzt - dt.timedelta(hours=NEWS_STUNDEN)
+    urls = []
+    for slug, meta, titel in artikel:
+        zeit = zeitstempel(meta.get("datum"))
+        try:
+            z = dt.datetime.strptime(zeit, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            continue
+        if not grenze <= z <= jetzt + dt.timedelta(hours=1):
+            continue
+        urls.append(f"<url><loc>{e(base)}{e(slug)}/</loc><news:news>"
+                    "<news:publication><news:name>Knall</news:name><news:language>de</news:language>"
+                    f"</news:publication><news:publication_date>{zeit}</news:publication_date>"
+                    f"<news:title>{e(titel)}</news:title></news:news></url>")
+    return ('<?xml version="1.0" encoding="utf-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+            + "".join(u + "\n" for u in urls) + "</urlset>\n")
+
+
+UEBER_TITEL = "So arbeitet Knall"
+UEBER_BESCHREIBUNG = ("Wie Knall entsteht: Eine KI-Redaktion schreibt aus verlinkten Originalquellen, "
+                      "mehrere Prüfstufen und maschinelle Checks entscheiden über die Veröffentlichung.")
+UEBER_ABSCHNITTE = [
+    ("Wer schreibt hier?",
+     ["Knall wird von einer KI-Redaktion geschrieben: Sprachmodelle verfassen jeden Text. "
+      "Ein Mensch hat die Pipeline gebaut, legt die Regeln fest und verantwortet die Seite "
+      "(siehe Impressum). Einzelne Artikel liest vor der Veröffentlichung kein Mensch gegen. "
+      "Jeder Artikel trägt deshalb den Hinweis „KI-generiert, maschinell geprüft“."]),
+    ("Haltung",
+     ["Knall ist parteiisch und sagt das offen: für Beschäftigte, Mieterinnen und Mieter, "
+      "Pflege, Klima und den Osten, gegen Rassismus. Der Ton ist Boulevard, die Fakten "
+      "nicht: Was im Text steht, muss in den verlinkten Quellen stehen."]),
+    ("Woher die Nachrichten kommen",
+     ["Mehrmals täglich liest Knall die Feeds von Zeitungen, Rundfunk, Behörden, Gerichten "
+      "und Gewerkschaften. Geschrieben wird nur aus frei lesbaren Originalartikeln; "
+      "Bezahlschranken und robots.txt werden respektiert. Unter jedem Artikel stehen alle "
+      "Quellen mit Link und Medium."]),
+    ("Wie geprüft wird",
+     ["Eine KI wählt die Themen, eine zweite schreibt. Eine dritte KI aus einer anderen "
+      "Modellfamilie prüft jeden Satz gegen die Quellen. Eine vierte prüft Persönlichkeitsrechte "
+      "und üble Nachrede.",
+      "Daneben laufen Prüfungen ohne KI: Jede Zahl wird mit den Quellen abgeglichen, Namen und "
+      "Kürzel ebenso; ein Plagiatscheck verhindert abgeschriebene Passagen. Im Zweifel wird "
+      "nicht veröffentlicht. Die Gründe abgelehnter Texte (ohne Text) liegen offen im Repository."]),
+    ("Fehler und Korrekturen",
+     ["Fehler kommen trotzdem vor. Hinweise bitte über die Kontaktdaten im Impressum oder als "
+      "Issue im Repository. Falsches wird korrigiert oder entfernt."]),
+]
+
+
+def ueber_seite(vorlage, base, heute_text, ticker, knoepfe):
+    """Seite ueber/ — Transparenz für Leserinnen, Google News und Suchmaschinen."""
+    page = re.sub(r"<title>.*?</title>", f"<title>{e(UEBER_TITEL)} — Knall</title>", vorlage,
+                  count=1, flags=re.S)
+    teile = ['<article class="seite ueber">', '<div class="inhalt">',
+             '<a class="zurueck" href="./">← Zur Übersicht</a>', f"<h1>{e(UEBER_TITEL)}</h1>",
+             f'<p class="lead">{e(UEBER_BESCHREIBUNG)}</p>', '<div class="body">']
+    for kopf, absaetze in UEBER_ABSCHNITTE:
+        teile.append(f"<h2>{e(kopf)}</h2>")
+        teile += [f"<p>{e(a)}</p>" for a in absaetze]
+    teile += ['<p><a href="https://github.com/joramulmke/knall">Quellcode und Prüfregeln</a> · '
+              '<a href="https://joram.eu/imp">Impressum</a></p>', "</div>", "</div>", "</article>"]
+    page = ersetze(page, "ARTIKEL", "\n" + "\n".join(teile) + "\n", pflicht=True)
+    page = ersetze(page, "TICKER", ticker)
+    page = ersetze(page, "RESSORTS", knoepfe)
+    page = ersetze(page, "DATUM", heute_text)
+    seite = {"titel": UEBER_TITEL, "url": f"{base}{UEBER}/", "typ": "AboutPage"}
+    return ersetze(page, "META", kopf_meta(base, UEBER_BESCHREIBUNG, [], seite))
+
+
 def main():
     target = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site" / "index.html"
     vorlage = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
@@ -646,7 +762,7 @@ def main():
 
     # Infokarten zuerst: Startseite und Artikelseiten zeigen sie als Kopfbild
     ziel.mkdir(parents=True, exist_ok=True)
-    alte_artikelseiten_entfernen(ziel, set(slugs.values()))
+    alte_artikelseiten_entfernen(ziel, set(slugs.values()) | {UEBER})
     karten = {}
     for stem, meta, body in alle:
         titel, absaetze, _ = zerlegen(meta, body)
@@ -704,13 +820,18 @@ def main():
                                   heute_text, ticker_html, knoepfe_links, karten[stem])
         (ziel / slug / "index.html").write_text(html_seite, encoding="utf-8")
 
+    (ziel / UEBER).mkdir(exist_ok=True)
+    (ziel / UEBER / "index.html").write_text(
+        ueber_seite(vorlage_seite, base, heute_text, ticker_html, knoepfe_links), encoding="utf-8")
+
     jetzt = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     (ziel / "feed.xml").write_text(atom_feed(base, feed, jetzt), encoding="utf-8")
     robots = "User-agent: *\nAllow: /\n"
     if base:
-        robots += f"Sitemap: {base}sitemap.xml\n"
+        robots += f"Sitemap: {base}sitemap.xml\nSitemap: {base}news-sitemap.xml\n"
         urls = [f"<url><loc>{e(base)}</loc><lastmod>{heute.isoformat()}</lastmod>"
-                "<changefreq>hourly</changefreq></url>"]
+                "<changefreq>hourly</changefreq></url>",
+                f"<url><loc>{e(base)}{UEBER}/</loc></url>"]
         for stem, meta, _ in alle:
             datum = str(meta.get("datum", ""))[:10]
             urls.append(f"<url><loc>{e(base)}{e(slugs[stem])}/</loc>"
@@ -719,6 +840,10 @@ def main():
             '<?xml version="1.0" encoding="utf-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
+        jetzt_dt = dt.datetime.now(dt.timezone.utc)
+        (ziel / "news-sitemap.xml").write_text(
+            news_sitemap(base, [(slugs[s], m, zerlegen(m, b)[0]) for s, m, b in alle], jetzt_dt),
+            encoding="utf-8")
     (ziel / "robots.txt").write_text(robots, encoding="utf-8")
     print(f"Seite gebaut: {len(blocks)} Artikel auf der Startseite, {len(alle)} Artikelseiten, "
           f"Feed {len(feed)} Einträge → {ziel}")

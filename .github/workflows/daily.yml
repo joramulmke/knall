@@ -237,6 +237,7 @@ jobs:
         env:
           KNALL_URL: ${{ vars.KNALL_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
           FEDI_ENDPOINT: ${{ secrets.FEDI_ENDPOINT }}
+          BSKY_HANDLE: ${{ vars.BSKY_HANDLE || 'knall.ai.joram.eu' }}
         run: |
           # Pillow für die Infokarten (fehlt es, gibt es nur keine Karten)
           python3 -m pip install -q --user pillow==13.0.0
@@ -273,3 +274,16 @@ jobs:
         run: |
           python3 -m pip install -q --user requests==2.32.3
           python3 scripts/fediverse.py
+      # Neue Artikel auf Bluesky posten (Linkkarte mit Infokarte aus _site/).
+      # Ohne Secret BSKY_APP_PASSWORD wird übersprungen.
+      - name: Bluesky
+        if: steps.deployment.outcome == 'success' || steps.deployment2.outcome == 'success'
+        continue-on-error: true
+        env:
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          BSKY_HANDLE: ${{ vars.BSKY_HANDLE || 'knall.ai.joram.eu' }}
+          KNALL_SITE_DIR: _site
+          KNALL_URL: ${{ vars.KNALL_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+        run: |
+          python3 -m pip install -q --user requests==2.32.3
+          python3 scripts/bluesky.py

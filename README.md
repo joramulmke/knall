@@ -35,17 +35,19 @@ Automatisierte Boulevard-Pipeline: links, arbeitnehmerfreundlich, ökologisch, a
 - Ein Datum pro Lauf (`KNALL_DAY`), auch über Mitternacht.
 - Offene Entwürfe von gestern werden in jeder Stufe vor den heutigen fertig gemacht und mit heutigem Datum veröffentlicht (`entstanden:` im Frontmatter). Was älter als gestern und noch offen ist, wird als „abgelaufen“ vermerkt und aufgeräumt.
 - Weitere Läufe am selben Tag: Ist von heute nichts mehr offen, wählt KI0 neue Themen aus noch unbenutzten Teasern (ohne Wiederholung der Themen von gestern/heute), höchstens 3 neue pro Lauf. Eine Tagesgrenze gibt es nicht; es bremst das Gratis-Kontingent. Optional begrenzt `KNALL_MAX_ARTIKEL_PRO_TAG` (Default 0 = keine Grenze). KI0 schreibt ins Log, was es vorgeschlagen hat und warum Vorschläge verworfen wurden.
-- SSH-Host-Schlüssel (Deploy-Server, Mirror) werden beim ersten Deploy gemerkt (Cache `sftp-hostkey-v1` / `mirror-hostkey-v1`) und danach strikt geprüft. Bei legitimem Schlüsselwechsel den Cache löschen.
+- Der SSH-Host-Schlüssel des Deploy-Servers wird beim ersten Deploy gemerkt (Cache `sftp-hostkey-v1`) und danach strikt geprüft. Bei legitimem Schlüsselwechsel den Cache löschen.
 - publish.py prüft die Freigabe ein zweites Mal (`ampel_final == "gruen"` und `freigabe_final`).
 
 ## Verzeichnisse
 
 ```
-├── .github/workflows/     daily.yml (Pipeline), deploy-and-mirror.yml (Deploy-Server + Mirror, nur bei manuellen Pushes),
+├── .github/workflows/     daily.yml (Pipeline), deploy.yml (Deploy-Server, nur bei manuellen Pushes),
 │                          archiv-export.yml (Fehler-Archiv verschlüsselt herunterladen)
 ├── prompts/               ki0.txt, ki1.txt, ki2.txt, ki3.txt
 ├── scripts/               collect.py, score.py, ki_client.py, regex_gate.py,
-│                          special_checks.py, router.py, stats.py, publish.py, fulltext.py
+│                          special_checks.py, router.py, stats.py, publish.py, fulltext.py,
+│                          fediverse.py, bluesky.py, bluesky_header.py
+├── assets/                bluesky-header.png (Profilbanner, von Hand hochladen)
 ├── config/feeds.yml       Alle Feed-URLs, Bewertungen, Ressort-Zuordnung
 ├── sources/               Teaser + Volltexte des Tages (nur verschlüsselt im Actions-Cache, nicht committet)
 ├── drafts/                Entwürfe, Prüfprotokolle, Tageszähler (nur verschlüsselt im Actions-Cache)
@@ -68,6 +70,25 @@ Optional (Actions-Variablen):
 - `KNALL_TAGESLIMIT_ANFRAGEN` — eigener Tageszähler, Default 50
 
 Einmalig in den Repo-Einstellungen: **Settings → Pages → Source: „GitHub Actions“** (sonst schlägt der Pages-Job fehl).
+
+### Eigene Domain (knall.ai.joram.eu)
+
+1. DNS: `CNAME knall.ai.joram.eu → joramulmke.github.io`. Domain-Bestätigung für GitHub auf `ai.joram.eu` (TXT `_github-pages-challenge-joramulmke.ai.joram.eu`, Eintrag stehen lassen) — sie gilt nur für direkte Subdomains.
+2. **Settings → Pages → Custom domain** `knall.ai.joram.eu`, dann **Enforce HTTPS**. Eine CNAME-Datei braucht der Actions-Deploy nicht; alte github.io-Links leiten weiter.
+3. Erst wenn HTTPS geht: Actions-Variable `KNALL_URL` = `https://knall.ai.joram.eu/` (alle absoluten Adressen, Feed, Sitemaps, JSON-LD hängen daran). Im Fediverse-Dienst `SITE_URL` gleich setzen.
+
+### Bluesky
+
+- Konto `knall.ai.joram.eu` (Domain-Handle per TXT `_atproto.knall.ai.joram.eu`). Anderes Konto: Actions-Variable `BSKY_HANDLE`.
+- Secret `BSKY_APP_PASSWORD` (Bluesky → Einstellungen → Datenschutz und Sicherheit → App-Passwörter). Ohne Secret wird nicht gepostet.
+- `scripts/bluesky.py` postet nach dem Pages-Deploy neue Artikel der letzten 2 Tage (Schlagzeile, Teaser, `#Knall` + Ressort, Linkkarte mit Infokarte). Doppelte erkennt es an den eigenen letzten Posts.
+- Profilbanner: `python3 scripts/bluesky_header.py` → `assets/bluesky-header.png` (3000×1000), in der App hochladen.
+
+### Google News
+
+`build_site.py` erzeugt `news-sitemap.xml` (Artikel der letzten 48 h, in robots.txt eingetragen), NewsArticle-JSON-LD mit Autor (KI-Redaktion), Herausgeber-Logo, Bildern und `publishingPrinciples` sowie die Transparenzseite `ueber/` („So arbeitet Knall“, im Fuß verlinkt). Von Hand:
+1. Search Console (Domain-Property): `sitemap.xml` und `news-sitemap.xml` einreichen.
+2. Publisher Center: Publikation anlegen (URL, Logo, Sprache Deutsch, Ressorts). Aufgenommen wird automatisch; einen Antrag gibt es nicht mehr.
 
 Abhängigkeiten sind in `requirements.txt` fest gepinnt, Actions auf Commit-SHAs.
 
