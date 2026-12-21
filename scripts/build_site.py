@@ -425,18 +425,18 @@ def ersetze(page, name, inhalt, pflicht=False):
     return f"{pre}{start}{inhalt}{end}{post}"
 
 
-def fedi_handle():
-    """@knall@<Host des Fediverse-Dienstes> — Host kommt aus FEDI_ENDPOINT
-    (Secret), steht also nicht im Code. Ohne Secret: kein Mastodon-Block."""
-    u = safe_url(os.environ.get("FEDI_ENDPOINT"))
-    m = re.match(r"^https://([a-z0-9.-]+\.[a-z]{2,})(?::\d+)?/?$", u or "", re.I)
-    return f"@knall@{m.group(1).lower()}" if m else ""
+def fedi_handle(bsky):
+    """Fediverse-Spiegel des Bluesky-Kontos über Bridgy Fed:
+    knall.ai.joram.eu → @knall.ai.joram.eu@bsky.brid.gy"""
+    return f"@{bsky}@bsky.brid.gy" if bsky else ""
 
 
-def mastodon_block(handle, bsky=None):
+def mastodon_block(bsky=None):
+    """Fuß: Fediverse-Handle (über die Brücke) + Bluesky-Link."""
     bsky = bsky_handle() if bsky is None else bsky
-    if not handle and not bsky:
+    if not bsky:
         return ""
+    handle = fedi_handle(bsky)
     teile = ['<div class="mastodon">']
     if handle:
         teile += ['Knall im Fediverse: ',
@@ -497,11 +497,6 @@ def kopf_meta(base, beschreibung, artikel_ld, seite=None):
     if base:
         t += [f'<link rel="canonical" href="{e(url)}">',
               f'<meta property="og:url" content="{e(url)}">']
-    if base and not seite:
-        # Rücklink für den grünen Haken in Mastodon: Das Profil des
-        # Fediverse-Dienstes nennt die Startseite als "url" und "Website";
-        # Mastodon prüft, ob die Startseite per rel=me genau darauf verweist.
-        t.append(f'<link rel="me" href="{e(base)}">')
     if seite and seite.get("typ") == "AboutPage":
         ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": titel,
               "description": beschreibung, "inLanguage": "de", "publisher": herausgeber(base)}
@@ -752,7 +747,7 @@ def ueber_seite(vorlage, base, heute_text, ticker, knoepfe):
 def main():
     target = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site" / "index.html"
     vorlage = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
-    vorlage = ersetze(vorlage, "MASTODON", mastodon_block(fedi_handle()))
+    vorlage = ersetze(vorlage, "MASTODON", mastodon_block())
     alle = alle_artikel()
     slugs = slugs_fuer(alle)
     artikel = alle[:MAX_ARTIKEL]

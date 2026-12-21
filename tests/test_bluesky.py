@@ -60,8 +60,9 @@ def test_bsky_handle(monkeypatch):
     assert build_site.bsky_handle() == "knall-news.bsky.social"
     monkeypatch.setenv("BSKY_HANDLE", "kein handle<>")
     assert build_site.bsky_handle() == ""
-    assert "bsky.app/profile/x.example" in build_site.mastodon_block("", "x.example")
-    assert build_site.mastodon_block("", "") == ""
+    block = build_site.mastodon_block("x.example")
+    assert "bsky.app/profile/x.example" in block and "@x.example@bsky.brid.gy" in block
+    assert build_site.mastodon_block("") == ""
 
 
 def test_news_sitemap_nur_48_stunden():

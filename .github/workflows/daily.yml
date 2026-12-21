@@ -171,8 +171,7 @@ jobs:
           # Öffentliche Adresse für Vorschaukarten, Feed und Sitemap.
           # Eigene Domain später: Repo-Variable KNALL_URL setzen.
           KNALL_URL: ${{ vars.KNALL_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
-          # Nur für den Mastodon-Handle im Footer (@knall@<Host>)
-          FEDI_ENDPOINT: ${{ secrets.FEDI_ENDPOINT }}
+          BSKY_HANDLE: ${{ vars.BSKY_HANDLE || 'knall.ai.joram.eu' }}
         run: python scripts/build_site.py
 
       - name: Commit pipeline output
@@ -236,7 +235,6 @@ jobs:
       - name: Build site
         env:
           KNALL_URL: ${{ vars.KNALL_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
-          FEDI_ENDPOINT: ${{ secrets.FEDI_ENDPOINT }}
           BSKY_HANDLE: ${{ vars.BSKY_HANDLE || 'knall.ai.joram.eu' }}
         run: |
           # Pillow für die Infokarten (fehlt es, gibt es nur keine Karten)
@@ -261,21 +259,9 @@ jobs:
       - id: deployment2
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
-      # Neue Artikel als Fediverse-Posts zustellen (erst nach dem Deploy, damit
-      # die Links schon funktionieren). Ohne Secrets wird übersprungen.
-      - name: Fediverse
-        if: steps.deployment.outcome == 'success' || steps.deployment2.outcome == 'success'
-        continue-on-error: true
-        env:
-          FEDI_ENDPOINT: ${{ secrets.FEDI_ENDPOINT }}
-          FEDI_TOKEN: ${{ secrets.FEDI_TOKEN }}
-          FEDI_PRIVATE_KEY: ${{ secrets.FEDI_PRIVATE_KEY }}
-          KNALL_URL: ${{ vars.KNALL_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
-        run: |
-          python3 -m pip install -q --user requests==2.32.3
-          python3 scripts/fediverse.py
-      # Neue Artikel auf Bluesky posten (Linkkarte mit Infokarte aus _site/).
-      # Ohne Secret BSKY_APP_PASSWORD wird übersprungen.
+      # Neue Artikel auf Bluesky posten (Linkkarte mit Infokarte aus _site/),
+      # erst nach dem Deploy, damit die Links schon funktionieren. Ins
+      # Fediverse spiegelt Bridgy Fed. Ohne Secret BSKY_APP_PASSWORD: übersprungen.
       - name: Bluesky
         if: steps.deployment.outcome == 'success' || steps.deployment2.outcome == 'success'
         continue-on-error: true

@@ -46,7 +46,7 @@ Automatisierte Boulevard-Pipeline: links, arbeitnehmerfreundlich, ökologisch, a
 ├── prompts/               ki0.txt, ki1.txt, ki2.txt, ki3.txt
 ├── scripts/               collect.py, score.py, ki_client.py, regex_gate.py,
 │                          special_checks.py, router.py, stats.py, publish.py, fulltext.py,
-│                          fediverse.py, bluesky.py, bluesky_header.py
+│                          bluesky.py, bluesky_header.py
 ├── assets/                bluesky-header.png (Profilbanner, von Hand hochladen)
 ├── config/feeds.yml       Alle Feed-URLs, Bewertungen, Ressort-Zuordnung
 ├── sources/               Teaser + Volltexte des Tages (nur verschlüsselt im Actions-Cache, nicht committet)
@@ -75,13 +75,14 @@ Einmalig in den Repo-Einstellungen: **Settings → Pages → Source: „GitHub A
 
 1. DNS: `CNAME knall.ai.joram.eu → joramulmke.github.io`. Domain-Bestätigung für GitHub auf `ai.joram.eu` (TXT `_github-pages-challenge-joramulmke.ai.joram.eu`, Eintrag stehen lassen) — sie gilt nur für direkte Subdomains.
 2. **Settings → Pages → Custom domain** `knall.ai.joram.eu`, dann **Enforce HTTPS**. Eine CNAME-Datei braucht der Actions-Deploy nicht; alte github.io-Links leiten weiter.
-3. Erst wenn HTTPS geht: Actions-Variable `KNALL_URL` = `https://knall.ai.joram.eu/` (alle absoluten Adressen, Feed, Sitemaps, JSON-LD hängen daran). Im Fediverse-Dienst `SITE_URL` gleich setzen.
+3. Erst wenn HTTPS geht: Actions-Variable `KNALL_URL` = `https://knall.ai.joram.eu/` (alle absoluten Adressen, Feed, Sitemaps, JSON-LD hängen daran).
 
 ### Bluesky
 
 - Konto `knall.ai.joram.eu` (Domain-Handle per TXT `_atproto.knall.ai.joram.eu`). Anderes Konto: Actions-Variable `BSKY_HANDLE`.
 - Secret `BSKY_APP_PASSWORD` (Bluesky → Einstellungen → Datenschutz und Sicherheit → App-Passwörter). Ohne Secret wird nicht gepostet.
 - `scripts/bluesky.py` postet nach dem Pages-Deploy neue Artikel der letzten 2 Tage (Schlagzeile, Teaser, `#Knall` + Ressort, Linkkarte mit Infokarte). Doppelte erkennt es an den eigenen letzten Posts.
+- Fediverse: Bridgy Fed spiegelt das Konto als `@knall.ai.joram.eu@bsky.brid.gy` (einmalig: in Bluesky `@ap.brid.gy` folgen). Der Fuß der Seite zeigt diesen Handle.
 - Profilbanner: `python3 scripts/bluesky_header.py` → `assets/bluesky-header.png` (3000×1000), in der App hochladen.
 
 ### Google News
