@@ -7,11 +7,11 @@
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
-      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -58,8 +58,8 @@
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -145,8 +145,8 @@
     "published": 1,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -186,8 +186,8 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
-      "KI2 rot/gelb-erschoepft",
       "KI3: stopp (KI3: stopp)",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -392,8 +392,8 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
-      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
@@ -1014,16 +1014,48 @@
       }
     }
   },
+  "2026-12-21": {
+    "rot": 0,
+    "gelb": 0,
+    "ki3_stopp": 0,
+    "fehler": 0,
+    "abgelaufen": 0,
+    "published": 2,
+    "gruende": [],
+    "anfragen": {
+      "anfragen": 0,
+      "groq_anfragen": 15,
+      "ok": 0,
+      "groq_ok": 15,
+      "r429": 0,
+      "groq_r429": 0,
+      "fehler": 0,
+      "groq_fehler": 0,
+      "leer": 0,
+      "groq_leer": 0,
+      "modelle": {
+        "groq:openai/gpt-oss-120b": 15
+      },
+      "limit": 50,
+      "groq_limit": 900,
+      "groq_fenster": {
+        "groq:openai/gpt-oss-120b": {
+          "rest": 1473,
+          "frei_ab": 1797820107.4
+        }
+      }
+    }
+  },
   "_kontingent": {
-    "tage": 26,
+    "tage": 27,
     "limit": 50,
-    "schnitt_anfragen": 2.7,
+    "schnitt_anfragen": 2.6,
     "max_anfragen": 50,
     "tage_am_limit": 1,
     "tage_ueber_80_prozent": 1,
     "r429_gesamt": 40,
     "anteil_429": 0.571,
-    "groq_schnitt_anfragen": 29.7,
+    "groq_schnitt_anfragen": 29.1,
     "groq_r429_gesamt": 26,
     "im_kontingent": false
   },
@@ -1114,12 +1146,12 @@
       "tage": 1
     },
     "destatis": {
-      "ok": 48,
+      "ok": 46,
       "blockiert": 0,
       "tage": 14
     },
     "deutschlandfunk": {
-      "ok": 66,
+      "ok": 62,
       "blockiert": 18,
       "tage": 14
     },
@@ -1154,8 +1186,8 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 52,
-      "blockiert": 23,
+      "ok": 50,
+      "blockiert": 20,
       "tage": 14
     },
     "l_iz": {
@@ -1164,12 +1196,12 @@
       "tage": 14
     },
     "lr_online": {
-      "ok": 27,
+      "ok": 21,
       "blockiert": 40,
       "tage": 14
     },
     "mdr_sachsen": {
-      "ok": 50,
+      "ok": 48,
       "blockiert": 18,
       "tage": 14
     },
@@ -1179,13 +1211,13 @@
       "tage": 14
     },
     "mdr_thueringen": {
-      "ok": 47,
+      "ok": 49,
       "blockiert": 14,
       "tage": 14
     },
     "moz": {
-      "ok": 19,
-      "blockiert": 14,
+      "ok": 18,
+      "blockiert": 13,
       "tage": 14
     },
     "mz": {
@@ -1194,13 +1226,13 @@
       "tage": 2
     },
     "nd_gesamt": {
-      "ok": 84,
+      "ok": 81,
       "blockiert": 0,
       "tage": 14
     },
     "ndr_mv": {
-      "ok": 31,
-      "blockiert": 17,
+      "ok": 29,
+      "blockiert": 16,
       "tage": 14
     },
     "netzpolitik": {
@@ -1209,8 +1241,8 @@
       "tage": 14
     },
     "nordkurier": {
-      "ok": 52,
-      "blockiert": 9,
+      "ok": 49,
+      "blockiert": 11,
       "tage": 14
     },
     "ossl": {
@@ -1219,8 +1251,8 @@
       "tage": 1
     },
     "rbb24": {
-      "ok": 80,
-      "blockiert": 3,
+      "ok": 79,
+      "blockiert": 4,
       "tage": 14
     },
     "rote_hilfe": {
@@ -1254,7 +1286,7 @@
       "tage": 14
     },
     "tagesschau": {
-      "ok": 82,
+      "ok": 81,
       "blockiert": 1,
       "tage": 14
     },
