@@ -1,0 +1,112 @@
+{
+  "thema": "Pflegenotstand: Familie muss schwerkranken Kind selbst versorgen",
+  "ressort": "pflege",
+  "quellen": [
+    {
+      "titel": "Schwerkrankes Kind auf Usedom: Wenn die Familie den Pflegenotstand auffängt",
+      "url": "https://www.ndr.de/nachrichten/mecklenburg-vorpommern/schwerkrankes-kind-auf-usedom-wenn-die-familie-pflegenotstand-auffaengt,pflegenotstand-122.html",
+      "medium": "NDR"
+    }
+  ],
+  "quellen_verworfen": 0,
+  "ablehnungsgruende": [
+    "Nachpruefung nach KI3-Nachbesserung nicht bestanden (KI2/Sonderpruefung)"
+  ],
+  "abbruch": false,
+  "gelb_erschoepft": false,
+  "rot_korrekturen": 1,
+  "ki2_endampel": "gruen",
+  "ki2_validierung": [
+    {
+      "ampel": "rot",
+      "gruende": []
+    },
+    {
+      "ampel": "gruen",
+      "gruende": []
+    }
+  ],
+  "ki2": {
+    "ampel": "gruen",
+    "titel_befund": "ok",
+    "saetze": [
+      {
+        "satz_nr": 0,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 1,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 2,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 3,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 4,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 5,
+        "befund": "ok",
+        "pruefposten": []
+      },
+      {
+        "satz_nr": 6,
+        "befund": "ok",
+        "pruefposten": []
+      }
+    ]
+  },
+  "special_checks": {
+    "bestaende": true,
+    "zahlen_fehler": 0,
+    "entities_fehler": 0,
+    "plagiat": false,
+    "injection": false,
+    "leer": false
+  },
+  "ki3": {
+    "entscheidung": "nachbesserung",
+    "risiken": [
+      {
+        "frage": "R1",
+        "urteil": "unauffaellig"
+      },
+      {
+        "frage": "R2",
+        "urteil": "unauffaellig"
+      },
+      {
+        "frage": "R3",
+        "urteil": "unauffaellig"
+      },
+      {
+        "frage": "R4",
+        "urteil": "kritisch"
+      },
+      {
+        "frage": "R5",
+        "urteil": "unauffaellig"
+      },
+      {
+        "frage": "R6",
+        "urteil": "unauffaellig"
+      }
+    ]
+  },
+  "ki3_validierung": {
+    "entscheidung": "nachbesserung",
+    "gruende": []
+  },
+  "ki3_nachbesserung": true
+}
