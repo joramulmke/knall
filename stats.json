@@ -1161,13 +1161,14 @@
     }
   },
   "2026-12-25": {
-    "rot": 3,
+    "rot": 4,
     "gelb": 0,
     "ki3_stopp": 0,
     "fehler": 0,
     "abgelaufen": 0,
-    "published": 3,
+    "published": 4,
     "gruende": [
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
@@ -1175,9 +1176,9 @@
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 58,
+      "groq_anfragen": 71,
       "ok": 0,
-      "groq_ok": 57,
+      "groq_ok": 70,
       "r429": 0,
       "groq_r429": 1,
       "fehler": 0,
@@ -1185,14 +1186,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-120b": 58
+        "groq:openai/gpt-oss-120b": 71
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-120b": {
-          "rest": 4000,
-          "frei_ab": 1798205664.6
+          "rest": 5182,
+          "frei_ab": 1798226876.1
         }
       }
     }
@@ -1206,7 +1207,7 @@
     "tage_ueber_80_prozent": 0,
     "r429_gesamt": 0,
     "anteil_429": 0.0,
-    "groq_schnitt_anfragen": 29.6,
+    "groq_schnitt_anfragen": 30.0,
     "groq_r429_gesamt": 4,
     "im_kontingent": true
   },
@@ -1238,7 +1239,7 @@
     },
     "bt_familie_senioren": {
       "ok": 3,
-      "blockiert": 57,
+      "blockiert": 59,
       "tage": 14
     },
     "bt_gesundheit": {
@@ -1248,7 +1249,7 @@
     },
     "bt_haushalt": {
       "ok": 0,
-      "blockiert": 29,
+      "blockiert": 30,
       "tage": 14
     },
     "bt_hib": {
@@ -1278,7 +1279,7 @@
     },
     "bt_umwelt_klima": {
       "ok": 22,
-      "blockiert": 31,
+      "blockiert": 32,
       "tage": 14
     },
     "bt_wirtschaft_energie": {
@@ -1288,7 +1289,7 @@
     },
     "bt_wohnen": {
       "ok": 7,
-      "blockiert": 46,
+      "blockiert": 47,
       "tage": 14
     },
     "bundesagentur_arbeit": {
