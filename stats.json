@@ -7,11 +7,11 @@
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
-      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -58,8 +58,8 @@
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -145,8 +145,8 @@
     "published": 1,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -186,8 +186,8 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
-      "KI2 rot/gelb-erschoepft",
       "KI3: stopp (KI3: stopp)",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -392,8 +392,8 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
-      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
@@ -1093,10 +1093,10 @@
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
-      "Sonderpruefung nicht bestanden",
+      "Nachpruefung nach KI3-Nachbesserung nicht bestanden (KI2/Sonderpruefung)",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "Nachpruefung nach KI3-Nachbesserung nicht bestanden (KI2/Sonderpruefung)"
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -1160,6 +1160,42 @@
       }
     }
   },
+  "2026-12-25": {
+    "rot": 2,
+    "gelb": 0,
+    "ki3_stopp": 0,
+    "fehler": 0,
+    "abgelaufen": 0,
+    "published": 0,
+    "gruende": [
+      "KI2 rot/gelb-erschoepft",
+      "KI2 rot/gelb-erschoepft"
+    ],
+    "warnung_rot_quote": true,
+    "anfragen": {
+      "anfragen": 0,
+      "groq_anfragen": 16,
+      "ok": 0,
+      "groq_ok": 16,
+      "r429": 0,
+      "groq_r429": 0,
+      "fehler": 0,
+      "groq_fehler": 0,
+      "leer": 0,
+      "groq_leer": 0,
+      "modelle": {
+        "groq:openai/gpt-oss-120b": 16
+      },
+      "limit": 50,
+      "groq_limit": 900,
+      "groq_fenster": {
+        "groq:openai/gpt-oss-120b": {
+          "rest": 2380,
+          "frei_ab": 1798165830.1
+        }
+      }
+    }
+  },
   "_kontingent": {
     "tage": 28,
     "limit": 50,
@@ -1169,7 +1205,7 @@
     "tage_ueber_80_prozent": 0,
     "r429_gesamt": 0,
     "anteil_429": 0.0,
-    "groq_schnitt_anfragen": 29.5,
+    "groq_schnitt_anfragen": 28.1,
     "groq_r429_gesamt": 3,
     "im_kontingent": true
   },
@@ -1205,7 +1241,7 @@
       "tage": 14
     },
     "bt_gesundheit": {
-      "ok": 13,
+      "ok": 11,
       "blockiert": 7,
       "tage": 14
     },
@@ -1225,7 +1261,7 @@
       "tage": 14
     },
     "bt_petitionen": {
-      "ok": 10,
+      "ok": 8,
       "blockiert": 0,
       "tage": 14
     },
@@ -1265,8 +1301,8 @@
       "tage": 14
     },
     "deutschlandfunk": {
-      "ok": 61,
-      "blockiert": 23,
+      "ok": 57,
+      "blockiert": 22,
       "tage": 14
     },
     "dgb_pm": {
@@ -1300,8 +1336,8 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 50,
-      "blockiert": 25,
+      "ok": 47,
+      "blockiert": 24,
       "tage": 14
     },
     "l_iz": {
@@ -1315,23 +1351,23 @@
       "tage": 14
     },
     "mdr_sachsen": {
-      "ok": 41,
-      "blockiert": 22,
+      "ok": 36,
+      "blockiert": 23,
       "tage": 14
     },
     "mdr_sachsen_anhalt": {
-      "ok": 66,
+      "ok": 68,
       "blockiert": 15,
       "tage": 14
     },
     "mdr_thueringen": {
-      "ok": 48,
+      "ok": 51,
       "blockiert": 17,
       "tage": 14
     },
     "moz": {
-      "ok": 17,
-      "blockiert": 14,
+      "ok": 15,
+      "blockiert": 13,
       "tage": 14
     },
     "mz": {
@@ -1345,7 +1381,7 @@
       "tage": 14
     },
     "ndr_mv": {
-      "ok": 33,
+      "ok": 34,
       "blockiert": 16,
       "tage": 14
     },
@@ -1355,8 +1391,8 @@
       "tage": 14
     },
     "nordkurier": {
-      "ok": 50,
-      "blockiert": 11,
+      "ok": 49,
+      "blockiert": 10,
       "tage": 14
     },
     "ossl": {
@@ -1370,9 +1406,9 @@
       "tage": 14
     },
     "rote_hilfe": {
-      "ok": 4,
+      "ok": 5,
       "blockiert": 0,
-      "tage": 4
+      "tage": 5
     },
     "saechsische": {
       "ok": 0,
@@ -1380,7 +1416,7 @@
       "tage": 3
     },
     "schwulissimo": {
-      "ok": 76,
+      "ok": 71,
       "blockiert": 3,
       "tage": 14
     },
@@ -1400,12 +1436,12 @@
       "tage": 14
     },
     "tagesschau": {
-      "ok": 83,
+      "ok": 80,
       "blockiert": 0,
       "tage": 14
     },
     "taz_gesamt": {
-      "ok": 82,
+      "ok": 79,
       "blockiert": 0,
       "tage": 14
     },
@@ -1440,9 +1476,9 @@
       "tage": 2
     },
     "verdi_presseportal": {
-      "ok": 18,
+      "ok": 19,
       "blockiert": 0,
-      "tage": 12
+      "tage": 13
     },
     "volksstimme": {
       "ok": 27,
