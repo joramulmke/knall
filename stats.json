@@ -1198,6 +1198,38 @@
       }
     }
   },
+  "2026-12-26": {
+    "rot": 0,
+    "gelb": 0,
+    "ki3_stopp": 0,
+    "fehler": 0,
+    "abgelaufen": 0,
+    "published": 1,
+    "gruende": [],
+    "anfragen": {
+      "anfragen": 0,
+      "groq_anfragen": 7,
+      "ok": 0,
+      "groq_ok": 7,
+      "r429": 0,
+      "groq_r429": 0,
+      "fehler": 0,
+      "groq_fehler": 0,
+      "leer": 0,
+      "groq_leer": 0,
+      "modelle": {
+        "groq:openai/gpt-oss-120b": 7
+      },
+      "limit": 50,
+      "groq_limit": 900,
+      "groq_fenster": {
+        "groq:openai/gpt-oss-120b": {
+          "rest": 3063,
+          "frei_ab": 1798251871.7
+        }
+      }
+    }
+  },
   "_kontingent": {
     "tage": 28,
     "limit": 50,
@@ -1207,7 +1239,7 @@
     "tage_ueber_80_prozent": 0,
     "r429_gesamt": 0,
     "anteil_429": 0.0,
-    "groq_schnitt_anfragen": 30.0,
+    "groq_schnitt_anfragen": 29.2,
     "groq_r429_gesamt": 4,
     "im_kontingent": true
   },
@@ -1243,8 +1275,8 @@
       "tage": 14
     },
     "bt_gesundheit": {
-      "ok": 11,
-      "blockiert": 10,
+      "ok": 9,
+      "blockiert": 11,
       "tage": 14
     },
     "bt_haushalt": {
@@ -1263,7 +1295,7 @@
       "tage": 14
     },
     "bt_petitionen": {
-      "ok": 8,
+      "ok": 6,
       "blockiert": 0,
       "tage": 14
     },
@@ -1338,8 +1370,8 @@
       "tage": 1
     },
     "junge_welt": {
-      "ok": 51,
-      "blockiert": 24,
+      "ok": 50,
+      "blockiert": 21,
       "tage": 14
     },
     "l_iz": {
@@ -1353,8 +1385,8 @@
       "tage": 14
     },
     "mdr_sachsen": {
-      "ok": 36,
-      "blockiert": 23,
+      "ok": 32,
+      "blockiert": 24,
       "tage": 14
     },
     "mdr_sachsen_anhalt": {
@@ -1363,12 +1395,12 @@
       "tage": 14
     },
     "mdr_thueringen": {
-      "ok": 51,
-      "blockiert": 17,
+      "ok": 55,
+      "blockiert": 16,
       "tage": 14
     },
     "moz": {
-      "ok": 15,
+      "ok": 13,
       "blockiert": 13,
       "tage": 14
     },
@@ -1383,7 +1415,7 @@
       "tage": 14
     },
     "ndr_mv": {
-      "ok": 34,
+      "ok": 37,
       "blockiert": 16,
       "tage": 14
     },
@@ -1408,9 +1440,9 @@
       "tage": 14
     },
     "rote_hilfe": {
-      "ok": 5,
+      "ok": 6,
       "blockiert": 0,
-      "tage": 5
+      "tage": 6
     },
     "saechsische": {
       "ok": 0,
@@ -1433,17 +1465,17 @@
       "tage": 14
     },
     "t_online": {
-      "ok": 74,
+      "ok": 71,
       "blockiert": 0,
       "tage": 14
     },
     "tagesschau": {
-      "ok": 83,
+      "ok": 80,
       "blockiert": 0,
       "tage": 14
     },
     "taz_gesamt": {
-      "ok": 82,
+      "ok": 81,
       "blockiert": 0,
       "tage": 14
     },
