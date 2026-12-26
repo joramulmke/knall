@@ -1208,9 +1208,9 @@
     "gruende": [],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 16,
+      "groq_anfragen": 17,
       "ok": 0,
-      "groq_ok": 16,
+      "groq_ok": 17,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -1218,14 +1218,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-120b": 16
+        "groq:openai/gpt-oss-120b": 17
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-120b": {
-          "rest": 3650,
-          "frei_ab": 1798269966.3
+          "rest": 1873,
+          "frei_ab": 1798291243.9
         }
       }
     }
@@ -1270,23 +1270,23 @@
       "tage": 14
     },
     "bt_familie_senioren": {
-      "ok": 3,
-      "blockiert": 59,
+      "ok": 1,
+      "blockiert": 58,
       "tage": 14
     },
     "bt_gesundheit": {
       "ok": 9,
-      "blockiert": 13,
+      "blockiert": 14,
       "tage": 14
     },
     "bt_haushalt": {
       "ok": 0,
-      "blockiert": 30,
+      "blockiert": 28,
       "tage": 14
     },
     "bt_hib": {
-      "ok": 42,
-      "blockiert": 35,
+      "ok": 43,
+      "blockiert": 36,
       "tage": 14
     },
     "bt_menschenrechte": {
@@ -1306,22 +1306,22 @@
     },
     "bt_recht_verbraucher": {
       "ok": 3,
-      "blockiert": 8,
+      "blockiert": 9,
       "tage": 14
     },
     "bt_umwelt_klima": {
       "ok": 20,
-      "blockiert": 32,
+      "blockiert": 34,
       "tage": 14
     },
     "bt_wirtschaft_energie": {
       "ok": 17,
-      "blockiert": 17,
+      "blockiert": 18,
       "tage": 14
     },
     "bt_wohnen": {
-      "ok": 7,
-      "blockiert": 47,
+      "ok": 6,
+      "blockiert": 46,
       "tage": 14
     },
     "bundesagentur_arbeit": {
@@ -1336,7 +1336,7 @@
     },
     "deutschlandfunk": {
       "ok": 60,
-      "blockiert": 23,
+      "blockiert": 24,
       "tage": 14
     },
     "dgb_pm": {
@@ -1380,7 +1380,7 @@
       "tage": 14
     },
     "lr_online": {
-      "ok": 21,
+      "ok": 22,
       "blockiert": 39,
       "tage": 14
     },
@@ -1460,8 +1460,8 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 45,
-      "blockiert": 37,
+      "ok": 46,
+      "blockiert": 38,
       "tage": 14
     },
     "t_online": {
