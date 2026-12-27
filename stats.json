@@ -7,11 +7,11 @@
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
-      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -58,8 +58,8 @@
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -145,8 +145,8 @@
     "published": 1,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -186,8 +186,8 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
-      "KI2 rot/gelb-erschoepft",
       "KI3: stopp (KI3: stopp)",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -392,8 +392,8 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
-      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
@@ -1093,10 +1093,10 @@
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
-      "Sonderpruefung nicht bestanden",
+      "Nachpruefung nach KI3-Nachbesserung nicht bestanden (KI2/Sonderpruefung)",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "Nachpruefung nach KI3-Nachbesserung nicht bestanden (KI2/Sonderpruefung)"
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -1230,6 +1230,43 @@
       }
     }
   },
+  "2026-12-27": {
+    "rot": 3,
+    "gelb": 0,
+    "ki3_stopp": 0,
+    "fehler": 0,
+    "abgelaufen": 0,
+    "published": 0,
+    "gruende": [
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft"
+    ],
+    "warnung_rot_quote": true,
+    "anfragen": {
+      "anfragen": 0,
+      "groq_anfragen": 15,
+      "ok": 0,
+      "groq_ok": 15,
+      "r429": 0,
+      "groq_r429": 0,
+      "fehler": 0,
+      "groq_fehler": 0,
+      "leer": 0,
+      "groq_leer": 0,
+      "modelle": {
+        "groq:openai/gpt-oss-120b": 15
+      },
+      "limit": 50,
+      "groq_limit": 900,
+      "groq_fenster": {
+        "groq:openai/gpt-oss-120b": {
+          "rest": 2826,
+          "frei_ab": 1798338538.9
+        }
+      }
+    }
+  },
   "_kontingent": {
     "tage": 28,
     "limit": 50,
@@ -1239,7 +1276,7 @@
     "tage_ueber_80_prozent": 0,
     "r429_gesamt": 0,
     "anteil_429": 0.0,
-    "groq_schnitt_anfragen": 29.7,
+    "groq_schnitt_anfragen": 28.6,
     "groq_r429_gesamt": 4,
     "im_kontingent": true
   },
@@ -1276,7 +1313,7 @@
     },
     "bt_gesundheit": {
       "ok": 9,
-      "blockiert": 14,
+      "blockiert": 15,
       "tage": 14
     },
     "bt_haushalt": {
@@ -1335,7 +1372,7 @@
       "tage": 14
     },
     "deutschlandfunk": {
-      "ok": 60,
+      "ok": 55,
       "blockiert": 24,
       "tage": 14
     },
@@ -1385,8 +1422,8 @@
       "tage": 14
     },
     "mdr_sachsen": {
-      "ok": 32,
-      "blockiert": 24,
+      "ok": 28,
+      "blockiert": 23,
       "tage": 14
     },
     "mdr_sachsen_anhalt": {
@@ -1395,7 +1432,7 @@
       "tage": 14
     },
     "mdr_thueringen": {
-      "ok": 55,
+      "ok": 58,
       "blockiert": 16,
       "tage": 14
     },
@@ -1415,8 +1452,8 @@
       "tage": 14
     },
     "ndr_mv": {
-      "ok": 37,
-      "blockiert": 16,
+      "ok": 40,
+      "blockiert": 18,
       "tage": 14
     },
     "netzpolitik": {
@@ -1425,7 +1462,7 @@
       "tage": 14
     },
     "nordkurier": {
-      "ok": 49,
+      "ok": 54,
       "blockiert": 10,
       "tage": 14
     },
@@ -1450,8 +1487,8 @@
       "tage": 3
     },
     "schwulissimo": {
-      "ok": 76,
-      "blockiert": 2,
+      "ok": 75,
+      "blockiert": 1,
       "tage": 14
     },
     "surplus_magazin": {
@@ -1465,12 +1502,12 @@
       "tage": 14
     },
     "t_online": {
-      "ok": 73,
+      "ok": 70,
       "blockiert": 0,
       "tage": 14
     },
     "tagesschau": {
-      "ok": 83,
+      "ok": 82,
       "blockiert": 0,
       "tage": 14
     },
