@@ -7,11 +7,11 @@
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
+      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)"
+      "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -58,8 +58,8 @@
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
       "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -145,8 +145,8 @@
     "published": 1,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden"
+      "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -186,8 +186,8 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
-      "KI3: stopp (KI3: stopp)",
       "KI2 rot/gelb-erschoepft",
+      "KI3: stopp (KI3: stopp)",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -392,8 +392,8 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
-      "KI2 rot/gelb-erschoepft",
       "Sonderpruefung nicht bestanden",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
@@ -1093,10 +1093,10 @@
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
-      "Nachpruefung nach KI3-Nachbesserung nicht bestanden (KI2/Sonderpruefung)",
+      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden"
+      "Nachpruefung nach KI3-Nachbesserung nicht bestanden (KI2/Sonderpruefung)"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -1245,9 +1245,9 @@
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 15,
+      "groq_anfragen": 16,
       "ok": 0,
-      "groq_ok": 15,
+      "groq_ok": 16,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -1255,14 +1255,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-120b": 15
+        "groq:openai/gpt-oss-120b": 16
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-120b": {
-          "rest": 2826,
-          "frei_ab": 1798338538.9
+          "rest": 1436,
+          "frei_ab": 1798356091.2
         }
       }
     }
@@ -1302,23 +1302,23 @@
       "tage": 1
     },
     "bt_arbeit_soziales": {
-      "ok": 11,
+      "ok": 10,
       "blockiert": 13,
       "tage": 14
     },
     "bt_familie_senioren": {
-      "ok": 1,
-      "blockiert": 62,
+      "ok": 0,
+      "blockiert": 61,
       "tage": 14
     },
     "bt_gesundheit": {
       "ok": 9,
-      "blockiert": 15,
+      "blockiert": 17,
       "tage": 14
     },
     "bt_haushalt": {
       "ok": 0,
-      "blockiert": 30,
+      "blockiert": 28,
       "tage": 14
     },
     "bt_hib": {
@@ -1328,7 +1328,7 @@
     },
     "bt_menschenrechte": {
       "ok": 3,
-      "blockiert": 5,
+      "blockiert": 6,
       "tage": 14
     },
     "bt_petitionen": {
@@ -1343,22 +1343,22 @@
     },
     "bt_recht_verbraucher": {
       "ok": 3,
-      "blockiert": 9,
+      "blockiert": 10,
       "tage": 14
     },
     "bt_umwelt_klima": {
-      "ok": 20,
+      "ok": 18,
       "blockiert": 35,
       "tage": 14
     },
     "bt_wirtschaft_energie": {
-      "ok": 17,
-      "blockiert": 18,
+      "ok": 16,
+      "blockiert": 19,
       "tage": 14
     },
     "bt_wohnen": {
       "ok": 6,
-      "blockiert": 47,
+      "blockiert": 46,
       "tage": 14
     },
     "bundesagentur_arbeit": {
@@ -1372,7 +1372,7 @@
       "tage": 14
     },
     "deutschlandfunk": {
-      "ok": 55,
+      "ok": 60,
       "blockiert": 24,
       "tage": 14
     },
@@ -1417,8 +1417,8 @@
       "tage": 14
     },
     "lr_online": {
-      "ok": 22,
-      "blockiert": 39,
+      "ok": 23,
+      "blockiert": 37,
       "tage": 14
     },
     "mdr_sachsen": {
@@ -1497,17 +1497,17 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 46,
-      "blockiert": 38,
+      "ok": 43,
+      "blockiert": 39,
       "tage": 14
     },
     "t_online": {
-      "ok": 70,
+      "ok": 71,
       "blockiert": 0,
       "tage": 14
     },
     "tagesschau": {
-      "ok": 82,
+      "ok": 83,
       "blockiert": 0,
       "tage": 14
     },
@@ -1552,8 +1552,8 @@
       "tage": 13
     },
     "volksstimme": {
-      "ok": 30,
-      "blockiert": 36,
+      "ok": 33,
+      "blockiert": 35,
       "tage": 14
     }
   }
