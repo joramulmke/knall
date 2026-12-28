@@ -1278,9 +1278,9 @@
     "gruende": [],
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 10,
+      "groq_anfragen": 11,
       "ok": 0,
-      "groq_ok": 10,
+      "groq_ok": 11,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -1288,14 +1288,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-120b": 10
+        "groq:openai/gpt-oss-120b": 11
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-120b": {
-          "rest": 4189,
-          "frei_ab": 1798442579.3
+          "rest": 2574,
+          "frei_ab": 1798464058.3
         }
       }
     }
@@ -1341,17 +1341,17 @@
     },
     "bt_familie_senioren": {
       "ok": 0,
-      "blockiert": 64,
+      "blockiert": 62,
       "tage": 14
     },
     "bt_gesundheit": {
       "ok": 9,
-      "blockiert": 20,
+      "blockiert": 22,
       "tage": 14
     },
     "bt_haushalt": {
       "ok": 0,
-      "blockiert": 29,
+      "blockiert": 30,
       "tage": 14
     },
     "bt_hib": {
@@ -1381,17 +1381,17 @@
     },
     "bt_umwelt_klima": {
       "ok": 18,
-      "blockiert": 36,
+      "blockiert": 38,
       "tage": 14
     },
     "bt_wirtschaft_energie": {
       "ok": 16,
-      "blockiert": 21,
+      "blockiert": 22,
       "tage": 14
     },
     "bt_wohnen": {
       "ok": 6,
-      "blockiert": 46,
+      "blockiert": 47,
       "tage": 14
     },
     "bundesagentur_arbeit": {
@@ -1450,8 +1450,8 @@
       "tage": 14
     },
     "lr_online": {
-      "ok": 23,
-      "blockiert": 34,
+      "ok": 24,
+      "blockiert": 36,
       "tage": 14
     },
     "mdr_sachsen": {
@@ -1480,7 +1480,7 @@
       "tage": 2
     },
     "nd_gesamt": {
-      "ok": 81,
+      "ok": 82,
       "blockiert": 0,
       "tage": 14
     },
@@ -1530,7 +1530,7 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 41,
+      "ok": 43,
       "blockiert": 41,
       "tage": 14
     },
@@ -1586,7 +1586,7 @@
     },
     "volksstimme": {
       "ok": 32,
-      "blockiert": 34,
+      "blockiert": 36,
       "tage": 14
     }
   }
