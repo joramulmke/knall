@@ -1315,9 +1315,9 @@
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 40,
+      "groq_anfragen": 41,
       "ok": 0,
-      "groq_ok": 38,
+      "groq_ok": 39,
       "r429": 0,
       "groq_r429": 2,
       "fehler": 0,
@@ -1325,14 +1325,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-120b": 40
+        "groq:openai/gpt-oss-120b": 41
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-120b": {
-          "rest": 4110,
-          "frei_ab": 1798550433.5
+          "rest": 4073,
+          "frei_ab": 1798572107.2
         }
       }
     }
@@ -1383,12 +1383,12 @@
     },
     "bt_gesundheit": {
       "ok": 9,
-      "blockiert": 27,
+      "blockiert": 28,
       "tage": 14
     },
     "bt_haushalt": {
       "ok": 0,
-      "blockiert": 29,
+      "blockiert": 30,
       "tage": 14
     },
     "bt_hib": {
@@ -1418,7 +1418,7 @@
     },
     "bt_umwelt_klima": {
       "ok": 16,
-      "blockiert": 42,
+      "blockiert": 43,
       "tage": 14
     },
     "bt_wirtschaft_energie": {
