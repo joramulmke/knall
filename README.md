@@ -91,6 +91,10 @@ Einmalig in den Repo-Einstellungen: **Settings → Pages → Source: „GitHub A
 1. Search Console (Domain-Property): `sitemap.xml` und `news-sitemap.xml` einreichen.
 2. Publisher Center: Publikation anlegen (URL, Logo, Sprache Deutsch, Ressorts). Aufgenommen wird automatisch; einen Antrag gibt es nicht mehr.
 
+### Video
+
+Nur für Bluesky: Der beste neue Artikel des Tages (höchster `score`) bekommt statt der Linkkarte ein Hochkant-Video (1080×1920, 9:16) und den Link im Text. `scripts/video.py` baut es im Bluesky-Schritt in einem temporären Ordner, bei GitHub wird nichts gespeichert: Überschrift und danach ein Satz pro Folie, vorgelesen vom ganzen Text (Piper, Stimme `thorsten-medium`, bei jedem Lauf frisch geladen), das gesprochene Wort markiert (Zeit je Wort aus der Zahl seiner Laute geschätzt), unten dezent „KI-generiert · Quelle: …“, am Ende eine Outro-Folie mit Link und Quellen. Scheitert das Video, gibt es die Linkkarte. Von Hand: `pip install piper-tts==1.9.2`, FFmpeg installieren, dann `python scripts/video.py [--slug SLUG]` → `_video/`.
+
 Abhängigkeiten sind in `requirements.txt` fest gepinnt, Actions auf Commit-SHAs.
 
 ## Fehler-Archiv auswerten (privat)
