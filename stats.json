@@ -7,11 +7,11 @@
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
-      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "KI3-Nachbesserung nicht anwendbar (1 Stelle(n) nicht gefunden)"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -58,8 +58,8 @@
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -145,8 +145,8 @@
     "published": 1,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -186,8 +186,8 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
-      "KI2 rot/gelb-erschoepft",
       "KI3: stopp (KI3: stopp)",
+      "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft"
     ],
@@ -392,8 +392,8 @@
     "abgelaufen": 0,
     "published": 2,
     "gruende": [
-      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden",
       "KI2 rot/gelb-erschoepft"
     ],
     "warnung_rot_quote": true,
@@ -1093,10 +1093,10 @@
     "abgelaufen": 0,
     "published": 0,
     "gruende": [
-      "Sonderpruefung nicht bestanden",
+      "Nachpruefung nach KI3-Nachbesserung nicht bestanden (KI2/Sonderpruefung)",
       "KI2 rot/gelb-erschoepft",
       "KI2 rot/gelb-erschoepft",
-      "Nachpruefung nach KI3-Nachbesserung nicht bestanden (KI2/Sonderpruefung)"
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -1309,8 +1309,8 @@
     "published": 3,
     "gruende": [
       "KI2 rot/gelb-erschoepft",
-      "Sonderpruefung nicht bestanden",
-      "KI2 rot/gelb-erschoepft"
+      "KI2 rot/gelb-erschoepft",
+      "Sonderpruefung nicht bestanden"
     ],
     "warnung_rot_quote": true,
     "anfragen": {
@@ -1351,9 +1351,9 @@
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 13,
+      "groq_anfragen": 14,
       "ok": 0,
-      "groq_ok": 13,
+      "groq_ok": 14,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -1361,14 +1361,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-120b": 13
+        "groq:openai/gpt-oss-120b": 14
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-120b": {
-          "rest": 2593,
-          "frei_ab": 1798615536.0
+          "rest": 2300,
+          "frei_ab": 1798636851.2
         }
       }
     }
@@ -1414,17 +1414,17 @@
     },
     "bt_familie_senioren": {
       "ok": 0,
-      "blockiert": 62,
+      "blockiert": 58,
       "tage": 14
     },
     "bt_gesundheit": {
       "ok": 9,
-      "blockiert": 30,
+      "blockiert": 32,
       "tage": 14
     },
     "bt_haushalt": {
       "ok": 0,
-      "blockiert": 30,
+      "blockiert": 27,
       "tage": 14
     },
     "bt_hib": {
@@ -1434,7 +1434,7 @@
     },
     "bt_menschenrechte": {
       "ok": 1,
-      "blockiert": 8,
+      "blockiert": 9,
       "tage": 14
     },
     "bt_petitionen": {
@@ -1449,22 +1449,22 @@
     },
     "bt_recht_verbraucher": {
       "ok": 3,
-      "blockiert": 13,
+      "blockiert": 15,
       "tage": 14
     },
     "bt_umwelt_klima": {
       "ok": 13,
-      "blockiert": 43,
+      "blockiert": 45,
       "tage": 14
     },
     "bt_wirtschaft_energie": {
       "ok": 11,
-      "blockiert": 24,
+      "blockiert": 26,
       "tage": 14
     },
     "bt_wohnen": {
       "ok": 6,
-      "blockiert": 48,
+      "blockiert": 49,
       "tage": 14
     },
     "bundesagentur_arbeit": {
@@ -1603,8 +1603,8 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 38,
-      "blockiert": 42,
+      "ok": 41,
+      "blockiert": 43,
       "tage": 14
     },
     "t_online": {
@@ -1658,8 +1658,8 @@
       "tage": 13
     },
     "volksstimme": {
-      "ok": 32,
-      "blockiert": 37,
+      "ok": 34,
+      "blockiert": 38,
       "tage": 14
     }
   }
