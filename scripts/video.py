@@ -8,11 +8,12 @@ mit Überblendungen zusammen; am Ende eine Outro-Folie mit Link und Quellen.
 Unten steht dauerhaft „KI-generiert · Quelle: …“.
 
 Ohne KI: Es wird nur Text vorgelesen, der schon alle Prüfungen bestanden hat.
-Top-Artikel = höchster `score` unter den Artikeln des Tages (bei Gleichstand
-der erste). Fehlen Piper oder FFmpeg, wird ohne Fehler übersprungen.
+Das Video geht nur zu Bluesky: bluesky.py baut es für den neuen Artikel des
+Tages mit dem höchsten `score` und hängt es an dessen Post (nichts davon wird
+bei GitHub gespeichert). Fehlen Piper oder FFmpeg, gibt es eine Linkkarte.
 
-Aufruf:  python scripts/video.py [--slug SLUG] [--ziel ORDNER]
-Ergebnis: <ziel>/<datum>-<slug>.mp4 und .txt (Beschreibung für Uploads).
+Von Hand:  python scripts/video.py [--slug SLUG] [--ziel ORDNER]
+           → <ziel>/<datum>-<slug>.mp4 (Top-Artikel des Tages ohne --slug)
 """
 import argparse
 import array
@@ -33,7 +34,7 @@ from infokarte import (ERSATZ, GELB, LILA, LILA_DUNKEL, WEISS, _block,  # noqa: 
 
 BREITE, HOEHE, FPS = 1080, 1920, 30
 RAND = 90
-KOPF, FUSS = 230, 110            # Kopfleiste (KNALL, Ressort), Fußzeile (KI-Hinweis)
+KOPF, FUSS = 230, 110            # Kopfleiste (KNALL), Fußzeile (KI-Hinweis)
 FUSS_FARBE = "#b3a1ff"           # KI-Hinweis: dezent, kaum heller als der Grund
 OBEN, UNTEN = 320, 1560          # Textfläche
 SCHWELLE = 500                   # ab dieser Lautstärke (16 bit) gilt ein Ton als Sprache
@@ -84,36 +85,23 @@ def sprechtext(text):
     return " ".join(t.split())
 
 
-def beschreibung(titel, meta, base):
-    url = f"{base}{meta.get('slug', '')}/"
-    from build_site import ressort_name
-    ressort = "".join(w for w in ressort_name(meta.get("ressort")).title().split() if w.isalnum())
-    hashtags = " ".join(t for t in ("#Knall", "#News", f"#{ressort}" if ressort else "") if t)
-    quellen = ", ".join(quellen_namen(meta)) or "siehe Artikel"
-    return (f"{titel}\n\nGanzer Artikel: {url}\nQuellen: {quellen}\n\n"
-            f"KI-generiert und maschinell geprüft. So arbeitet Knall: {base}ueber/\n\n"
-            f"{hashtags}\n")
-
-
 # --- Folien zeichnen ---------------------------------------------------------
-def _rahmen(ressort, hinweis):
-    """Kopf (KNALL, Ressort) und Fuß (KI-Hinweis mit Quelle)."""
+def _rahmen(hinweis):
+    """Kopf (KNALL) und Fuß (KI-Hinweis mit Quelle)."""
     from PIL import Image, ImageDraw
     img = Image.new("RGB", (BREITE, HOEHE), LILA)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, BREITE, KOPF], fill=LILA_DUNKEL)
     d.text((RAND, KOPF / 2 + 15), "KNALL", font=_font(ANTON, 96), fill=GELB, anchor="lm")
-    d.text((BREITE - RAND, KOPF / 2 + 15), str(ressort or "").upper(), font=_font(SANS, 40, 800),
-           fill=WEISS, anchor="rm")
     # Fuß unauffällig: keine eigene Fläche, Schrift nur etwas heller als der Grund
     f, zeilen = _einpassen(d, hinweis, SANS, range(28, 20, -2), BREITE - 2 * RAND, 1, 600)
     d.text((BREITE / 2, HOEHE - FUSS / 2), zeilen[0], font=f, fill=FUSS_FARBE, anchor="mm")
     return img, d
 
 
-def folie_zeichnen(art, text, ressort, hinweis, nr, gesamt, ziel, aktiv=None):
+def folie_zeichnen(art, text, hinweis, nr, gesamt, ziel, aktiv=None):
     """aktiv: Index des gerade gesprochenen Worts (text.split()) → markiert."""
-    img, d = _rahmen(ressort, hinweis)
+    img, d = _rahmen(hinweis)
     breite, flaeche = BREITE - 2 * RAND, UNTEN - OBEN
     if art == "titel":
         f, zeilen = _einpassen(d, text.upper(), ANTON, range(150, 60, -6), breite, 7)
@@ -143,8 +131,8 @@ def folie_zeichnen(art, text, ressort, hinweis, nr, gesamt, ziel, aktiv=None):
     img.save(ziel, "PNG")
 
 
-def outro_zeichnen(ressort, hinweis, adresse, quellen, ziel):
-    img, d = _rahmen(ressort, hinweis)
+def outro_zeichnen(hinweis, adresse, quellen, ziel):
+    img, d = _rahmen(hinweis)
     breite = BREITE - 2 * RAND
     y = OBEN + 160
     d.text((RAND, y), "Mehr auf", font=_font(SANS, 70, 800), fill=WEISS)
@@ -268,14 +256,13 @@ def ffmpeg_befehl(listen, dauern, ton, ziel):
 
 
 def video_bauen(stem, meta, body, base, zielordner):
-    from build_site import ressort_name, zerlegen
+    from build_site import zerlegen
     titel, absaetze, _ = zerlegen(meta, body)
     slug = meta.get("slug") or stem
     meta = {**meta, "slug": slug}
     adresse = base.split("://", 1)[-1].rstrip("/")
     quellen = quellen_namen(meta)
     hinweis = "KI-generiert · Quelle: " + (", ".join(quellen) or "siehe Artikel")
-    ressort = ressort_name(meta.get("ressort"))
     liste = folien(titel, absaetze)
     voice = stimme_laden()
     zielordner = pathlib.Path(zielordner)
@@ -294,14 +281,14 @@ def video_bauen(stem, meta, body, base, zielordner):
                 if z <= 0:
                     continue
                 png = tmp / f"f{i:03}-{k:03}.png"
-                folie_zeichnen(art, text, ressort, hinweis, i + 1, len(liste), png, aktiv=k)
+                folie_zeichnen(art, text, hinweis, i + 1, len(liste), png, aktiv=k)
                 bilder.append((png, z))
             listen.append(bildliste(bilder, tmp / f"f{i:03}.txt"))
             wavs.append(wav)
             pausen.append(PAUSE)
             dauern.append(sek + PAUSE)
         png, wav = tmp / "outro.png", tmp / "outro.wav"
-        outro_zeichnen(ressort, hinweis, adresse, quellen, png)
+        outro_zeichnen(hinweis, adresse, quellen, png)
         sek = sprechen(voice, OUTRO_TEXT, wav)[0]
         wavs.append(wav)
         pausen.append(max(0.0, OUTRO_SEK - sek))
@@ -310,9 +297,15 @@ def video_bauen(stem, meta, body, base, zielordner):
         ton = tmp / "ton.wav"
         ton_zusammenfuegen(wavs, pausen, ton)
         subprocess.run(ffmpeg_befehl(listen, dauern, ton, ziel), check=True)
-    ziel.with_suffix(".txt").write_text(beschreibung(titel, meta, base), encoding="utf-8")
     print(f"Video: {ziel} ({sum(dauern):.0f} s, {len(liste)} Folien)")
     return ziel
+
+
+def verfuegbar():
+    """FFmpeg und Piper installiert? Sonst gibt es eben kein Video."""
+    import importlib.util
+    return bool(shutil.which("ffmpeg")
+                and (importlib.util.find_spec("piper_tts") or importlib.util.find_spec("piper")))
 
 
 def main():
@@ -322,12 +315,8 @@ def main():
     ap.add_argument("--slug", help="bestimmter Artikel statt Top-Artikel des Tages")
     ap.add_argument("--ziel", default=os.environ.get("KNALL_VIDEO_DIR", "_video"))
     args = ap.parse_args()
-    if not shutil.which("ffmpeg"):
-        print("Video übersprungen: ffmpeg fehlt")
-        return
-    import importlib.util
-    if not (importlib.util.find_spec("piper_tts") or importlib.util.find_spec("piper")):
-        print("Video übersprungen: piper-tts fehlt")
+    if not verfuegbar():
+        print("Video übersprungen: ffmpeg oder piper-tts fehlt")
         return
     artikel = alle_artikel()
     if args.slug:

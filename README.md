@@ -93,7 +93,7 @@ Einmalig in den Repo-Einstellungen: **Settings → Pages → Source: „GitHub A
 
 ### Video
 
-`scripts/video.py` baut nach jedem Lauf ein Hochkant-Video (1080×1920, 9:16) zum Artikel des Tages mit dem höchsten `score`: Überschrift und danach ein Satz pro Folie, vorgelesen vom ganzen Text (Piper, Stimme `thorsten-medium`), das gesprochene Wort markiert (Zeit je Wort aus der Zahl seiner Laute geschätzt), im Fuß dauerhaft „KI-generiert · Quelle: …“, am Ende eine Outro-Folie mit Link und Quellen. Das Video und eine Beschreibung (`.txt`, für spätere Uploads) liegen 30 Tage als Download `video-<Tag>` am Workflow-Lauf. Lokal: `pip install piper-tts==1.9.2`, FFmpeg installieren, dann `python scripts/video.py [--slug SLUG]` → `_video/`.
+Nur für Bluesky: Der beste neue Artikel des Tages (höchster `score`) bekommt statt der Linkkarte ein Hochkant-Video (1080×1920, 9:16) und den Link im Text. `scripts/video.py` baut es im Bluesky-Schritt in einem temporären Ordner, bei GitHub wird nichts gespeichert: Überschrift und danach ein Satz pro Folie, vorgelesen vom ganzen Text (Piper, Stimme `thorsten-medium`, bei jedem Lauf frisch geladen), das gesprochene Wort markiert (Zeit je Wort aus der Zahl seiner Laute geschätzt), unten dezent „KI-generiert · Quelle: …“, am Ende eine Outro-Folie mit Link und Quellen. Scheitert das Video, gibt es die Linkkarte. Von Hand: `pip install piper-tts==1.9.2`, FFmpeg installieren, dann `python scripts/video.py [--slug SLUG]` → `_video/`.
 
 Abhängigkeiten sind in `requirements.txt` fest gepinnt, Actions auf Commit-SHAs.
 

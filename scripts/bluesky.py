@@ -1,6 +1,10 @@
 """
 bluesky.py — Postet neue Artikel auf Bluesky: Schlagzeile, Teaser,
 Hashtags und eine Linkkarte mit der Infokarte als Vorschaubild.
+Der neue Artikel des Tages mit dem höchsten `score` bekommt statt der
+Linkkarte das Hochkant-Video (video.py) und den Link im Text. Das Video
+entsteht nur dafür in einem temporären Ordner; fehlen FFmpeg/Piper oder
+scheitert es, gibt es auch für ihn die Linkkarte.
 
 Ablauf: Anmelden (App-Passwort) → die letzten eigenen Posts lesen → nur
 Artikel posten, deren Link dort noch nicht vorkommt (keine Doppelten, auch
@@ -19,6 +23,7 @@ import os
 import pathlib
 import re
 import sys
+import tempfile
 
 import requests
 
@@ -33,6 +38,8 @@ MAX_POSTS = 5
 MAX_ZEICHEN = 300     # Bluesky zählt Grapheme; Codepoints ≥ Grapheme → sicher
 MAX_BILD = 1_000_000  # Bluesky-Grenze für Vorschaubilder
 TIMEOUT = 20
+VIDEO_TIMEOUT = 180   # Hochladen eines Videos (wenige MB)
+MAX_VIDEO = 50_000_000
 
 
 def hashtags(ressort):
@@ -44,9 +51,9 @@ def hashtags(ressort):
     return tags
 
 
-def post_text(titel, text, tags):
-    """Titel, Teaser, Hashtags — Teaser wird an der Wortgrenze gekürzt."""
-    fuss = " ".join(tags)
+def post_text(titel, text, tags, link=None):
+    """Titel, Teaser, [Link,] Hashtags — Teaser wird an der Wortgrenze gekürzt."""
+    fuss = (f"{link}\n\n" if link else "") + " ".join(tags)
     rest = MAX_ZEICHEN - len(titel) - len(fuss) - 4
     if rest < 40:
         text = ""
@@ -56,10 +63,17 @@ def post_text(titel, text, tags):
     return "\n\n".join(teile)
 
 
-def facetten(text, tags):
-    """Hashtag-Facetten mit UTF-8-Byte-Positionen (so verlangt es Bluesky)."""
+def facetten(text, tags, link=None):
+    """Hashtag- und Link-Facetten mit UTF-8-Byte-Positionen (so verlangt es Bluesky)."""
     roh = text.encode("utf-8")
     out, ab = [], 0
+    if link:
+        b = link.encode("utf-8")
+        i = roh.rfind(b)
+        if i >= 0:
+            out.append({"index": {"byteStart": i, "byteEnd": i + len(b)},
+                        "features": [{"$type": "app.bsky.richtext.facet#link", "uri": link}]})
+            ab = i + len(b)
     for tag in tags:
         b = tag.encode("utf-8")
         i = roh.find(b, ab)
@@ -81,7 +95,10 @@ def artikel(base, heute):
             continue
         titel, absaetze, _ = zerlegen(meta, body)
         items.append({"slug": slugs[stem], "titel": titel, "teaser": teaser(absaetze),
-                      "url": f"{base}{slugs[stem]}/", "ressort": ressort_name(meta.get("ressort"))})
+                      "url": f"{base}{slugs[stem]}/", "ressort": ressort_name(meta.get("ressort")),
+                      "datum": str(meta.get("datum", ""))[:10],
+                      "score": float(meta.get("score") or 0),
+                      "quelle": (stem, {**meta, "slug": slugs[stem]}, body)})
     return items
 
 
@@ -120,14 +137,19 @@ class Bluesky:
         r.raise_for_status()
         links = set()
         for f in r.json().get("feed", []):
-            ext = ((f.get("post") or {}).get("record") or {}).get("embed", {}).get("external") or {}
+            rec = (f.get("post") or {}).get("record") or {}
+            ext = (rec.get("embed") or {}).get("external") or {}
             if ext.get("uri"):
                 links.add(ext["uri"])
+            for facet in rec.get("facets") or []:   # Video-Posts: Link im Text
+                for feat in facet.get("features") or []:
+                    if feat.get("$type") == "app.bsky.richtext.facet#link" and feat.get("uri"):
+                        links.add(feat["uri"])
         return links
 
-    def bild_hochladen(self, daten, typ):
+    def bild_hochladen(self, daten, typ, timeout=TIMEOUT):
         r = requests.post(f"{self.pds}/xrpc/com.atproto.repo.uploadBlob", data=daten,
-                          headers={**self.kopf, "Content-Type": typ}, timeout=TIMEOUT)
+                          headers={**self.kopf, "Content-Type": typ}, timeout=timeout)
         r.raise_for_status()
         return r.json()["blob"]
 
@@ -139,17 +161,47 @@ class Bluesky:
         return r.json().get("uri")
 
 
-def record_fuer(a, thumb=None, jetzt=None):
+def record_fuer(a, thumb=None, jetzt=None, video=None):
+    """video: hochgeladener Video-Blob → Video statt Linkkarte, Link im Text."""
     tags = hashtags(a["ressort"])
-    text = post_text(a["titel"], a["teaser"], tags)
-    ext = {"uri": a["url"], "title": a["titel"], "description": a["teaser"]}
-    if thumb:
-        ext["thumb"] = thumb
+    link = a["url"] if video else None
+    text = post_text(a["titel"], a["teaser"], tags, link)
+    if video:
+        embed = {"$type": "app.bsky.embed.video", "video": video, "alt": a["titel"][:300],
+                 "aspectRatio": {"width": 1080, "height": 1920}}
+    else:
+        ext = {"uri": a["url"], "title": a["titel"], "description": a["teaser"]}
+        if thumb:
+            ext["thumb"] = thumb
+        embed = {"$type": "app.bsky.embed.external", "external": ext}
     jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
     return {"$type": "app.bsky.feed.post", "text": text, "langs": ["de"],
             "createdAt": jetzt.strftime("%Y-%m-%dT%H:%M:%S.") + f"{jetzt.microsecond // 1000:03d}Z",
-            "facets": facetten(text, tags),
-            "embed": {"$type": "app.bsky.embed.external", "external": ext}}
+            "facets": facetten(text, tags, link), "embed": embed}
+
+
+def video_artikel(neu, heute):
+    """Neuer Artikel von heute mit dem höchsten score (bei Gleichstand der erste)."""
+    heutige = [a for a in neu if a.get("datum") == heute]
+    return max(heutige, key=lambda a: a.get("score", 0)) if heutige else None
+
+
+def video_hochladen(bs, a, base, ordner):
+    """Video bauen und hochladen → Blob oder None (dann Linkkarte)."""
+    import video
+    if not video.verfuegbar():
+        print("Bluesky: kein Video (ffmpeg oder piper-tts fehlt)")
+        return None
+    try:
+        pfad = video.video_bauen(*a["quelle"], base, ordner)
+        daten = pfad.read_bytes()
+        if len(daten) > MAX_VIDEO:
+            print(f"Bluesky: Video zu groß ({len(daten)} Bytes) — Linkkarte")
+            return None
+        return bs.bild_hochladen(daten, "video/mp4", timeout=VIDEO_TIMEOUT)
+    except Exception as exc:   # noqa: BLE001 — Video ist Zugabe, der Post kommt trotzdem
+        print(f"::warning::Bluesky: Video für {a['slug']} fehlgeschlagen ({type(exc).__name__}: {exc})")
+        return None
 
 
 def main():
@@ -161,7 +213,8 @@ def main():
         return 0
     pds = safe_url(os.environ.get("BSKY_PDS")) or "https://bsky.social"
     site_dir = pathlib.Path(os.environ.get("KNALL_SITE_DIR") or ROOT / "_site")
-    items = artikel(base, dt.date.today())
+    heute = dt.date.today()
+    items = artikel(base, heute)
     if not items:
         print("Bluesky: keine neuen Artikel")
         return 0
@@ -172,15 +225,21 @@ def main():
         print(f"::warning::Bluesky: Anmeldung/Feed fehlgeschlagen ({type(exc).__name__})")
         return 1
     neu = [a for a in items if a["url"] not in schon][:MAX_POSTS]
+    mit_video = video_artikel(neu, heute.isoformat())
     fehler = 0
-    for a in neu:
-        try:
-            daten, typ = bild_bytes(site_dir / a["slug"] / infokarte.DATEI)
-            thumb = bs.bild_hochladen(daten, typ) if daten else None
-            print(f"Bluesky: gepostet {a['slug']} → {bs.posten(record_fuer(a, thumb))}")
-        except requests.RequestException as exc:
-            fehler += 1
-            print(f"::warning::Bluesky: {a['slug']} fehlgeschlagen ({type(exc).__name__})")
+    with tempfile.TemporaryDirectory() as tmp:
+        for a in neu:
+            try:
+                vblob = video_hochladen(bs, a, base, tmp) if a is mit_video else None
+                thumb = None
+                if not vblob:
+                    daten, typ = bild_bytes(site_dir / a["slug"] / infokarte.DATEI)
+                    thumb = bs.bild_hochladen(daten, typ) if daten else None
+                uri = bs.posten(record_fuer(a, thumb, video=vblob))
+                print(f"Bluesky: gepostet {a['slug']}{' mit Video' if vblob else ''} → {uri}")
+            except requests.RequestException as exc:
+                fehler += 1
+                print(f"::warning::Bluesky: {a['slug']} fehlgeschlagen ({type(exc).__name__})")
     print(f"Bluesky: {len(neu) - fehler} neu, {len(items) - len(neu)} übersprungen")
     return 1 if fehler else 0
 

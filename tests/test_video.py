@@ -37,16 +37,6 @@ def test_sprechtext_ohne_anfuehrungszeichen_und_striche():
     assert video.sprechtext("„Mieten“ – zu hoch / teuer") == "Mieten , zu hoch teuer"
 
 
-def test_beschreibung_mit_link_quellen_ki_hinweis():
-    meta = {"slug": "x-y", "ressort": "alle-gleich",
-            "quellen": [{"medium": "Taz"}, {"medium": "Taz"}, {"medium": "ND"}]}
-    t = video.beschreibung("Titel", meta, "https://knall.example/")
-    assert "https://knall.example/x-y/" in t
-    assert "Quellen: Taz, ND" in t
-    assert "KI-generiert" in t and "https://knall.example/ueber/" in t
-    assert "#AlleGleich" in t
-
-
 def test_ffmpeg_ueberblendungen_und_laenge():
     cmd = video.ffmpeg_befehl(["a.txt", "b.txt", "c.txt"], [2.0, 3.0, 4.0], "t.wav", "o.mp4")
     graph = cmd[cmd.index("-filter_complex") + 1]
@@ -72,8 +62,8 @@ def test_bildliste_letztes_bild_doppelt(tmp_path):
 
 def test_folien_zeichnen(tmp_path):
     p = tmp_path / "f.png"
-    video.folie_zeichnen("satz", "Ein ziemlich langer Satz " * 12, "Kohle", "KI-generiert", 1, 3, p, aktiv=5)
-    video.outro_zeichnen("Kohle", "KI-generiert", "knall.example", ["Taz"], tmp_path / "o.png")
+    video.folie_zeichnen("satz", "Ein ziemlich langer Satz " * 12, "KI-generiert", 1, 3, p, aktiv=5)
+    video.outro_zeichnen("KI-generiert", "knall.example", ["Taz"], tmp_path / "o.png")
     from PIL import Image
     assert Image.open(p).size == (1080, 1920)
 

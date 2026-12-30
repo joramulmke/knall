@@ -80,3 +80,47 @@ def test_news_sitemap_nur_48_stunden():
 def test_ueber_reserviert():
     assert "ueber" in build_site.SLUG_RESERVIERT
     assert build_site.gueltiger_slug("ueber") == ""
+
+
+def _artikel(slug, datum="2026-12-21", score=0):
+    return {"slug": slug, "titel": "Leipzig streicht 300 Stellen", "teaser": "Der Stadtrat " * 20,
+            "url": f"https://knall.example/{slug}/", "ressort": "Kohle", "datum": datum, "score": score}
+
+
+def test_video_record_link_im_text():
+    a = _artikel("leipzig")
+    blob = {"$type": "blob", "ref": {"$link": "x"}, "mimeType": "video/mp4", "size": 1}
+    r = bluesky.record_fuer(a, video=blob, jetzt=dt.datetime(2026, 12, 21, tzinfo=dt.timezone.utc))
+    assert r["embed"]["$type"] == "app.bsky.embed.video"
+    assert r["embed"]["video"] is blob and r["embed"]["aspectRatio"] == {"width": 1080, "height": 1920}
+    assert len(r["text"]) <= bluesky.MAX_ZEICHEN and a["url"] in r["text"]
+    roh = r["text"].encode("utf-8")
+    link = [f for f in r["facets"] if f["features"][0]["$type"].endswith("#link")][0]
+    assert roh[link["index"]["byteStart"]:link["index"]["byteEnd"]].decode() == a["url"]
+    tags = [f for f in r["facets"] if f["features"][0]["$type"].endswith("#tag")]
+    assert [roh[f["index"]["byteStart"]:f["index"]["byteEnd"]].decode() for f in tags] == ["#Knall", "#Kohle"]
+
+
+def test_video_artikel_bester_neuer_von_heute():
+    neu = [_artikel("a", score=3), _artikel("b", score=8), _artikel("c", "2026-12-20", 99)]
+    assert bluesky.video_artikel(neu, "2026-12-21")["slug"] == "b"
+    assert bluesky.video_artikel(neu, "2026-12-22") is None
+
+
+def test_gepostete_links_auch_aus_video_posts(monkeypatch):
+    feed = {"feed": [
+        {"post": {"record": {"embed": {"external": {"uri": "https://k/a/"}}}}},
+        {"post": {"record": {"embed": {"$type": "app.bsky.embed.video"}, "facets": [
+            {"features": [{"$type": "app.bsky.richtext.facet#link", "uri": "https://k/b/"}]},
+            {"features": [{"$type": "app.bsky.richtext.facet#tag", "tag": "Knall"}]}]}}}]}
+
+    class Antwort:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return feed
+    monkeypatch.setattr(bluesky.requests, "get", lambda *a, **k: Antwort())
+    bs = object.__new__(bluesky.Bluesky)
+    bs.pds, bs.did, bs.kopf = "https://pds", "did:x", {}
+    assert bs.gepostete_links() == {"https://k/a/", "https://k/b/"}
