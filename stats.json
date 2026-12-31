@@ -1387,9 +1387,9 @@
     "warnung_rot_quote": true,
     "anfragen": {
       "anfragen": 0,
-      "groq_anfragen": 16,
+      "groq_anfragen": 17,
       "ok": 0,
-      "groq_ok": 16,
+      "groq_ok": 17,
       "r429": 0,
       "groq_r429": 0,
       "fehler": 0,
@@ -1397,14 +1397,14 @@
       "leer": 0,
       "groq_leer": 0,
       "modelle": {
-        "groq:openai/gpt-oss-120b": 16
+        "groq:openai/gpt-oss-120b": 17
       },
       "limit": 50,
       "groq_limit": 900,
       "groq_fenster": {
         "groq:openai/gpt-oss-120b": {
-          "rest": 4464,
-          "frei_ab": 1798701896.8
+          "rest": 2023,
+          "frei_ab": 1798723241.9
         }
       }
     }
@@ -1450,17 +1450,17 @@
     },
     "bt_familie_senioren": {
       "ok": 0,
-      "blockiert": 59,
+      "blockiert": 54,
       "tage": 14
     },
     "bt_gesundheit": {
       "ok": 7,
-      "blockiert": 35,
+      "blockiert": 37,
       "tage": 14
     },
     "bt_haushalt": {
       "ok": 2,
-      "blockiert": 24,
+      "blockiert": 26,
       "tage": 14
     },
     "bt_hib": {
@@ -1485,22 +1485,22 @@
     },
     "bt_recht_verbraucher": {
       "ok": 1,
-      "blockiert": 15,
+      "blockiert": 16,
       "tage": 14
     },
     "bt_umwelt_klima": {
       "ok": 8,
-      "blockiert": 48,
+      "blockiert": 50,
       "tage": 14
     },
     "bt_wirtschaft_energie": {
-      "ok": 6,
-      "blockiert": 27,
+      "ok": 7,
+      "blockiert": 29,
       "tage": 14
     },
     "bt_wohnen": {
       "ok": 5,
-      "blockiert": 47,
+      "blockiert": 48,
       "tage": 14
     },
     "bundesagentur_arbeit": {
@@ -1559,7 +1559,7 @@
       "tage": 14
     },
     "lr_online": {
-      "ok": 27,
+      "ok": 28,
       "blockiert": 30,
       "tage": 14
     },
@@ -1639,7 +1639,7 @@
       "tage": 1
     },
     "sz_politik": {
-      "ok": 40,
+      "ok": 42,
       "blockiert": 42,
       "tage": 14
     },
@@ -1694,8 +1694,8 @@
       "tage": 13
     },
     "volksstimme": {
-      "ok": 31,
-      "blockiert": 38,
+      "ok": 32,
+      "blockiert": 40,
       "tage": 14
     }
   }
