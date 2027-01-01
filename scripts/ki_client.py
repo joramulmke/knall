@@ -102,7 +102,7 @@ MODELL_SPERRE_S = int(os.environ.get("KNALL_MODELL_SPERRE_S") or 600)
 CALL_WAIT_BUDGET_S = 600         # max. Summe aller Wartezeiten pro llm_call
 DEFAULT_MAX_TOKENS = 4000        # Free-Modelle: Tokens kosten nichts, Reasoning braucht Platz
 # Ein Artikel braucht realistisch ~6, im ungünstigsten Fall ~12 Anfragen.
-MIN_BUDGET_NEUER_ARTIKEL = int(os.environ.get("KNALL_MIN_BUDGET_ARTIKEL") or 8)
+MIN_BUDGET_NEUER_ARTIKEL = int(os.environ.get("KNALL_MIN_BUDGET_ARTIKEL") or 9)
 TAGESLIMIT = int(os.environ.get("KNALL_TAGESLIMIT_ANFRAGEN") or 50)
 
 

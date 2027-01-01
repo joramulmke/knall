@@ -1,0 +1,27 @@
+name: Sprachkorrektur testen
+
+# Manuell starten. Schickt bekannte Fehlersätze (tests/daten/sprachfaelle.json)
+# mit echten KI-Anfragen durch die Sprachkorrektur: etwa 3 Anfragen.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Sprachfaelle pruefen
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          KI_MODEL_CHECK: ${{ vars.KI_MODEL_CHECK }}
+        run: python scripts/sprache_testen.py

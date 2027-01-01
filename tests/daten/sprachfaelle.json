@@ -1,0 +1,14 @@
+[
+  {"name": "DRK: Rollen vertauscht",
+   "artikel": "DRK-Mitarbeiter erhalten 3,5 % mehr\n\nAb heute zahlen die über 10 000 Beschäftigten beim Deutschen Roten Kreuz in Sachsen 3,5 % mehr Lohn. Ausbildungsentgelte steigen um 75 Euro pro Monat.",
+   "quelle": "Ab heute erhalten die mehr als 10 000 Beschäftigten beim Deutschen Roten Kreuz in Sachsen 3,5 % mehr Lohn. Die Ausbildungsentgelte steigen um 75 Euro pro Monat.",
+   "fehler": ["Ab heute zahlen die über 10 000 Beschäftigten"]},
+  {"name": "Azubis: Numerus und fehlendes Verb",
+   "artikel": "Azubis warten auf 130.000 Euro\n\nDas Arbeitsgericht Gera hat ihnen rund 130.000 Euro zugesprochen. Bis heute erhalten kaum einer das Geld vollständig. Thüringer Landesverwaltungsamt erklärt, seit Sommer 2025 keine vergleichbaren Fälle mehr.",
+   "quelle": "Das Arbeitsgericht Gera hat den Azubis rund 130.000 Euro zugesprochen. Bis heute hat kaum einer das Geld vollständig erhalten. Dem Thüringer Landesverwaltungsamt sind seit Sommer 2025 keine vergleichbaren Fälle bekannt.",
+   "fehler": ["Bis heute erhalten kaum einer", "Thüringer Landesverwaltungsamt erklärt"]},
+  {"name": "Fehlerfreier Text: nichts melden",
+   "artikel": "Klinik streicht 400 Stellen\n\nDie Klinik in Riesa streicht 400 Stellen. Weg. Der Landrat sagt, 2 Millionen Euro fehlen.",
+   "quelle": "Die Klinik in Riesa streicht 400 Stellen. Der Landrat sagte, es fehlten 2 Millionen Euro.",
+   "fehler": []}
+]

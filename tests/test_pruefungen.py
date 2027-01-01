@@ -510,6 +510,7 @@ def _evaluate_setup(monkeypatch, ampeln):
 
     monkeypatch.setattr(router, "load_drafts", lambda: [("2026-01-01", path, draft)])
     monkeypatch.setattr(router, "sources_from_cluster", lambda c, t: ("Q", [], []))
+    monkeypatch.setattr(router, "sprachkorrektur", lambda t, q: (t, [], []))
     monkeypatch.setattr(router, "ki2_check", ki2)
     monkeypatch.setattr(router, "regex_runden", lambda t, *a, **k: (t, [], 0))
     monkeypatch.setattr(router, "write_json", lambda p, o: None)
@@ -625,6 +626,7 @@ def test_nur_titel_rot_bekommt_ersatztitel_dann_gruen(monkeypatch):
     path = pathlib.Path("2026-01-01-draft-0.json")
     monkeypatch.setattr(router, "load_drafts", lambda: [("2026-01-01", path, draft)])
     monkeypatch.setattr(router, "sources_from_cluster", lambda c, t: ("Q", [], []))
+    monkeypatch.setattr(router, "sprachkorrektur", lambda t, q: (t, [], []))
     monkeypatch.setattr(router, "regex_runden", lambda t, *a, **k: (t, [], 0))
     monkeypatch.setattr(router, "write_json", lambda p, o: None)
     monkeypatch.setattr(router, "reject", lambda *a: pytest.fail("abgelehnt"))
