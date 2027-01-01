@@ -10,7 +10,8 @@ listed: true
 services: []
 storage: []
 ignored_domains: [schwulissimo.de, www.berliner-mieterverein.de, www.bundestag.de, www.deutschlandfunk.de, www.freiepresse.de, www.gegen-hartz.de, www.jungewelt.de, www.l-iz.de, www.lr-online.de, www.mdr.de, www.nd-aktuell.de, www.ndr.de, www.presseportal.de, www.rbb24.de, www.sueddeutsche.de, www.tagesschau.de, www.taz.de, www.volksstimme.de]
-unknown_domains: []
+unknown_domains:
+  - www.test.de
 credits:
   - what: {de: 'Schrift „Anton“', en: 'Font “Anton”'}
     by: The Anton Project Authors (Vernon Adams)
