@@ -12,17 +12,17 @@ knaller: "130.000 Euro"
 slug: "pflegebetriebe-haben-40-azubis-ausstehende-loehne"
 ---
 
-Pflegebetriebe haben 40 Azubis ausstehende Löhne von 130.000 Euro
+Pflegebetriebe schulden 40 Azubis Löhne von 130.000 Euro
 
-40 vietnamesische Pflege‑Azubis im Altenburger Land erhalten monatelang keinen Lohn. Das Arbeitsgericht Gera hat ihnen rund 130.000 Euro zugesprochen. Bis heute erhalten kaum einer das Geld vollständig.
+40 vietnamesische Pflege‑Azubis im Altenburger Land haben monatelang keinen Lohn bekommen. Das Arbeitsgericht Gera hat ihnen rund 130.000 Euro zugesprochen. Bis heute hat kaum einer das Geld vollständig bekommen.
 
 Verdi‑Gewerkschafter Nico Baumann sagt, die Betriebe zahlen nicht. Er fordert Zwangsvollstreckung gegen die Pflegeunternehmen aus Altenburg und Gößnitz. Die Azubis verlieren nicht nur Geld, sie verlieren auch Wohnungen.
 
 Andreas Strahlendorf, Integrationsmanager des Altenburger Landes, berichtet, dass die jungen Menschen erst spät Hilfe suchten. Sprachprobleme und Misstrauen hielten sie zurück.
 
-Jobcenter meldet, 19 der Azubis bleiben im Altenburger Land. Sie starten neue Ausbildungen in Pflege, Einzelhandel oder Gastronomie.
+Das Jobcenter meldet: 19 der Azubis bleiben im Altenburger Land. Sie starten neue Ausbildungen in Pflege, Einzelhandel oder Gastronomie.
 
-Thüringer Landesverwaltungsamt erklärt, seit Sommer 2025 keine vergleichbaren Fälle mehr. Die ausstehenden Vergütungen wurden noch nicht vollständig ausgezahlt.
+Das Thüringer Landesverwaltungsamt kennt nach eigenen Angaben seit Sommer 2025 keine vergleichbaren Fälle mehr. Die ausstehenden Vergütungen wurden noch nicht vollständig ausgezahlt.
 
 Die Azubis warten weiterhin auf die vollständige Zahlung.
 
