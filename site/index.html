@@ -342,9 +342,9 @@
 </main>
 <footer><div class="fuss-innen">
 <div class="fuss-logo">KNALL</div>
-Alle Texte entstehen automatisiert aus verlinkten Quellen und werden mehrstufig geprüft (KI-Prüfung + maschinelle Zahlen-, Namens- und Plagiatschecks). Ablehnungsgründe (ohne Text) liegen offen im <a href="https://github.com/joramulmke/knall">Repository</a>.
+Alle Texte entstehen automatisiert aus verlinkten Quellen und werden mehrstufig geprüft (KI-Prüfung + maschinelle Zahlen-, Namens- und Plagiatschecks). Ablehnungsgründe (ohne Text) liegen offen im <a href="https://github.com/joramulmke/knall" target="_blank" rel="noopener">Repository</a>.
 <!-- MASTODON --><div class="mastodon">Knall im Fediverse: <span class="handle">@knall.ai.joram.eu@bsky.brid.gy</span><button type="button" class="teilen" data-handle="@knall.ai.joram.eu@bsky.brid.gy" hidden>Auf Mastodon folgen</button><span>Handle in der eigenen Instanz suchen und folgen.</span><a class="bluesky" href="https://bsky.app/profile/knall.ai.joram.eu" rel="me noopener">Auf Bluesky folgen: @knall.ai.joram.eu</a></div><!-- /MASTODON -->
-<div class="fuss-links"><a href="feed.xml" type="application/atom+xml">RSS-Feed</a><a href="ueber/">So arbeitet Knall</a><a href="https://joram.eu/imp">Impressum und Datenschutzerklärung</a></div>
+<div class="fuss-links"><a href="feed.xml" type="application/atom+xml">RSS-Feed</a><a href="ueber/">So arbeitet Knall</a><a href="https://joram.eu/imp" target="_blank" rel="noopener">Impressum und Datenschutzerklärung</a></div>
 </div></footer>
 <script>
   // Ressort-Filter (ohne JS werden einfach alle Artikel gezeigt).
@@ -356,6 +356,7 @@ Alle Texte entstehen automatisiert aus verlinkten Quellen und werden mehrstufig 
     document.querySelectorAll("main article").forEach(function (a) {
       a.hidden = !!f && a.getAttribute("data-ressort") !== f;
     });
+    document.querySelectorAll(".videos").forEach(function (v) { v.hidden = !!f; });
   }
   document.querySelectorAll(".ressorts button").forEach(function (b) {
     b.addEventListener("click", function () { filtern(b.getAttribute("data-filter")); });
@@ -364,6 +365,19 @@ Alle Texte entstehen automatisiert aus verlinkten Quellen und werden mehrstufig 
     var f = location.hash.slice(1);
     if (document.querySelector('.ressorts button[data-filter="' + CSS.escape(f) + '"]')) filtern(f);
   }
+  // Videos: mit den Pfeilen blättern (nur, wenn nicht alle hineinpassen)
+  document.querySelectorAll(".videos").forEach(function (v) {
+    var band = v.querySelector(".videos-band"), knoepfe = v.querySelector(".videos-knoepfe");
+    function pruefen() { knoepfe.hidden = band.scrollWidth <= band.clientWidth + 1; }
+    pruefen();
+    window.addEventListener("resize", pruefen);
+    v.querySelectorAll("[data-blaettern]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var sanft = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        band.scrollBy({ left: b.getAttribute("data-blaettern") * band.clientWidth * 0.8, behavior: sanft ? "smooth" : "auto" });
+      });
+    });
+  });
   // Teilen: Teilen-Menü am Handy, sonst Link kopieren
   document.querySelectorAll("[data-teilen]").forEach(function (b) {
     b.hidden = false;
