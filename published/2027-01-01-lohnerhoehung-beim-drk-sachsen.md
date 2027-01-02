@@ -9,16 +9,17 @@ ki3_nachbesserung: false
 ki_generiert: true
 score: 6.0
 knaller: "3,5 %"
+video_ausblenden: "3n5zoas546d2l"
 slug: "drk-mitarbeiter-erhalten-3-5-prozent"
 ---
 
 DRK‑Mitarbeiter erhalten 3,5 % mehr – 10 000 profitieren
 
-Ab heute zahlen die über 10 000 Beschäftigten beim Deutschen Roten Kreuz in Sachsen 3,5 % mehr Lohn. Der Arbeitgeberverband der Wohlfahrts‑ und Gesundheitsdienste teilt mit, dass die Erhöhung aus dem laufenden Tarifvertrag stammt.
+Ab heute bekommen die über 10 000 Beschäftigten beim Deutschen Roten Kreuz in Sachsen 3,5 % mehr Lohn. Das Plus kommt aus dem laufenden Tarifvertrag, teilt der Arbeitgeberverband der Wohlfahrts‑ und Gesundheitsdienste mit.
 
-Der Verband erklärt, dass die Lohnerhöhung auch die Zuschläge und Sonderzahlungen anhebt. Ausbildungsentgelte steigen um 75 Euro pro Monat. Damit soll die Attraktivität der Arbeitsplätze steigen.
+Auch Zuschläge und Sonderzahlungen steigen, erklärt der Verband. Auszubildende bekommen 75 Euro mehr im Monat. Das soll die Arbeitsplätze attraktiver machen.
 
-Das DRK stellt fest, dass die angespannte Haushaltslage von Bund, Land und Kommunen die Verbände belastet, weil die meisten Aufgaben über öffentliche Haushalte und Pflege‑ und Krankenkassen finanziert werden.
+Das DRK verweist auf die angespannte Haushaltslage von Bund, Land und Kommunen. Sie belastet die Verbände. Denn die meisten Aufgaben bezahlen öffentliche Haushalte sowie Pflege‑ und Krankenkassen.
 
 Quellen:
 - [Ab heute höhere Löhne für Mitarbeiter beim DRK Sachsen](https://www.mdr.de/nachrichten/sachsen/news-bezahlung-mitarbeiter,drk-lohn-tarifvertrag-100.html) — MDR

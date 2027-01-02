@@ -38,6 +38,7 @@ import shutil
 import sys
 import unicodedata
 
+import bsky_videos
 import infokarte
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -45,6 +46,7 @@ MAX_ARTIKEL = 30
 MAX_TICKER = 8
 TEASER_ZEICHEN = 220
 MAX_FEED = 30
+MAX_KARUSSELL = 10       # Videos auf der Startseite
 SITE_TITEL = "Knall — Das linke Boulevard"
 SITE_BESCHREIBUNG = ("Linke Nachrichten im Boulevard-Format: Arbeit, Miete, Pflege, "
                      "Klima und Ostdeutschland — automatisch aus verlinkten Quellen, "
@@ -71,7 +73,7 @@ SLUG_MAX_ZEICHEN = 50
 # Namen, die schon Dateien/Ordner der Seite sind (oder werden könnten)
 SLUG_RESERVIERT = {"artikel", "fonts", "feed", "sitemap", "robots", "index", "icon", "og",
                    "stats", "style", "assets", "static", "rss", "api", "impressum",
-                   "ueber", "news-sitemap"}
+                   "ueber", "news-sitemap", "player", "videos"}
 SLUG_RX = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 GENERATOR_ARTIKEL = '<meta name="generator" content="knall-artikelseite">'
 UMLAUTE = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "Ä": "ae", "Ö": "oe", "Ü": "ue"})
@@ -82,6 +84,7 @@ BSKY_STANDARD = "knall.ai.joram.eu"
 BSKY_RX = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$")
 # Autor in JSON-LD und Feed: ehrlich als KI-Redaktion benannt
 AUTOR = "Knall KI-Redaktion"
+HLS = "hls-1.7.5.light.min.js"   # Video-Player (Apache-2.0), liegt in site/player/
 UEBER = "ueber"            # Ordner der Seite „So arbeitet Knall“
 NEWS_STUNDEN = 48          # Google News nimmt nur Artikel der letzten 2 Tage
 
@@ -123,6 +126,12 @@ def safe_url(u):
 
 def e(t):
     return html.escape(str(t or ""), quote=True)
+
+
+def extern(url, text, rel="noopener", klasse=""):
+    """Link zu einer fremden Seite: öffnet in neuem Tab."""
+    k = f' class="{klasse}"' if klasse else ""
+    return f'<a{k} href="{e(url)}" target="_blank" rel="{rel}">{e(text)}</a>'
 
 
 def ressort_name(r):
@@ -219,8 +228,7 @@ def zerlegen(meta, body):
     for q in meta.get("quellen") or []:
         if isinstance(q, dict) and safe_url(q.get("url")):
             quellen.append(
-                f'<li><a href="{e(safe_url(q["url"]))}" rel="nofollow noopener">'
-                f'{e(q.get("titel") or q["url"])}</a>'
+                "<li>" + extern(safe_url(q["url"]), q.get("titel") or q["url"], "nofollow noopener")
                 + (f' <span class="medium">{e(q["medium"])}</span>' if q.get("medium") else "")
                 + "</li>"
             )
@@ -392,7 +400,45 @@ def render(meta, body, aufmacher=False, neu=False, id_=None, link=None, karte=No
     )
 
 
-def render_seite(meta, body, karte=None):
+def video_block(video, titel, karte=None):
+    """Vorschau mit Play-Knopf. Der Knopf erscheint nur mit JavaScript
+    (player.js); ohne bleibt der Link zu Bluesky."""
+    bild = ""
+    if karte and karte.get("quadrat"):
+        bild = (f'<img src="{e(karte["quadrat"])}" width="{infokarte.QUADRAT}" '
+                f'height="{infokarte.QUADRAT + infokarte.FUSS}" loading="lazy" alt="">')
+    return (f'<div class="video" data-video="{e(video["playlist"])}" data-titel="Video: {e(titel)}">'
+            f'<div class="video-rahmen">{bild}<div class="video-start" hidden>'
+            f'<button type="button" class="video-play" aria-label="Video abspielen: {e(titel)}">▶ Video abspielen</button>'
+            '<p class="video-hinweis">Beim Abspielen lädt das Video von Bluesky. '
+            'Dabei wird deine IP-Adresse übertragen.</p>'
+            '<p class="video-status" role="status"></p></div></div>'
+            + extern(video["url"], "Auf Bluesky ansehen", klasse="video-link") + "</div>\n")
+
+
+def karussell(eintraege):
+    """Startseite: die neuesten Videos. eintraege = [(video, titel, slug, karte)]"""
+    if not eintraege:
+        return ""
+    punkte = "".join(f'<li>{video_block(v, titel, karte)}'
+                     f'<a class="videos-titel" href="{e(slug)}/">{e(titel)}</a></li>\n'
+                     for v, titel, slug, karte in eintraege)
+    return ('<section class="videos" aria-labelledby="videos-titel">\n'
+            '<div class="videos-kopf"><h2 class="mehr-titel" id="videos-titel">Videos</h2>'
+            '<div class="videos-knoepfe" hidden>'
+            '<button type="button" data-blaettern="-1" aria-label="Vorherige Videos">←</button> '
+            '<button type="button" data-blaettern="1" aria-label="Weitere Videos">→</button></div></div>\n'
+            f'<ul class="videos-band" tabindex="0" aria-label="Videos">\n{punkte}</ul>\n</section>\n')
+
+
+def player_skript(ordner):
+    """<script> für den Player — nur auf Seiten mit Video."""
+    def version(name):
+        return f"player/{name}?v={hashlib.sha256((ordner / 'player' / name).read_bytes()).hexdigest()[:10]}"
+    return f'<script src="{version("player.js")}" data-hls="{version(HLS)}" defer></script>\n'
+
+
+def render_seite(meta, body, karte=None, video=None):
     """Der eine Artikel einer Artikelseite, voll ausgeklappt."""
     titel, absaetze, quellen = zerlegen(meta, body)
     slug = ressort_slug(meta.get("ressort"))
@@ -408,6 +454,7 @@ def render_seite(meta, body, karte=None):
         f'<div class="zeile"><span>{e(datum_lang(meta.get("datum", "")))} · {lesezeit(absaetze)} Min. Lesezeit · KI-generiert, maschinell geprüft</span>'
         '<button type="button" class="teilen" data-teilen hidden>Teilen</button></div>\n'
         + lead
+        + (video_block(video, titel, karte) if video else "")
         + f'<div class="body">{volltext}</div>\n'
         + (f'<div class="quellen-titel">Quellen</div><ul class="quellen">{"".join(quellen)}</ul>\n' if quellen else "")
         + "</div>\n</article>"
@@ -444,8 +491,8 @@ def mastodon_block(bsky=None):
                   f'<button type="button" class="teilen" data-handle="{e(handle)}" hidden>Auf Mastodon folgen</button>',
                   '<span>Handle in der eigenen Instanz suchen und folgen.</span>']
     if bsky:
-        teile.append(f'<a class="bluesky" href="https://bsky.app/profile/{e(bsky)}" rel="me noopener">'
-                     f'Auf Bluesky folgen: @{e(bsky)}</a>')
+        teile.append(extern(f"https://bsky.app/profile/{bsky}", f"Auf Bluesky folgen: @{bsky}",
+                            "me noopener", "bluesky"))
     return "".join(teile) + "</div>"
 
 
@@ -614,13 +661,16 @@ def css_version(page, ordner):
     return re.sub(r'href="style\.css[^"]*"', f'href="style.css?v={v}"', page)
 
 
-def artikelseite(vorlage, base, stem, meta, body, slug, mehr, heute_text, ticker, knoepfe, karte=None):
+def artikelseite(vorlage, base, stem, meta, body, slug, mehr, heute_text, ticker, knoepfe, karte=None,
+                 video=None, skript=""):
     titel, absaetze, _ = zerlegen(meta, body)
     page = re.sub(r"<title>.*?</title>", f"<title>{e(titel)} — Knall</title>", vorlage, count=1, flags=re.S)
-    inner = render_seite(meta, body, karte)
+    inner = render_seite(meta, body, karte, video)
     if mehr:
         inner += ('\n<h2 class="mehr-titel">Mehr Knall</h2>\n<div class="raster">\n'
                   + "\n".join(mehr) + "\n</div>")
+    if video:
+        inner += "\n" + skript
     page = ersetze(page, "ARTIKEL", f"\n{inner}\n", pflicht=True)
     page = ersetze(page, "TICKER", ticker)
     page = ersetze(page, "RESSORTS", knoepfe)
@@ -712,7 +762,8 @@ UEBER_ABSCHNITTE = [
       "Bezahlschranken und robots.txt werden respektiert. Unter jedem Artikel stehen alle "
       "Quellen mit Link und Medium."]),
     ("Wie geprüft wird",
-     ["Eine KI wählt die Themen, eine zweite schreibt. Eine dritte KI aus einer anderen "
+     ["Eine KI wählt die Themen, eine zweite schreibt. Ein Korrekturschritt sucht nach "
+      "unvollständigen und sinnverdrehten Sätzen. Eine dritte KI aus einer anderen "
       "Modellfamilie prüft jeden Satz gegen die Quellen. Eine vierte prüft Persönlichkeitsrechte "
       "und üble Nachrede.",
       "Daneben laufen Prüfungen ohne KI: Jede Zahl wird mit den Quellen abgeglichen, Namen und "
@@ -734,8 +785,8 @@ def ueber_seite(vorlage, base, heute_text, ticker, knoepfe):
     for kopf, absaetze in UEBER_ABSCHNITTE:
         teile.append(f"<h2>{e(kopf)}</h2>")
         teile += [f"<p>{e(a)}</p>" for a in absaetze]
-    teile += ['<p><a href="https://github.com/joramulmke/knall">Quellcode und Prüfregeln</a> · '
-              '<a href="https://joram.eu/imp">Impressum</a></p>', "</div>", "</div>", "</article>"]
+    teile += ["<p>" + extern("https://github.com/joramulmke/knall", "Quellcode und Prüfregeln") + " · "
+              + extern("https://joram.eu/imp", "Impressum") + "</p>", "</div>", "</div>", "</article>"]
     page = ersetze(page, "ARTIKEL", "\n" + "\n".join(teile) + "\n", pflicht=True)
     page = ersetze(page, "TICKER", ticker)
     page = ersetze(page, "RESSORTS", knoepfe)
@@ -763,6 +814,18 @@ def main():
         titel, absaetze, _ = zerlegen(meta, body)
         karten[stem] = karte_bauen(ziel, slugs[stem], meta, titel, absaetze)
 
+    for quelle in (ROOT / "site" / "player").iterdir():   # Ziel außerhalb von site/
+        if ziel.resolve() != (ROOT / "site").resolve():
+            (ziel / "player").mkdir(exist_ok=True)
+            shutil.copyfile(quelle, ziel / "player" / quelle.name)
+    skript = player_skript(ziel)
+    videos = bsky_videos.je_artikel(
+        bsky_videos.laden(bsky_handle(), base, ziel, ROOT / "site"),
+        {slugs[stem]: str(meta.get("video_ausblenden") or "") for stem, meta, _ in alle})
+    nach_slug = {slugs[stem]: (zerlegen(meta, body)[0], karten[stem]) for stem, meta, body in alle}
+    band = karussell([(v, nach_slug[s][0], s, nach_slug[s][1])
+                      for s, v in videos.items() if s in nach_slug][:MAX_KARUSSELL])
+
     blocks, ticker, ressorts, feed, artikel_ld = [], [], {}, [], []
     for i, (stem, meta, body) in enumerate(artikel):
         neu = str(meta.get("datum", ""))[:10] == heute.isoformat()
@@ -785,7 +848,8 @@ def main():
         ressorts.setdefault(ressort_slug(meta.get("ressort")), ressort_name(meta.get("ressort")))
 
     if blocks:
-        inner = blocks[0] + '\n<div class="raster">\n' + "\n".join(blocks[1:]) + "\n</div>"
+        inner = (blocks[0] + "\n" + band + '<div class="raster">\n' + "\n".join(blocks[1:]) + "\n</div>"
+                 + ("\n" + skript if band else ""))
     else:
         inner = ('<p class="leer">Noch keine Artikel. Die Pipeline läuft täglich '
                  'um 06:00 — morgen knallt’s.</p>')
@@ -812,7 +876,8 @@ def main():
                 for s, m, b in neueste if s != stem][:MEHR_KNALL]
         (ziel / slug).mkdir(exist_ok=True)
         html_seite = artikelseite(vorlage_seite, base, stem, meta, body, slug, mehr,
-                                  heute_text, ticker_html, knoepfe_links, karten[stem])
+                                  heute_text, ticker_html, knoepfe_links, karten[stem],
+                                  videos.get(slug), skript)
         (ziel / slug / "index.html").write_text(html_seite, encoding="utf-8")
 
     (ziel / UEBER).mkdir(exist_ok=True)

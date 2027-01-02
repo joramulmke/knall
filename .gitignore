@@ -17,3 +17,4 @@ archiv/
 # nicht committen, sonst ändert jeder Lauf tausende Dateien
 site/*/
 !site/fonts/
+!site/player/

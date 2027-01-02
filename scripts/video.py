@@ -8,7 +8,8 @@ mit Überblendungen zusammen; am Ende eine Outro-Folie mit Link und Quellen.
 Unten steht dauerhaft „KI-generiert · Quelle: …“.
 
 Ohne KI: Es wird nur Text vorgelesen, der schon alle Prüfungen bestanden hat.
-Das Video geht nur zu Bluesky: bluesky.py baut es für den neuen Artikel des
+Das Video liegt nur bei Bluesky (die Seite lädt es von dort, siehe
+bsky_videos.py): bluesky.py baut es für den neuen Artikel des
 Tages mit dem höchsten `score` und hängt es an dessen Post (nichts davon wird
 bei GitHub gespeichert). Fehlen Piper oder FFmpeg, gibt es eine Linkkarte.
 

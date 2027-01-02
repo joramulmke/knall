@@ -13,11 +13,12 @@ P8 PLAGIAT: Keine 20 oder mehr aufeinanderfolgende Wörter stimmen mit der Quell
 P9 RECHT: Der Satz unterstellt keine Straftat, Lüge oder Absicht, die in den Quellen nicht belegt ist (Persönlichkeitsrechtsrisiko).
 P10 TITEL: Der Titel ist vom Text gedeckt und besteht P1–P9 besonders streng. Verspricht der Titel mehr Schuld oder Schaden als der Text beweist → Rot.
 P11 KNALLER: Die Zeile „Knaller: …“ unter dem Titel ist das Schlagwort fürs Titelbild (1 bis 3 Wörter). Sie ist ein eigener Eintrag im Protokoll (satz_nr 1, „text“ = die ganze Zeile mit „Knaller:“) und wird so streng wie der Titel geprüft: P1–P9, jede Zahl und jeder Name wörtlich gedeckt, nicht mehr Schuld oder Schaden als der Text belegt → sonst Rot. Fehlt die Zeile, ist das kein Verstoß.
+P12 SINN UND ROLLEN: Lies jeden Satz wörtlich, nicht so, wie er gemeint sein könnte. Wer gibt, wer bekommt? Wer zahlt, wer kassiert? Wer kündigt, wem? Stimmen die Rollen mit der Quelle überein? „Die Beschäftigten zahlen 3,5 % mehr Lohn“ ist Rot, wenn sie ihn bekommen. Ein Satz ohne Hauptverb oder mit falscher Grammatik, dessen Sinn trotzdem klar und richtig ist, ist Gelb (mit Vorschlag). Bewusste Ellipsen („400 Stellen. Weg.“) sind erlaubt.
 
 BEFUND-TYPEN pro Satz:
 - „ok“ — alle Prüfposten bestanden.
-- „gelb“ — nur Stilbruch (Konjunktiv, Passiv, Nomenkette, Floskel, GROSSBUCHSTABEN); Faktenseite unbedenklich. Begründung + Vorschlag.
-- „rot“ — Fakt-Verstoß nach P1–P10. Immer mit Prüfposten, Begründung und der Fundstelle in der Quelle, die fehlt oder verletzt wurde.
+- „gelb“ — nur Stilbruch (Konjunktiv, Passiv, Nomenkette, Floskel, GROSSBUCHSTABEN, Grammatik); Faktenseite unbedenklich. Begründung + Vorschlag.
+- „rot“ — Fakt-Verstoß nach P1–P12. Immer mit Prüfposten, Begründung und der Fundstelle in der Quelle, die fehlt oder verletzt wurde.
 
 REGELN FÜR DICH:
 - Halluziniere keine Verstöße: Ohne konkrete Quellenstelle kein Befund. Wenn du unsicher bist, ob etwas in den Quellen steht, markiere „rot“ mit Zusatz „Quelle unklar“ — niemals „ok“ raten.

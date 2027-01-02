@@ -10,7 +10,8 @@ Automatisierte Boulevard-Pipeline: links, arbeitnehmerfreundlich, ökologisch, a
 4. **KI0 — Kuratorin** (kleines LLM): wählt 1–3 Themen, bildet Quellen-Cluster.
 5. **KI1 — Schreiberin** (großes LLM): schreibt aus den Quellen, Maximum 250 Wörter, Sprachgesetz im Prompt.
 6. **Regex-Gate** (Python): Stil- und Formfehler maschinell erkannt — Konjunktive, Passiv, Floskeln, Ansprache, GROSSBUCHSTABEN. Fehlertexte gehen als billige Korrekturrunde zurück zu KI1. Läuft nach **jeder** Textänderung (Entwurf, Gelb-Korrektur, KI3-Ersatzformulierung).
-7. **KI2 — Prüferin** (andere Modellfamilie als KI1, Schreib-Modell als Backup): Satz-für-Satz-Fakt-Prüfung (P1–P10), Ampel-JSON.
+   - **Sprachkorrektur** (`prompts/ki1_sprache.txt`, Prüf-Modell): ein eigener Durchgang vor KI2, der nur unvollständige, grammatisch falsche und sinnverdrehte Sätze sucht („Beschäftigte zahlen mehr Lohn“). Änderungen laufen danach durch alle Prüfungen. Mit echten Fehlern testen: Actions → „Sprachkorrektur testen“ (Fälle in `tests/daten/sprachfaelle.json`).
+7. **KI2 — Prüferin** (andere Modellfamilie als KI1, Schreib-Modell als Backup): Satz-für-Satz-Fakt-Prüfung (P1–P12), Ampel-JSON.
 8. **Maschinelle Sonderprüfungen** (Python, ohne KI): Zahlen-Diff gegen Quelle — exakt nach Wert, Ziffern und Zahlwörter inkl. Größenordnung („zwei“ = 2, „2,5 Mio.“ = 2.500.000), Entity-Check, N-Gramm-Plagiatscheck — der harte Boden unter allen LLMs. Abgesichert durch Tests (`tests/`), die vor jedem Lauf laufen.
 9. **Ampel-Router**: Rot → eine Korrekturrunde: KI1 streicht die beanstandeten Sätze oder schreibt sie enger an der Quelle (auch den Titel), danach volle KI2-Prüfung. Wieder Rot → rejected/ (mit Befund, fürs Statistiksystem). Gelb → max. 2 Korrekturrunden, dann Rot. Grün → weiter.
 10. **KI3 — Rechtsabnahme** (Prüf-Modell wie KI2): Persönlichkeitsrechte, üble Nachrede. Freigabe → published/.
@@ -30,7 +31,7 @@ Automatisierte Boulevard-Pipeline: links, arbeitnehmerfreundlich, ökologisch, a
 - KI2: Grün nur, wenn das Protokoll vollständig ist (jeder Satz geprüft, nur bekannte Befunde) und die nachgerechnete Ampel ebenfalls grün ergibt. Alles Unklare = rot. Die Rot-Korrektur (`KNALL_MAX_ROT_RUNDEN`, Default 1, 0 = aus) gibt es nur bei sauberem Protokoll mit konkret benannten roten Sätzen; bei Systemfehler oder unvollständigem Protokoll wird sofort abgelehnt.
 - Sonderprüfungen (Zahlen, Namen/Kürzel, 20-Wort-Plagiat, Injection) laufen immer, auch nach Grün.
 - KI3: Veröffentlicht wird nur eine eindeutige, vollständige „freigabe“ (R1–R6). „stopp“ oder Unklares → rejected, endgültig. „nachbesserung“ → alle Ersatzformulierungen müssen wörtlich greifen, danach genau EINE Nachprüfung (KI2 + Sonderprüfung + KI3); jedes Nichtbestehen → rejected, keine weitere Schleife.
-- Eigener LLM-Tageszähler: Jede Anfrage zählt (429 separat). Ab `KNALL_TAGESLIMIT_ANFRAGEN` (Default 50) wird nicht mehr angefragt; neue Artikel starten nur, wenn noch mind. 8 Anfragen übrig sind. Die Tageswerte stehen dauerhaft in `stats.json`, `_kontingent` zeigt die letzten 28 Tage (Schnitt, Maximum, Tage am Limit, 429-Anteil).
+- Eigener LLM-Tageszähler: Jede Anfrage zählt (429 separat). Ab `KNALL_TAGESLIMIT_ANFRAGEN` (Default 50) wird nicht mehr angefragt; neue Artikel starten nur, wenn noch mind. 9 Anfragen übrig sind. Die Tageswerte stehen dauerhaft in `stats.json`, `_kontingent` zeigt die letzten 28 Tage (Schnitt, Maximum, Tage am Limit, 429-Anteil).
 - Fortsetzung bei Abbruch: Teaser, Volltexte und Entwürfe liegen **verschlüsselt** im Actions-Cache (Schlüssel abgeleitet aus `OPENROUTER_API_KEY`, den Fork-PRs nie bekommen). Ein erneuter Lauf überspringt Erledigtes und wiederholt nur technische Fehler; inhaltliche Ablehnungen sind endgültig.
 - Ein Datum pro Lauf (`KNALL_DAY`), auch über Mitternacht.
 - Offene Entwürfe von gestern werden in jeder Stufe vor den heutigen fertig gemacht und mit heutigem Datum veröffentlicht (`entstanden:` im Frontmatter). Was älter als gestern und noch offen ist, wird als „abgelaufen“ vermerkt und aufgeräumt.
@@ -46,7 +47,7 @@ Automatisierte Boulevard-Pipeline: links, arbeitnehmerfreundlich, ökologisch, a
 ├── prompts/               ki0.txt, ki1.txt, ki2.txt, ki3.txt
 ├── scripts/               collect.py, score.py, ki_client.py, regex_gate.py,
 │                          special_checks.py, router.py, stats.py, publish.py, fulltext.py,
-│                          bluesky.py, bluesky_header.py
+│                          bluesky.py, bluesky_header.py, bsky_videos.py
 ├── assets/                bluesky-header.png (Profilbanner, von Hand hochladen)
 ├── config/feeds.yml       Alle Feed-URLs, Bewertungen, Ressort-Zuordnung
 ├── sources/               Teaser + Volltexte des Tages (nur verschlüsselt im Actions-Cache, nicht committet)
@@ -93,7 +94,9 @@ Einmalig in den Repo-Einstellungen: **Settings → Pages → Source: „GitHub A
 
 ### Video
 
-Nur für Bluesky: Der beste neue Artikel des Tages (höchster `score`) bekommt statt der Linkkarte ein Hochkant-Video (1080×1920, 9:16) und den Link im Text. `scripts/video.py` baut es im Bluesky-Schritt in einem temporären Ordner, bei GitHub wird nichts gespeichert: Überschrift und danach ein Satz pro Folie, vorgelesen vom ganzen Text (Piper, Stimme `thorsten-medium`, bei jedem Lauf frisch geladen), das gesprochene Wort markiert (Zeit je Wort aus der Zahl seiner Laute geschätzt), unten dezent „KI-generiert · Quelle: …“, am Ende eine Outro-Folie mit Link und Quellen. Scheitert das Video, gibt es die Linkkarte. Von Hand: `pip install piper-tts==1.9.2`, FFmpeg installieren, dann `python scripts/video.py [--slug SLUG]` → `_video/`.
+Der beste neue Artikel des Tages (höchster `score`) bekommt statt der Linkkarte ein Hochkant-Video (1080×1920, 9:16) und den Link im Text. `scripts/video.py` baut es im Bluesky-Schritt in einem temporären Ordner, bei GitHub wird nichts gespeichert: Überschrift und danach ein Satz pro Folie, vorgelesen vom ganzen Text (Piper, Stimme `thorsten-medium`, bei jedem Lauf frisch geladen), das gesprochene Wort markiert (Zeit je Wort aus der Zahl seiner Laute geschätzt), unten dezent „KI-generiert · Quelle: …“, am Ende eine Outro-Folie mit Link und Quellen. Scheitert das Video, gibt es die Linkkarte. Von Hand: `pip install piper-tts==1.9.2`, FFmpeg installieren, dann `python scripts/video.py [--slug SLUG]` → `_video/`.
+
+**Auf der Seite** (`scripts/bsky_videos.py`, `site/player/`): Der Build liest die öffentlichen Video-Posts des Kontos und zeigt das Video auf der Artikelseite, die neuesten 10 auch auf der Startseite. Vor dem Klick kommt alles von Knall selbst (Infokarte als Vorschaubild); erst der Klick lädt das Video von Bluesky. Lädt es nicht (Fehler oder 10 Sekunden ohne Bild), steht dort eine Meldung mit „Nochmal versuchen“. Ein neues Video erscheint beim nächsten Lauf, ein gelöschter Post verschwindet dann. Ist Bluesky beim Build nicht erreichbar, gilt `site/videos.json`. Einzelnen Post ausblenden: `video_ausblenden: "<letzter Teil der Post-Adresse>"` im Frontmatter des Artikels. Lokal mit Videos bauen: `KNALL_URL=https://knall.ai.joram.eu/ python scripts/build_site.py`. Der Player ist hls.js 1.7.5 (Apache-2.0, „light“, aus dem npm-Paket).
 
 Abhängigkeiten sind in `requirements.txt` fest gepinnt, Actions auf Commit-SHAs.
 

@@ -1,5 +1,5 @@
 """
-router.py — Orchestrator: KI1 schreiben → Regex-Gate → KI2 prüfen →
+router.py — Orchestrator: KI1 schreiben → Regex-Gate → Sprachkorrektur → KI2 prüfen →
 Sonderprüfungen → Ampel-Route → KI3 legal.
 
 Kernregeln (keine menschliche Freigabe → fail-closed):
@@ -12,6 +12,9 @@ Kernregeln (keine menschliche Freigabe → fail-closed):
   ersetzt oder gestrichen, alles andere bleibt technisch unverändert.
   Danach wieder volle KI2-Prüfung und Sonderprüfungen.
 - Sonderprüfungen laufen IMMER, auch nach grün.
+- Sprachkorrektur (prompts/ki1_sprache.txt): läuft einmal je Artikel VOR KI2
+  und sucht nur kaputte oder sinnverdrehte Sätze. Was sie ändert, läuft
+  danach durch alle Prüfungen; selbst freigeben kann sie nichts.
 - Regex-Gate läuft nach JEDER Textänderung (KI1-Entwurf, Gelb-Korrektur,
   KI3-Ersatzformulierung) — nicht nur nach dem ersten Entwurf.
 - Quellen sind ausschließlich Originalartikel (Volltext + Original-URL aus
@@ -494,6 +497,35 @@ def rot_korrektur(text, stellen, quellen):
     return neu, "gesamt"
 
 
+def sprachbefunde_anwenden(text, befunde):
+    """Ersetzt gemeldete Sätze im Artikel. Nicht Auffindbares, leerer oder
+    mehrzeiliger Ersatz und die Knaller-Zeile werden übergangen.
+    Rückgabe (text, angewendete Befunde)."""
+    angewendet = []
+    for b in befunde if isinstance(befunde, list) else []:
+        if not isinstance(b, dict):
+            continue
+        satz, neu = str(b.get("satz") or "").strip(), str(b.get("neu") or "").strip()
+        if not satz or not neu or satz == neu or "\n" in satz + neu \
+                or ist_knaller_stelle({"text": satz}, text) or KNALLER_ZEILE_RX.match(neu):
+            continue
+        ergebnis = _ersetze_tolerant(text, satz, neu)
+        if ergebnis is not None and ergebnis != text:
+            text = ergebnis
+            angewendet.append(b)
+    return text, angewendet
+
+
+def sprachkorrektur(text, quellen):
+    """Eigener Durchgang nur für Sinn und Grammatik. Rückgabe (text, befunde, angewendet)."""
+    from ki_client import llm_json
+    tpl = (ROOT / "prompts" / "ki1_sprache.txt").read_text(encoding="utf-8")
+    antwort = llm_json(fill(tpl, ARTIKEL=text, QUELLEN=quellen), model="CHECK", temperature=0.0)
+    befunde = antwort.get("befunde") if isinstance(antwort, dict) else None
+    neu, angewendet = sprachbefunde_anwenden(text, befunde)
+    return neu, befunde or [], angewendet
+
+
 def ki2_check(text, quellen):
     """Eine KI2-Prüfung + strenge Validierung. Rückgabe (ampel, protokoll, gründe)."""
     from ki_client import llm_json
@@ -551,6 +583,16 @@ def evaluate_stage():
             draft.pop("ki2_validierung", None)
             draft.pop("gelb_protokoll", None)
             draft.pop("rot_korrekturen", None)
+
+            if not draft.get("sprache_geprueft"):
+                neu, befunde, angewendet = sprachkorrektur(draft["text"], quellen)
+                print(f"  {name}: Sprachkorrektur — {len(befunde)} gemeldet, {len(angewendet)} ersetzt")
+                if angewendet:
+                    neu, _, _ = regex_runden(neu, ki1_base, quellen, draft, "regex-nach-sprache")
+                verlauf(draft, "sprachkorrektur", befunde=befunde, text=neu)
+                draft["text"] = neu
+                draft["sprache_geprueft"] = True
+                write_json(dpath, draft)  # Zwischenstand sichern
 
             rounds = 0
             rot_rounds = 0

@@ -132,3 +132,32 @@ footer a { color: var(--gelb); }
 .mastodon .teilen:hover { background: var(--gelb); color: var(--schwarz); }
 .mastodon .bluesky { font: 800 0.8rem var(--fliess); text-transform: uppercase; letter-spacing: 0.05em; color: #fff; background: #1185fe; padding: 0.4rem 0.75rem; text-decoration: none; }
 .mastodon .bluesky:hover { background: var(--gelb); color: var(--schwarz); }
+
+/* Videos: Vorschaubild von Knall, das Video lädt erst nach dem Klick von Bluesky */
+.video { display: flex; flex-direction: column; gap: 0.5rem; }
+.video-rahmen { position: relative; aspect-ratio: 9 / 16; background: var(--lila-dunkel); color: #fff; display: flex; flex-direction: column; overflow: hidden; }
+.video-rahmen > img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; flex: none; }
+.video-start { flex: 1; min-height: 0; padding: 0.8rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; text-align: center; }
+.video-start[hidden] { display: none; }
+.video-play { font: 800 0.95rem var(--fliess); text-transform: uppercase; letter-spacing: 0.05em; background: var(--gelb); color: var(--schwarz); border: 0; padding: 0.7rem 1rem; cursor: pointer; }
+.video-play:hover { background: #fff; }
+.video-play:disabled { opacity: 0.6; cursor: default; }
+.video-hinweis, .video-status { margin: 0; font-size: 0.85rem; line-height: 1.35; }
+.video-status:empty, .laedt .video-hinweis, .fehler .video-hinweis { display: none; }
+.video video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; visibility: hidden; }
+.laeuft video { visibility: visible; }
+.laeuft .video-start { visibility: hidden; }
+.video-link { font-size: 0.88rem; font-weight: 700; }
+.seite .video { max-width: 20rem; margin-top: 1.2rem; margin-bottom: 1rem; }
+
+/* Startseite: Videos zum Wischen */
+.videos { margin-bottom: 1.4rem; }
+.videos[hidden] { display: none; }
+.videos-kopf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.videos-knoepfe[hidden] { display: none; }
+.videos-knoepfe button { font: 800 1.2rem var(--fliess); background: var(--schwarz); color: #fff; border: 0; width: 2.75rem; height: 2.75rem; cursor: pointer; }
+.videos-knoepfe button:hover { background: var(--lila); }
+.videos-band { list-style: none; margin: 0; padding: 0 0 0.6rem; display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x proximity; }
+.videos-band li { flex: 0 0 min(16rem, 78vw); scroll-snap-align: start; display: flex; flex-direction: column; gap: 0.5rem; }
+.videos-titel { font: 400 1.15rem/1.15 var(--schlagzeile); color: inherit; text-decoration: none; overflow-wrap: break-word; hyphens: auto; }
+.videos-titel:hover { text-decoration: underline; text-decoration-color: var(--lila); }
