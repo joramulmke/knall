@@ -91,8 +91,8 @@ _JSON_MODUS = False              # von llm_json gesetzt → Groq liefert garanti
 # Fallback-Kette bei persistentem 429, leeren Antworten oder fehlendem Modell.
 DEFAULT_FALLBACK_CHAIN = [
     "nvidia/nemotron-3.5-lightning:free",
-    "baidu/ernie-5.5-flash-preview:free",
-    "inclusionai/ling-3.2-flash:free",
+    "z-ai/glm-5.3:free",
+    "prime-intellect/intellect-4:free",
 ]
 
 BACKOFF = [20, 60, 120]          # Netzwerk-/Serverfehler: Wartezeit nach Versuch 1, 2, 3
