@@ -53,6 +53,7 @@ import json
 import sys
 import time
 import pathlib
+import contextlib
 import urllib.request
 import urllib.error
 
@@ -116,6 +117,10 @@ TAGESLIMIT = int(os.environ.get("KNALL_TAGESLIMIT_ANFRAGEN") or 50)
 
 class EmptyResponse(Exception):
     """Modell antwortete mit leerem content (z. B. nur Reasoning)."""
+
+
+class KeinJson(RuntimeError):
+    """Modell lieferte auch nach Wiederholung kein JSON-Objekt."""
 
 
 class QuotaExhausted(RuntimeError):
@@ -214,6 +219,20 @@ def resolve_model(model):
 
 _AVAILABLE = None
 _FREE_MODELLE = []               # Einträge der OpenRouter-Liste zu den :free-Modellen
+_NUR_MODELL = None               # vom Deutsch-Test gesetzt: nur dieses Modell, keine Kette
+_ERSATZ = set()                  # automatisch gewählte Modelle → vor Benutzung Deutsch-Test
+
+
+@contextlib.contextmanager
+def nur_modell(model):
+    """Alle KI-Aufrufe im Block gehen nur an dieses Modell (ohne Fallback)."""
+    global _NUR_MODELL, _JSON_MODUS
+    alt = _NUR_MODELL, _JSON_MODUS
+    _NUR_MODELL = require_free(model)
+    try:
+        yield
+    finally:
+        _NUR_MODELL, _JSON_MODUS = alt
 
 
 def available_free_models():
@@ -252,17 +271,39 @@ def _ersatz_geeignet(m):
 
 def ersatz_modelle(anzahl, kette):
     """Bis zu `anzahl` gelistete :free-Modelle, die nicht in der Kette stehen.
-    Anbieter, die noch nicht vertreten sind, zuerst; sonst das neueste Modell."""
-    kandidaten = sorted((m for m in _FREE_MODELLE if m["id"] not in kette and _ersatz_geeignet(m)),
-                        key=lambda m: (-(m.get("created") or 0), m["id"]))
+    Im Deutsch-Test durchgefallene fehlen, bestandene kommen zuerst. Danach:
+    noch nicht vertretene Anbieter zuerst, sonst das neueste Modell."""
+    from modelltest import ergebnis
+    kandidaten = []
+    for m in _FREE_MODELLE:
+        if m["id"] not in kette and _ersatz_geeignet(m):
+            test = ergebnis(m["id"])
+            if test is not False:
+                kandidaten.append((not test, -(m.get("created") or 0), m["id"]))
+    kandidaten.sort()
     anbieter = {m.split("/")[0] for m in kette if not ist_groq(m)}
     gewaehlt = []
     while kandidaten and len(gewaehlt) < anzahl:
-        m = next((k for k in kandidaten if k["id"].split("/")[0] not in anbieter), kandidaten[0])
-        kandidaten.remove(m)
-        anbieter.add(m["id"].split("/")[0])
-        gewaehlt.append(m["id"])
+        gruppe = [k for k in kandidaten if k[0] == kandidaten[0][0]]
+        k = next((k for k in gruppe if k[2].split("/")[0] not in anbieter), gruppe[0])
+        kandidaten.remove(k)
+        anbieter.add(k[2].split("/")[0])
+        gewaehlt.append(k[2])
+    _ERSATZ.update(gewaehlt)
     return gewaehlt
+
+
+def ersatz_pruefen(model, kette):
+    """Ersatzmodell nur nach bestandenem Deutsch-Test benutzen. Fällt es durch,
+    wird der nächste Kandidat an die Kette gehängt."""
+    from modelltest import zugelassen, test_moeglich
+    if zugelassen(model):
+        return True
+    if test_moeglich():
+        for neu in ersatz_modelle(1, kette):
+            print(f"  naechster Ersatzkandidat: {neu}")
+            kette.append(neu)
+    return False
 
 
 _GROQ_AVAILABLE = None
@@ -496,12 +537,18 @@ def llm_call(prompt, model=None, max_tokens=DEFAULT_MAX_TOKENS, temperature=0.3)
         primary, backup = groq[0], groq[1:] + [primary]
     else:
         backup = []
-    chain = model_chain(primary, backup)
+    if _NUR_MODELL:
+        primary, chain = _NUR_MODELL, [_NUR_MODELL]
+    else:
+        chain = model_chain(primary, backup)
     last_error = None
     waited = 0
     openrouter_aus = None        # OpenRouter-Tageslimit erreicht → nur noch Groq
     for chain_model in chain:
         if openrouter_aus and not ist_groq(chain_model):
+            continue
+        if not _NUR_MODELL and chain_model in _ERSATZ and not ersatz_pruefen(chain_model, chain):
+            last_error = last_error or RuntimeError(f"Ersatzmodell {chain_model!r} nicht zugelassen")
             continue
         attempt = 0
         while True:
@@ -615,7 +662,7 @@ def llm_json(prompt, model=None, max_tokens=DEFAULT_MAX_TOKENS, temperature=0.0)
             except json.JSONDecodeError:
                 pass
         current = prompt + "\n\n(Antworte NUR mit einem validen JSON-Objekt, ohne Text davor oder danach.)"
-    raise RuntimeError("LLM hat 3x kein valides JSON geliefert")
+    raise KeinJson("LLM hat 3x kein valides JSON geliefert")
 
 
 # ---------- Maschinelle Cluster-Prüfung (nach KI0) ----------

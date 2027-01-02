@@ -22,7 +22,7 @@ Automatisierte Boulevard-Pipeline: links, arbeitnehmerfreundlich, ökologisch, a
 
 ## Sicherheitsmodell (keine menschliche Freigabe → fail-closed)
 
-- Nur `:free`-Modelle bei OpenRouter; andere Modell-IDs werden verweigert. Die Fallback-Kette wird zur Laufzeit gegen die OpenRouter-Modellliste abgeglichen. Für nicht mehr gelistete Modelle rücken automatisch passende `:free`-Modelle ans Ende der Kette nach (Text, JSON-Ausgabe, mind. 128.000 Token Kontext, keine Mini-/Spezialmodelle; neue Anbieter zuerst). Das gilt nur für den laufenden Aufruf und steht im Log („Ersatz fuer …“); die feste Liste in `scripts/ki_client.py` bleibt unverändert. Tageslimit (429 „per-day“) bricht sofort ab.
+- Nur `:free`-Modelle bei OpenRouter; andere Modell-IDs werden verweigert. Die Fallback-Kette wird zur Laufzeit gegen die OpenRouter-Modellliste abgeglichen. Für nicht mehr gelistete Modelle rücken automatisch passende `:free`-Modelle ans Ende der Kette nach (Text, JSON-Ausgabe, mind. 128.000 Token Kontext, keine Mini-/Spezialmodelle; neue Anbieter zuerst). Das gilt nur für den laufenden Aufruf und steht im Log („Ersatz fuer …“); die feste Liste in `scripts/ki_client.py` bleibt unverändert. Vor dem ersten Einsatz muss ein Ersatzmodell den Deutsch-Test bestehen (`scripts/modelltest.py`, etwa 3 Anfragen, höchstens 2 Modelle pro Tag). Das Ergebnis steht in `modelltests.json`: bestanden gilt 90 Tage, durchgefallen 30 Tage, bei geänderten Testfällen wird neu getestet. Einzelne Modelle lassen sich von Hand prüfen: Actions → „Sprachkorrektur testen“ → Feld „modell“. Tageslimit (429 „per-day“) bricht sofort ab.
 - Bundesgerichte (BVerfG, BGH, BVerwG, BFH, BAG, BSG, BPatG) über rechtsprechung-im-internet.de. Für sie zählt das Feed-Datum (`datum: feed` in `config/feeds.yml`), nicht das ältere Entscheidungsdatum auf der Seite.
 - Nur aktuelle Meldungen: Älter als `KNALL_MAX_ALTER_TAGE` (Default 3) → kein Volltext-Abruf, keine Story. Maßgeblich ist das Datum im Originalartikel, sonst das Feed-Datum; ohne Datum wird nicht aussortiert.
 - Groq-Minutenlimit (Tokens pro Minute): Die von Groq genannte Wartezeit wird bis zu 3-mal abgewartet, dann folgt das nächste Modell.
@@ -57,6 +57,7 @@ Automatisierte Boulevard-Pipeline: links, arbeitnehmerfreundlich, ökologisch, a
 ├── published/             Freigegebene Artikel (Markdown + Metadaten)
 ├── rejected/              Ablehnungs-Befunde OHNE Artikeltext (Gründe, Ampeln, Prüfposten)
 ├── site/                  GitHub-Pages-Skeleton (index.html = Vorlage, style.css)
+├── modelltests.json       Ergebnisse der Deutsch-Tests für Ersatzmodelle
 └── stats.json             Ampel-Statistik (Rot-Gründe, Trends)
 ```
 
