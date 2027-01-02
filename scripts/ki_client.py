@@ -53,6 +53,7 @@ import json
 import sys
 import time
 import pathlib
+import contextlib
 import urllib.request
 import urllib.error
 
@@ -91,9 +92,17 @@ _JSON_MODUS = False              # von llm_json gesetzt → Groq liefert garanti
 # Fallback-Kette bei persistentem 429, leeren Antworten oder fehlendem Modell.
 DEFAULT_FALLBACK_CHAIN = [
     "nvidia/nemotron-3.5-lightning:free",
-    "baidu/ernie-5.5-flash-preview:free",
-    "inclusionai/ling-3.2-flash:free",
+    "z-ai/glm-5.3:free",
+    "prime-intellect/intellect-4:free",
 ]
+
+# Automatische Reserve: Sind eingetragene Modelle bei OpenRouter nicht mehr
+# gelistet, rücken passende :free-Modelle ans Ende der Kette nach.
+ERSATZ_MIN_KONTEXT = 128_000
+ERSATZ_MIN_MRD = 20              # Modelle mit kleinerer Größenangabe ("1.7b") sind zu ungenau
+ERSATZ_SPERRWOERTER = {"mini", "nano", "tiny", "small", "lite", "guard", "safeguard", "safety",
+                       "embed", "embedding", "rerank", "code", "coder", "tool", "toolcall",
+                       "math", "ocr", "vl", "vision", "audio", "omni", "translate", "preview"}
 
 BACKOFF = [20, 60, 120]          # Netzwerk-/Serverfehler: Wartezeit nach Versuch 1, 2, 3
 BACKOFF_429 = [15]               # 429: ein kurzer Wiederholversuch, dann nächstes Modell
@@ -108,6 +117,10 @@ TAGESLIMIT = int(os.environ.get("KNALL_TAGESLIMIT_ANFRAGEN") or 50)
 
 class EmptyResponse(Exception):
     """Modell antwortete mit leerem content (z. B. nur Reasoning)."""
+
+
+class KeinJson(RuntimeError):
+    """Modell lieferte auch nach Wiederholung kein JSON-Objekt."""
 
 
 class QuotaExhausted(RuntimeError):
@@ -205,21 +218,92 @@ def resolve_model(model):
 
 
 _AVAILABLE = None
+_FREE_MODELLE = []               # Einträge der OpenRouter-Liste zu den :free-Modellen
+_NUR_MODELL = None               # vom Deutsch-Test gesetzt: nur dieses Modell, keine Kette
+_ERSATZ = set()                  # automatisch gewählte Modelle → vor Benutzung Deutsch-Test
+
+
+@contextlib.contextmanager
+def nur_modell(model):
+    """Alle KI-Aufrufe im Block gehen nur an dieses Modell (ohne Fallback)."""
+    global _NUR_MODELL, _JSON_MODUS
+    alt = _NUR_MODELL, _JSON_MODUS
+    _NUR_MODELL = require_free(model)
+    try:
+        yield
+    finally:
+        _NUR_MODELL, _JSON_MODUS = alt
 
 
 def available_free_models():
     """Set der aktuell bei OpenRouter gelisteten :free-Modelle (oder None)."""
-    global _AVAILABLE
+    global _AVAILABLE, _FREE_MODELLE
     if _AVAILABLE is not None:
         return _AVAILABLE or None
     try:
         with urllib.request.urlopen("https://openrouter.ai/api/v1/models", timeout=30) as resp:
             data = json.loads(resp.read())
-        _AVAILABLE = {m["id"] for m in data.get("data", []) if str(m.get("id", "")).endswith(":free")}
+        _FREE_MODELLE = [m for m in data.get("data", []) if str(m.get("id", "")).endswith(":free")]
+        _AVAILABLE = {m["id"] for m in _FREE_MODELLE}
     except Exception as exc:  # Liste nicht verfügbar → konfigurierte Kette ungeprüft nutzen
         print(f"  Modell-Liste nicht abrufbar ({exc}) — nutze Kette ungeprüft")
         _AVAILABLE = set()
     return _AVAILABLE or None
+
+
+def _ersatz_geeignet(m):
+    """Nur große Allzweck-Textmodelle mit JSON-Ausgabe; mit Ablaufdatum nur bis zum Tag davor."""
+    mid = str(m.get("id", ""))
+    if mid.startswith(("~", "openrouter/")):      # Aliasse/Router: wechselndes Modell dahinter
+        return False
+    name = mid.split("/")[-1].removesuffix(":free").lower()
+    if ERSATZ_SPERRWOERTER & set(re.split(r"[-_.]", name)):
+        return False
+    groesse = re.search(r"(?:^|[-_])(\d+(?:\.\d+)?)b(?=[-_]|$)", name)
+    if groesse and float(groesse.group(1)) < ERSATZ_MIN_MRD:
+        return False
+    ablauf = str(m.get("expiration_date") or "")[:10]
+    return ((m.get("architecture") or {}).get("output_modalities") == ["text"]
+            and "response_format" in (m.get("supported_parameters") or [])
+            and (m.get("context_length") or 0) >= ERSATZ_MIN_KONTEXT
+            and (not ablauf or ablauf > time.strftime("%Y-%m-%d", time.gmtime())))
+
+
+def ersatz_modelle(anzahl, kette):
+    """Bis zu `anzahl` gelistete :free-Modelle, die nicht in der Kette stehen.
+    Im Deutsch-Test durchgefallene fehlen, bestandene kommen zuerst. Danach:
+    noch nicht vertretene Anbieter zuerst, sonst das neueste Modell."""
+    from modelltest import ergebnis
+    kandidaten = []
+    for m in _FREE_MODELLE:
+        if m["id"] not in kette and _ersatz_geeignet(m):
+            test = ergebnis(m["id"])
+            if test is not False:
+                kandidaten.append((not test, -(m.get("created") or 0), m["id"]))
+    kandidaten.sort()
+    anbieter = {m.split("/")[0] for m in kette if not ist_groq(m)}
+    gewaehlt = []
+    while kandidaten and len(gewaehlt) < anzahl:
+        gruppe = [k for k in kandidaten if k[0] == kandidaten[0][0]]
+        k = next((k for k in gruppe if k[2].split("/")[0] not in anbieter), gruppe[0])
+        kandidaten.remove(k)
+        anbieter.add(k[2].split("/")[0])
+        gewaehlt.append(k[2])
+    _ERSATZ.update(gewaehlt)
+    return gewaehlt
+
+
+def ersatz_pruefen(model, kette):
+    """Ersatzmodell nur nach bestandenem Deutsch-Test benutzen. Fällt es durch,
+    wird der nächste Kandidat an die Kette gehängt."""
+    from modelltest import zugelassen, test_moeglich
+    if zugelassen(model):
+        return True
+    if test_moeglich():
+        for neu in ersatz_modelle(1, kette):
+            print(f"  naechster Ersatzkandidat: {neu}")
+            kette.append(neu)
+    return False
 
 
 _GROQ_AVAILABLE = None
@@ -286,6 +370,10 @@ def model_chain(primary, backup=None):
         for m in missing:
             print(f"  Modell {m} ist bei OpenRouter nicht (mehr) gelistet — uebersprungen")
         chain = [m for m in chain if ist_groq(m) or m in avail]
+        ersatz = ersatz_modelle(len(missing), chain)
+        for alt, neu in zip(missing, ersatz):
+            print(f"  Ersatz fuer {alt}: {neu} (automatisch gewaehlt)")
+        chain += ersatz
     if not chain:
         raise RuntimeError("Keine gueltigen :free-Modelle in der Kette")
     hinten = [m for m in chain if gesperrt(m)]
@@ -449,12 +537,18 @@ def llm_call(prompt, model=None, max_tokens=DEFAULT_MAX_TOKENS, temperature=0.3)
         primary, backup = groq[0], groq[1:] + [primary]
     else:
         backup = []
-    chain = model_chain(primary, backup)
+    if _NUR_MODELL:
+        primary, chain = _NUR_MODELL, [_NUR_MODELL]
+    else:
+        chain = model_chain(primary, backup)
     last_error = None
     waited = 0
     openrouter_aus = None        # OpenRouter-Tageslimit erreicht → nur noch Groq
     for chain_model in chain:
         if openrouter_aus and not ist_groq(chain_model):
+            continue
+        if not _NUR_MODELL and chain_model in _ERSATZ and not ersatz_pruefen(chain_model, chain):
+            last_error = last_error or RuntimeError(f"Ersatzmodell {chain_model!r} nicht zugelassen")
             continue
         attempt = 0
         while True:
@@ -568,7 +662,7 @@ def llm_json(prompt, model=None, max_tokens=DEFAULT_MAX_TOKENS, temperature=0.0)
             except json.JSONDecodeError:
                 pass
         current = prompt + "\n\n(Antworte NUR mit einem validen JSON-Objekt, ohne Text davor oder danach.)"
-    raise RuntimeError("LLM hat 3x kein valides JSON geliefert")
+    raise KeinJson("LLM hat 3x kein valides JSON geliefert")
 
 
 # ---------- Maschinelle Cluster-Prüfung (nach KI0) ----------

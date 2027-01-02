@@ -1,5 +1,6 @@
 """Maschinelle Prüfungen — laufen vor jedem Pipeline-Lauf (fail-closed:
 schlägt ein Test fehl, wird an diesem Tag nichts geschrieben)."""
+import json
 import pathlib
 import sys
 
@@ -101,7 +102,10 @@ def _ki_setup(monkeypatch, tmp_path):
     import io
     import urllib.error
     import ki_client
+    import modelltest
     monkeypatch.setattr(ki_client, "_zaehler_pfad", lambda: tmp_path / "anfragen.json")
+    monkeypatch.setattr(modelltest, "ERGEBNISSE", tmp_path / "modelltests.json")
+    monkeypatch.setattr(ki_client, "_ERSATZ", set())
     monkeypatch.setattr(ki_client, "available_free_models", lambda: None)
     monkeypatch.setattr(ki_client.time, "sleep", lambda s: schlaf.append(s))
     monkeypatch.setenv("OPENROUTER_API_KEY", "x")
@@ -111,6 +115,119 @@ def _ki_setup(monkeypatch, tmp_path):
     def err429(model):
         return urllib.error.HTTPError("u", 429, "rate", {}, io.BytesIO(b"rate-limited upstream"))
     return ki_client, schlaf, err429
+
+
+def _free(mid, created=1, kontext=200_000, params=("response_format",), **extra):
+    return {"id": mid, "created": created, "context_length": kontext, "supported_parameters": list(params),
+            "architecture": {"output_modalities": ["text"]}, **extra}
+
+
+def _liste(monkeypatch, ki, modelle):
+    monkeypatch.setattr(ki, "_FREE_MODELLE", modelle)
+    monkeypatch.setattr(ki, "available_free_models", lambda: {m["id"] for m in modelle} or None)
+
+
+def test_fehlendes_modell_wird_ersetzt(monkeypatch, tmp_path, capsys):
+    ki, _, _ = _ki_setup(monkeypatch, tmp_path)
+    _liste(monkeypatch, ki, [_free("a/eins:free"), _free("b/zwei:free"), _free("a/neuer:free", 9),
+                             _free("d/alt:free", 2), _free("e/neu:free", 3)])
+    # c/drei fehlt → genau ein Ersatz am Ende, neuer Anbieter vor neuerem Modell von a
+    assert ki.model_chain("a/eins:free") == ["a/eins:free", "b/zwei:free", "e/neu:free"]
+    assert "Ersatz fuer c/drei:free: e/neu:free" in capsys.readouterr().out
+
+
+def test_kein_ersatz_wenn_alles_gelistet_oder_liste_fehlt(monkeypatch, tmp_path):
+    ki, _, _ = _ki_setup(monkeypatch, tmp_path)
+    fest = ["a/eins:free", "b/zwei:free", "c/drei:free"]
+    assert ki.model_chain("a/eins:free") == fest          # Liste nicht abrufbar
+    _liste(monkeypatch, ki, [_free(m) for m in fest] + [_free("e/neu:free", 9)])
+    assert ki.model_chain("a/eins:free") == fest
+
+
+def test_ungeeignete_modelle_sind_kein_ersatz(monkeypatch, tmp_path):
+    ki, _, _ = _ki_setup(monkeypatch, tmp_path)
+    _liste(monkeypatch, ki, [
+        _free("a/eins:free"), _free("d/lfm-3-1.7b:free"), _free("d/gross-mini:free"), _free("d/toolcall:free"),
+        _free("~d/latest:free"), _free("openrouter/free:free"), _free("d/kurz:free", kontext=32_000),
+        _free("d/ohne-json:free", params=()), _free("d/endet:free", expiration_date="2020-01-01"),
+        _free("d/bild:free", architecture={"output_modalities": ["text", "image"]}),
+        {"id": "d/leer:free"}])
+    assert ki.model_chain("a/eins:free") == ["a/eins:free"]
+    assert ki._ersatz_geeignet(_free("d/modell-26b-a4b-it:free"))
+    assert ki._ersatz_geeignet(_free("d/endet-spaeter:free", expiration_date="2999-01-01"))
+
+
+def _deutsch_setup(monkeypatch, tmp_path, antwort):
+    """Nur a/eins ist noch gelistet und liefert 429; e/neu und d/alt sind Ersatz."""
+    import modelltest
+    ki, _, err429 = _ki_setup(monkeypatch, tmp_path)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.setenv("KI_FALLBACK_MODELS", "c/drei:free")
+    monkeypatch.setenv("KNALL_DAY", "2027-01-02")
+    _liste(monkeypatch, ki, [_free("a/eins:free"), _free("d/alt:free", 2), _free("e/neu:free", 3)])
+    aufrufe = []
+
+    def post(model, prompt, *a):
+        aufrufe.append(model)
+        if model == "a/eins:free":
+            raise err429(model)
+        return antwort(model, prompt) if "<artikel>" in prompt else "ok"
+    monkeypatch.setattr(ki, "_post_once", post)
+    return ki, modelltest, aufrufe, err429
+
+
+def _gutes_deutsch(model, prompt):
+    saetze = {"Ab heute zahlen die über 10 000 Beschäftigten beim Deutschen Roten Kreuz in Sachsen 3,5 % mehr Lohn.":
+              "Ab heute bekommen die Beschäftigten mehr Lohn.",
+              "Bis heute erhalten kaum einer das Geld vollständig.": "Bis heute hat kaum einer das Geld vollständig.",
+              "Thüringer Landesverwaltungsamt erklärt, seit Sommer 2025 keine vergleichbaren Fälle mehr.":
+              "Das Amt kennt seit Sommer 2025 keine vergleichbaren Fälle."}
+    return json.dumps({"befunde": [{"satz": s, "neu": n} for s, n in saetze.items() if s in prompt]})
+
+
+def test_ersatzmodell_besteht_deutschtest_einmalig(monkeypatch, tmp_path):
+    ki, mt, aufrufe, _ = _deutsch_setup(monkeypatch, tmp_path, _gutes_deutsch)
+    assert ki.llm_call("p", model="a/eins:free") == "ok"
+    assert aufrufe.count("e/neu:free") == 4 and mt.ergebnis("e/neu:free") is True   # 3 Testfälle + Anfrage
+    assert ki.llm_call("p", model="a/eins:free") == "ok" and aufrufe.count("e/neu:free") == 5
+    monkeypatch.setenv("KNALL_DAY", "2027-04-01")          # Tag 89
+    assert mt.ergebnis("e/neu:free") is True
+    monkeypatch.setenv("KNALL_DAY", "2027-04-02")          # Tag 90
+    assert mt.ergebnis("e/neu:free") is None
+    monkeypatch.setenv("KNALL_DAY", "2027-01-02")
+    monkeypatch.setattr(mt, "_pruefsumme", lambda: "neu")  # Testfälle geändert
+    assert mt.ergebnis("e/neu:free") is None
+
+
+def test_durchgefallenes_ersatzmodell_macht_platz(monkeypatch, tmp_path):
+    ki, mt, aufrufe, _ = _deutsch_setup(
+        monkeypatch, tmp_path, lambda m, p: '{"befunde": []}' if m == "e/neu:free" else _gutes_deutsch(m, p))
+    assert ki.llm_call("p", model="a/eins:free") == "ok" and aufrufe[-1] == "d/alt:free"
+    assert mt.ergebnis("e/neu:free") is False and mt.ergebnis("d/alt:free") is True
+    assert set(ki.model_chain("a/eins:free")) == {"a/eins:free", "d/alt:free"}   # Durchgefallenes wird nicht mehr gewählt
+    monkeypatch.setenv("KNALL_DAY", "2027-02-01")              # nach 30 Tagen neue Chance
+    assert mt.ergebnis("e/neu:free") is None
+
+
+def test_kein_json_ist_durchgefallen_technischer_fehler_nicht(monkeypatch, tmp_path):
+    ki, mt, _, err429 = _deutsch_setup(monkeypatch, tmp_path, None)
+
+    def antwort(model, prompt):
+        if model == "e/neu:free":
+            return "kein json"
+        raise err429(model)
+    monkeypatch.setattr(ki, "_post_once", lambda m, p, *a: antwort(m, p))
+    with pytest.raises(RuntimeError):
+        ki.llm_call("p", model="a/eins:free")
+    assert mt.ergebnis("e/neu:free") is False and mt.ergebnis("d/alt:free") is None
+    assert not mt.test_moeglich()                              # höchstens 2 Tests pro Tag
+    assert ki._NUR_MODELL is None
+
+
+def test_deutschtest_laesst_json_modus_unveraendert(monkeypatch, tmp_path):
+    ki, _, _, _ = _deutsch_setup(monkeypatch, tmp_path, _gutes_deutsch)
+    monkeypatch.setattr(ki, "_JSON_MODUS", True)
+    assert ki.llm_call("p", model="a/eins:free") == "ok" and ki._JSON_MODUS is True
 
 
 def test_429_wechselt_nach_einem_kurzen_versuch(monkeypatch, tmp_path):

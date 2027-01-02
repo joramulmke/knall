@@ -5,6 +5,11 @@ name: Sprachkorrektur testen
 
 on:
   workflow_dispatch:
+    inputs:
+      modell:
+        description: 'Nur dieses Modell testen, z. B. z-ai/glm-5.3:free (leer = Standardkette)'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -23,5 +28,6 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          KNALL_TESTMODELL: ${{ inputs.modell }}
           KI_MODEL_CHECK: ${{ vars.KI_MODEL_CHECK }}
         run: python scripts/sprache_testen.py
