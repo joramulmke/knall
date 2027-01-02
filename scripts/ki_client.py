@@ -233,7 +233,7 @@ def available_free_models():
 
 
 def _ersatz_geeignet(m):
-    """Nur große Allzweck-Textmodelle mit JSON-Ausgabe und ohne Ablaufdatum."""
+    """Nur große Allzweck-Textmodelle mit JSON-Ausgabe; mit Ablaufdatum nur bis zum Tag davor."""
     mid = str(m.get("id", ""))
     if mid.startswith(("~", "openrouter/")):      # Aliasse/Router: wechselndes Modell dahinter
         return False
@@ -243,10 +243,11 @@ def _ersatz_geeignet(m):
     groesse = re.search(r"(?:^|[-_])(\d+(?:\.\d+)?)b(?=[-_]|$)", name)
     if groesse and float(groesse.group(1)) < ERSATZ_MIN_MRD:
         return False
+    ablauf = str(m.get("expiration_date") or "")[:10]
     return ((m.get("architecture") or {}).get("output_modalities") == ["text"]
             and "response_format" in (m.get("supported_parameters") or [])
             and (m.get("context_length") or 0) >= ERSATZ_MIN_KONTEXT
-            and not m.get("expiration_date"))
+            and (not ablauf or ablauf > time.strftime("%Y-%m-%d", time.gmtime())))
 
 
 def ersatz_modelle(anzahl, kette):

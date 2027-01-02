@@ -145,11 +145,12 @@ def test_ungeeignete_modelle_sind_kein_ersatz(monkeypatch, tmp_path):
     _liste(monkeypatch, ki, [
         _free("a/eins:free"), _free("d/lfm-3-1.7b:free"), _free("d/gross-mini:free"), _free("d/toolcall:free"),
         _free("~d/latest:free"), _free("openrouter/free:free"), _free("d/kurz:free", kontext=32_000),
-        _free("d/ohne-json:free", params=()), _free("d/endet:free", expiration_date="2027-02-01"),
+        _free("d/ohne-json:free", params=()), _free("d/endet:free", expiration_date="2020-01-01"),
         _free("d/bild:free", architecture={"output_modalities": ["text", "image"]}),
         {"id": "d/leer:free"}])
     assert ki.model_chain("a/eins:free") == ["a/eins:free"]
     assert ki._ersatz_geeignet(_free("d/modell-26b-a4b-it:free"))
+    assert ki._ersatz_geeignet(_free("d/endet-spaeter:free", expiration_date="2999-01-01"))
 
 
 def test_429_wechselt_nach_einem_kurzen_versuch(monkeypatch, tmp_path):
