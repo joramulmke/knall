@@ -95,6 +95,14 @@ DEFAULT_FALLBACK_CHAIN = [
     "prime-intellect/intellect-4:free",
 ]
 
+# Automatische Reserve: Sind eingetragene Modelle bei OpenRouter nicht mehr
+# gelistet, rücken passende :free-Modelle ans Ende der Kette nach.
+ERSATZ_MIN_KONTEXT = 128_000
+ERSATZ_MIN_MRD = 20              # Modelle mit kleinerer Größenangabe ("1.7b") sind zu ungenau
+ERSATZ_SPERRWOERTER = {"mini", "nano", "tiny", "small", "lite", "guard", "safeguard", "safety",
+                       "embed", "embedding", "rerank", "code", "coder", "tool", "toolcall",
+                       "math", "ocr", "vl", "vision", "audio", "omni", "translate", "preview"}
+
 BACKOFF = [20, 60, 120]          # Netzwerk-/Serverfehler: Wartezeit nach Versuch 1, 2, 3
 BACKOFF_429 = [15]               # 429: ein kurzer Wiederholversuch, dann nächstes Modell
 BACKOFF_LEER = [0]               # leere Antwort: einmal sofort wiederholen
@@ -205,21 +213,55 @@ def resolve_model(model):
 
 
 _AVAILABLE = None
+_FREE_MODELLE = []               # Einträge der OpenRouter-Liste zu den :free-Modellen
 
 
 def available_free_models():
     """Set der aktuell bei OpenRouter gelisteten :free-Modelle (oder None)."""
-    global _AVAILABLE
+    global _AVAILABLE, _FREE_MODELLE
     if _AVAILABLE is not None:
         return _AVAILABLE or None
     try:
         with urllib.request.urlopen("https://openrouter.ai/api/v1/models", timeout=30) as resp:
             data = json.loads(resp.read())
-        _AVAILABLE = {m["id"] for m in data.get("data", []) if str(m.get("id", "")).endswith(":free")}
+        _FREE_MODELLE = [m for m in data.get("data", []) if str(m.get("id", "")).endswith(":free")]
+        _AVAILABLE = {m["id"] for m in _FREE_MODELLE}
     except Exception as exc:  # Liste nicht verfügbar → konfigurierte Kette ungeprüft nutzen
         print(f"  Modell-Liste nicht abrufbar ({exc}) — nutze Kette ungeprüft")
         _AVAILABLE = set()
     return _AVAILABLE or None
+
+
+def _ersatz_geeignet(m):
+    """Nur große Allzweck-Textmodelle mit JSON-Ausgabe und ohne Ablaufdatum."""
+    mid = str(m.get("id", ""))
+    if mid.startswith(("~", "openrouter/")):      # Aliasse/Router: wechselndes Modell dahinter
+        return False
+    name = mid.split("/")[-1].removesuffix(":free").lower()
+    if ERSATZ_SPERRWOERTER & set(re.split(r"[-_.]", name)):
+        return False
+    groesse = re.search(r"(?:^|[-_])(\d+(?:\.\d+)?)b(?=[-_]|$)", name)
+    if groesse and float(groesse.group(1)) < ERSATZ_MIN_MRD:
+        return False
+    return ((m.get("architecture") or {}).get("output_modalities") == ["text"]
+            and "response_format" in (m.get("supported_parameters") or [])
+            and (m.get("context_length") or 0) >= ERSATZ_MIN_KONTEXT
+            and not m.get("expiration_date"))
+
+
+def ersatz_modelle(anzahl, kette):
+    """Bis zu `anzahl` gelistete :free-Modelle, die nicht in der Kette stehen.
+    Anbieter, die noch nicht vertreten sind, zuerst; sonst das neueste Modell."""
+    kandidaten = sorted((m for m in _FREE_MODELLE if m["id"] not in kette and _ersatz_geeignet(m)),
+                        key=lambda m: (-(m.get("created") or 0), m["id"]))
+    anbieter = {m.split("/")[0] for m in kette if not ist_groq(m)}
+    gewaehlt = []
+    while kandidaten and len(gewaehlt) < anzahl:
+        m = next((k for k in kandidaten if k["id"].split("/")[0] not in anbieter), kandidaten[0])
+        kandidaten.remove(m)
+        anbieter.add(m["id"].split("/")[0])
+        gewaehlt.append(m["id"])
+    return gewaehlt
 
 
 _GROQ_AVAILABLE = None
@@ -286,6 +328,10 @@ def model_chain(primary, backup=None):
         for m in missing:
             print(f"  Modell {m} ist bei OpenRouter nicht (mehr) gelistet — uebersprungen")
         chain = [m for m in chain if ist_groq(m) or m in avail]
+        ersatz = ersatz_modelle(len(missing), chain)
+        for alt, neu in zip(missing, ersatz):
+            print(f"  Ersatz fuer {alt}: {neu} (automatisch gewaehlt)")
+        chain += ersatz
     if not chain:
         raise RuntimeError("Keine gueltigen :free-Modelle in der Kette")
     hinten = [m for m in chain if gesperrt(m)]

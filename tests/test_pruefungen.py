@@ -113,6 +113,45 @@ def _ki_setup(monkeypatch, tmp_path):
     return ki_client, schlaf, err429
 
 
+def _free(mid, created=1, kontext=200_000, params=("response_format",), **extra):
+    return {"id": mid, "created": created, "context_length": kontext, "supported_parameters": list(params),
+            "architecture": {"output_modalities": ["text"]}, **extra}
+
+
+def _liste(monkeypatch, ki, modelle):
+    monkeypatch.setattr(ki, "_FREE_MODELLE", modelle)
+    monkeypatch.setattr(ki, "available_free_models", lambda: {m["id"] for m in modelle} or None)
+
+
+def test_fehlendes_modell_wird_ersetzt(monkeypatch, tmp_path, capsys):
+    ki, _, _ = _ki_setup(monkeypatch, tmp_path)
+    _liste(monkeypatch, ki, [_free("a/eins:free"), _free("b/zwei:free"), _free("a/neuer:free", 9),
+                             _free("d/alt:free", 2), _free("e/neu:free", 3)])
+    # c/drei fehlt → genau ein Ersatz am Ende, neuer Anbieter vor neuerem Modell von a
+    assert ki.model_chain("a/eins:free") == ["a/eins:free", "b/zwei:free", "e/neu:free"]
+    assert "Ersatz fuer c/drei:free: e/neu:free" in capsys.readouterr().out
+
+
+def test_kein_ersatz_wenn_alles_gelistet_oder_liste_fehlt(monkeypatch, tmp_path):
+    ki, _, _ = _ki_setup(monkeypatch, tmp_path)
+    fest = ["a/eins:free", "b/zwei:free", "c/drei:free"]
+    assert ki.model_chain("a/eins:free") == fest          # Liste nicht abrufbar
+    _liste(monkeypatch, ki, [_free(m) for m in fest] + [_free("e/neu:free", 9)])
+    assert ki.model_chain("a/eins:free") == fest
+
+
+def test_ungeeignete_modelle_sind_kein_ersatz(monkeypatch, tmp_path):
+    ki, _, _ = _ki_setup(monkeypatch, tmp_path)
+    _liste(monkeypatch, ki, [
+        _free("a/eins:free"), _free("d/lfm-3-1.7b:free"), _free("d/gross-mini:free"), _free("d/toolcall:free"),
+        _free("~d/latest:free"), _free("openrouter/free:free"), _free("d/kurz:free", kontext=32_000),
+        _free("d/ohne-json:free", params=()), _free("d/endet:free", expiration_date="2027-02-01"),
+        _free("d/bild:free", architecture={"output_modalities": ["text", "image"]}),
+        {"id": "d/leer:free"}])
+    assert ki.model_chain("a/eins:free") == ["a/eins:free"]
+    assert ki._ersatz_geeignet(_free("d/modell-26b-a4b-it:free"))
+
+
 def test_429_wechselt_nach_einem_kurzen_versuch(monkeypatch, tmp_path):
     ki, schlaf, err429 = _ki_setup(monkeypatch, tmp_path)
     aufrufe = []
